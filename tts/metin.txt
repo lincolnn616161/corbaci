@@ -1,7 +1,7 @@
 1|Kendi çorba dükkanını açmaya hazır mısın?
-2|Müşterileri karşıla, kazanlara dokun, siparişleri sıcacık yetiştir!
-3|Dükkanını tabelasından vitrinine güzelleştir.
-4|Ustanı, garsonunu, kasiyerini seç; ekibini kur.
-5|İstanbul'da şube aç, rakiplerini geride bırak.
-6|Arkadaşlarınla yarış, onlara hediye gönder.
-7|Çorbacı Simülatörü. Hemen ücretsiz oyna!
+2|Müşteriler kapıda! Kazanlara dokun, siparişleri sıcacık yetiştir!
+3|Tabelasından vitrinine, dükkanını göz kamaştır!
+4|Ustanı, garsonunu, kasiyerini seç, ekibini kur!
+5|İstanbul'da şube üstüne şube aç, rakiplerini geride bırak!
+6|Arkadaşlarınla yarış, onlara hediye gönder!
+7|Çorbacı Simülatörü! Hemen ücretsiz oyna!

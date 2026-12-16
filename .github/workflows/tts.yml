@@ -7,36 +7,25 @@ permissions:
 jobs:
   tts:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Piper kur ve Türkçe sesleri indir
+      - name: Kurulum
         run: |
-          pip install piper-tts==1.2.0 > out_pip.txt 2>&1 || tail -20 out_pip.txt
-          mkdir -p voices out
-          for v in dfki fahrettin fettah; do
-            base="https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/$v/medium"
-            curl -sSfL -o voices/$v.onnx "$base/tr_TR-$v-medium.onnx" || echo "yok $v"
-            curl -sSfL -o voices/$v.onnx.json "$base/tr_TR-$v-medium.onnx.json" || true
-            curl -sSfL -o out/MODEL_CARD_$v.txt "$base/MODEL_CARD" || true
-          done
-          ls -la voices | tee out/voices.txt
-      - name: Satırları seslendir
-        run: |
-          for v in dfki fahrettin fettah; do
-            [ -s voices/$v.onnx ] || continue
-            while IFS='|' read -r n t; do
-              [ -n "$n" ] || continue
-              echo "$t" | piper -m voices/$v.onnx -f out/${v}_$n.wav --length_scale 0.92 --sentence_silence 0.1 2>>out/log.txt || echo "hata $v $n" >> out/log.txt
-            done < tts/metin.txt
-          done
-          ls -la out
+          mkdir -p out
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu > out/pip.txt 2>&1
+          pip install chatterbox-tts openai-whisper librosa >> out/pip.txt 2>&1 || (tail -40 out/pip.txt; exit 1)
+          pip list 2>/dev/null | grep -iE "torch|chatterbox|whisper|transformers|librosa" | tee out/surumler.txt
+      - name: Seslendir
+        run: python tts/uret.py 2>&1 | tee out/uret.txt
+      - name: Denetle
+        run: python tts/denetle.py 2>&1 | tee out/denetle.txt
       - name: Sonuçları seslendirme-sonuc dalına yaz
         if: always()
         run: |
-          mkdir -p out && cp out_pip.txt out/ 2>/dev/null || true
-          cd out && git init -q && git checkout -q -b seslendirme-sonuc
+          mkdir -p out && cd out && git init -q && git checkout -q -b seslendirme-sonuc
           git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "ses $GITHUB_SHA"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" seslendirme-sonuc

@@ -1,0 +1,14 @@
+# Whisper ile her denemeyi yazıya döker (doğru okunmuş mu) ve perde değişkenliğini ölçer (ne kadar canlı).
+import json, numpy as np, whisper, librosa
+meta = json.load(open('out/meta.json', encoding='utf-8'))
+ref = {l.split('|')[0]: l.split('|', 1)[1].strip() for l in open('tts/metin.txt', encoding='utf-8') if '|' in l}
+w = whisper.load_model('medium')
+for r in meta:
+    r['yazi'] = w.transcribe(r['f'], language='tr', fp16=False, temperature=0)['text'].strip()
+    y, sr = librosa.load(r['f'], sr=16000)
+    f0, v, _ = librosa.pyin(y, fmin=70, fmax=500, sr=sr)
+    f0 = f0[~np.isnan(f0)]
+    if len(f0) > 10:
+        st = 12 * np.log2(f0 / np.median(f0)); r['perde_st'] = round(float(np.std(st)), 2); r['perde_aralik'] = round(float(np.percentile(st, 95) - np.percentile(st, 5)), 2)
+    r['hedef'] = ref[r['n']]; print(r, flush=True)
+json.dump(meta, open('out/meta.json', 'w'), ensure_ascii=False, indent=1)
