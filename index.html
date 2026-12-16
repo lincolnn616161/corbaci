@@ -3628,7 +3628,7 @@ function settingsHTML(){
     '<div class="setr" title="'+tx('Kavisli ya da çentikli ekranlarda kenarlar kesiliyorsa artır.','Raise it if the edges get cut off on a curved or notched screen.')+'"><span>'+tx('Ekran kenar payı','Screen margin')+'</span><div class="seg">'+[tx('Oto','Auto'),tx('Az','S'),tx('Orta','M'),tx('Çok','L')].map((t,i)=>'<button type="button" data-m="edge:'+i+'" class="'+((G.edge|0)===i?'on':'')+'" aria-pressed="'+((G.edge|0)===i)+'">'+t+'</button>').join('')+'</div></div>'+
     (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+(NET_ON&&G.net.uid&&!G.net.off?' · <button type="button" class="lnk" data-m="uidcopy">'+tx('Oyuncu kimliğini kopyala','Copy player ID')+'</button>':'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
 }
-function showSettings(){if(G&&ready&&!tutActive())openModal(settingsHTML,true,false,'wide')}
+function showSettings(){if(G&&ready&&!tutActive()){openModal(settingsHTML,true,false,'wide');if(NET_ON&&!NET.admin&&G.net.uid&&!G.net.off){NET.adminChk=false;netCycle('poll')}}}
 function helpHTML(){
   if(LANG==='en')return '<h2>How to play</h2><div class="cols"><p>You open the shop at <b>8 AM</b>. First fill the pots, tea, ayran and desserts from Supply. Tap the next customer, read what they say, and build their order by tapping the pots and drinks. If someone wants vinegar and garlic with kelle paça, tripe or trotter soup, turn on the VG button in the order row, and remove mistakes with −. For cash you give the change yourself (down to 5 ₺); for cards you tap the reader. At closing time no new customers come in; serve the ones inside, and once the last one leaves, print the Z report and end the day.</p>'+
     '<p>Hire a chef, counter hands, cashiers, waiters, couriers and a manager in the Staff tab. Manage the exterior, upgrades, new soups and branches in My Shop. Join food apps in the Delivery tab. Special days bring rushes, so stay clean for inspections. The clipboard button at the top has daily tasks and achievements. Log in every day for gifts.</p></div>'+
@@ -3662,7 +3662,7 @@ function modalAction(m,btn){
     case 'unblk':delete G.net.blk[arg];saveGame(false);NET.board=null;$('#sheet').innerHTML=blockListHTML();break;
     case 'ndel':$('#sheet').innerHTML=delDataHTML();break;
     case 'ndelyes':{const b=$('#sheet [data-m=ndelyes]');if(b){b.disabled=true;b.textContent=tx('Siliniyor…','Deleting…')}netDeleteAll();break}
-    case 'uidcopy':copyPlain(G.net.uid,tx('Oyuncu kimliğin kopyalandı.','Your player ID was copied.'));break;
+    case 'uidcopy':copyPlain(G.net.uid,tx('Oyuncu kimliğin kopyalandı. ','Your player ID was copied. ')+(NET.admin?tx('Yöneticisin.','You are an admin.'):NET.adminSt===403?tx('Yönetici kontrolü: Firebase kuralları eski, yeni kuralları yayınla.','Admin check: the Firebase rules are outdated; publish the new rules.'):NET.adminSt===404?tx('Yönetici kontrolü: admins koleksiyonunda bu kimlik bulunamadı.','Admin check: this ID isn\'t in the admins collection.'):tx('Yönetici kontrolü yapılamadı, internetini kontrol et.','The admin check couldn\'t run; check your connection.')));break;
     case 'appdl':{hideModal();try{window.CorbaciHost.open(APK_URL)}catch(e){}break}
     case 'nrej':hideModal();netReject(arg);break;
     case 'nsend':hideModal();netAddByCode(arg);break;
@@ -4258,7 +4258,7 @@ async function netCycle(force){
   NET.busy=true;NET.last=Date.now();
   try{
     await netToken();await netEnsureCode();
-    if(!NET.adminChk){const a=await fs('GET','/admins/'+G.net.uid);if(a.s===200||a.s===404||a.s===403){NET.adminChk=true;NET.admin=a.s===200;if(NET.admin)ADMIN=true}}await netPublish(!!force&&force!=='poll');await netPoll();await netFetchPlayers(!!force);
+    if(!NET.adminChk){const a=await fs('GET','/admins/'+G.net.uid);NET.adminSt=a.s;if(a.s===200||a.s===404||a.s===403){NET.adminChk=true;NET.admin=a.s===200;if(NET.admin){ADMIN=true;if(modalOpen&&$('#sheet .setg'))$('#sheet').innerHTML=settingsHTML()}}}await netPublish(!!force&&force!=='poll');await netPoll();await netFetchPlayers(!!force);
     if(ready&&view==='rapor'&&ui.sub.rapor==='sira'&&LB.tab==='all')await netBoard(!!force);
     NET.st='ok';
   }catch(e){NET.st='err'}
