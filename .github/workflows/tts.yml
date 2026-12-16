@@ -26,8 +26,10 @@ jobs:
       - name: Seslendir
         run: |
           if [ -s out/c7_4.wav ] && [ -s out/meta.json ]; then echo "denemeler hazır"; else python tts/uret.py 2>&1 | tee out/uret.txt; fi
+      - name: Yeni satırlar
+        run: python tts/uret2.py 2>&1 | grep -v Sampling | tee out/uret2.txt
       - name: Denetle
-        run: python tts/denetle.py 2>&1 | tee out/denetle.txt
+        run: python tts/denetle.py out/meta2.json 2>&1 | tee out/denetle2.txt
       - name: Sonuçları seslendirme-sonuc dalına yaz
         if: always()
         run: |
