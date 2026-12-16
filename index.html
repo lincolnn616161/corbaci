@@ -3615,8 +3615,8 @@ function marketModalHTML(){
 function settingsHTML(){
   const where=cloud.ok&&cloud.ready?tx('Oyun bu cihaza ve hesabına kaydediliyor; başka cihazdan açınca kaldığın yerden devam edersin.','The game saves to this device and your account; open it on another device to continue where you left off.'):tx('Oyun bu cihaza kaydediliyor.','The game saves to this device.');
   const seg=(k,v)=>'<div class="seg">'+LV_NAMES().map((t,i)=>'<button type="button" data-m="'+k+':'+i+'" class="'+(v===i?'on':'')+'" aria-pressed="'+(v===i)+'">'+t+'</button>').join('')+'</div>';
-  const share=IS_NATIVE?'<button class="btn blue" type="button" data-m="nshare"'+tx('>Arkadaşına öner<','>Tell a friend<')+'/button>':shareState?'<button class="btn blue" type="button" data-m="share">'+tx('Paylaş','Share')+(shareState.description?' · '+esc(shareState.description):'')+'</button>':'';
-  const note=IS_NATIVE?'':shareState?tx('Paylaş\'a dokun, bağlantıyı herkese açık yap ve arkadaşına gönder. Arkadaşın kendi dükkanını kendi cihazında oynar, senin kaydını değiştiremez.','Tap Share, make the link public and send it to a friend. Your friend plays their own shop on their own device and can\'t change your save.'):tx('Arkadaşınla paylaşmak için claude.ai/code/artifacts sayfasında bu oyunun Paylaş menüsünü kullanabilirsin.','To share with a friend, use this game\'s Share menu on the claude.ai/code/artifacts page.');
+  const share=IS_NATIVE?'<button class="btn blue" type="button" data-m="nshare"'+tx('>Arkadaşına öner<','>Tell a friend<')+'/button>':NET_ON&&G.net.code?'<button class="btn blue" type="button" data-m="fshare">'+tx('Arkadaşına öner','Tell a friend')+'</button>':shareState?'<button class="btn blue" type="button" data-m="share">'+tx('Paylaş','Share')+(shareState.description?' · '+esc(shareState.description):'')+'</button>':'';
+  const note=IS_NATIVE||NET_ON?'':shareState?tx('Paylaş\'a dokun, bağlantıyı herkese açık yap ve arkadaşına gönder. Arkadaşın kendi dükkanını kendi cihazında oynar, senin kaydını değiştiremez.','Tap Share, make the link public and send it to a friend. Your friend plays their own shop on their own device and can\'t change your save.'):tx('Arkadaşınla paylaşmak için claude.ai/code/artifacts sayfasında bu oyunun Paylaş menüsünü kullanabilirsin.','To share with a friend, use this game\'s Share menu on the claude.ai/code/artifacts page.');
   return tx('<h2>Ayarlar</h2>','<h2>Settings</h2>')+'<div class="setg"><div class="setc"><div class="seth"'+tx('>SES VE TİTREŞİM<','>SOUND AND VIBRATION<')+'/div>'+
     '<div class="setr"><span'+tx('>Müzik<','>Music<')+'/span>'+seg('mus',G.mus)+'</div><div class="setr"><span'+tx('>Efektler<','>Effects<')+'/span>'+seg('sfx',G.sfx)+'</div>'+
     '<div class="setr"><span>'+tx('Dil','Language')+'</span><div class="seg"><button type="button" data-m="lang:tr" class="'+(LANG==='tr'?'on':'')+'">Türkçe</button><button type="button" data-m="lang:en" class="'+(LANG==='en'?'on':'')+'">English</button></div></div>'+
@@ -3675,6 +3675,7 @@ function modalAction(m,btn){
     case 'svyes':if(saveIn)applySave(saveIn);break;
     case 'unfriend':{const r=friendById(visitId);drawV=null;hideModal();if(r)netUnfriend(r.uid);break}
     case 'shcopy':shareCopy();break;
+    case 'fshare':hideModal();openFShare();break;
     case 'shnat':{const t=shareK&&shareK.text;const Sh=plug('Share');if(t&&Sh)pcall(Sh,'share',{title:'Çorbacı Simülatörü',text:t,dialogTitle:tx('Arkadaşına gönder','Send to a friend')});break}
     case 'next':hideModal(true);nextDay();maybeReview();break;
     case 'zrep':hideModal();takeZ();break;
@@ -3709,7 +3710,7 @@ function modalAction(m,btn){
     case 'rvtr':{const q=arg.split(':'),id=parseInt(q[0],10);transfer(id,parseInt(q[1],10));if(rivalById(id))$('#sheet').innerHTML=rivalHTML(id);if(view==='piyasa')renderMarket();break;}
     case 'rvbuy':{const id=parseInt(arg,10);if(buyRival(id))hideModal();if(view==='piyasa')renderMarket();break;}
     case 'legal':$('#sheet').className='sheet wide';$('#sheet').innerHTML=legalHTML();break;
-    case 'setback':$('#sheet').className='sheet';$('#sheet').innerHTML=settingsHTML();break;
+    case 'setback':$('#sheet').className='sheet wide';$('#sheet').innerHTML=settingsHTML();break;
     case 'admin':if(ADMIN){$('#sheet').className='sheet wide';$('#sheet').innerHTML=adminHTML()}break;
     case 'adm':adminAct(arg);break;
     case 'wipe':
