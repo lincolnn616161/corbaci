@@ -543,6 +543,7 @@ claude-share{--claude-height:28px;--claude-radius:9px;--claude-font-family:var(-
 .cdst{min-height:16px;font-size:11px;color:var(--muted);margin-bottom:6px}.cdst.pv{color:var(--good,#6fd59a)}.cdst.nv{color:var(--bad,#e8735d)}
 .btn.wa{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .gotg.sm svg{width:44px;height:44px}
+#tabdead{position:fixed;inset:0;z-index:999;background:rgba(6,7,9,.92);display:flex;align-items:center;justify-content:center;padding:20px}#tabdead>div{max-width:420px;background:var(--panel);border:1px solid var(--gold-line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--text,#eee)}#tabdead b{font-size:17px}
 .upbar{height:12px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}.upbar i{display:block;height:100%;background:var(--gold);transition:width .3s}.upct{text-align:center;font-weight:800;color:var(--gold);margin:0 0 6px}
 .adr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.adbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.adbox span{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);width:100%}.adbox b{flex:1;font-size:16px;letter-spacing:.06em;color:var(--gold)}.adl{font-size:10.5px;color:var(--muted);align-self:center}.adq .btn.on{border-color:var(--gold-line);color:var(--gold)}
 .adf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adf label,.adf1{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted)}.adf .cdt,.adf1 .cdt{margin:0}
@@ -665,7 +666,8 @@ claude-share{--claude-height:28px;--claude-radius:9px;--claude-font-family:var(-
 .sheet .seg button{height:22px;padding:0 9px}
 .shd{display:flex;align-items:center;gap:8px;min-height:24px}
 .shd h2{flex:1;min-width:0}
-.setg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.setg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
+.sheet>h2,.sheet>.btn.wide,.sheet>.srow{flex-shrink:0}
 .setc{display:flex;flex-direction:column;gap:7px;min-width:0}
 .seth{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
 .setr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
@@ -1025,7 +1027,7 @@ const PLATFORM=IS_NATIVE&&typeof CAPN.getPlatform==='function'?CAPN.getPlatform(
 const plug=n=>(IS_NATIVE&&CAPN.Plugins&&CAPN.Plugins[n])||null;
 const pcall=(p,f,a)=>{try{if(p&&typeof p[f]==='function'){const r=p[f](a);if(r&&typeof r.catch==='function')r.catch(()=>{});return r}}catch(e){}return null};
 const STORE_URL={android:'',ios:''};   // mağaza bağlantıları yayından sonra buraya yazılır
-const APP_VERSION='5.6.1';               // mağaza sürüm numarasıyla aynı tutulur
+const APP_VERSION='5.6.2';               // mağaza sürüm numarasıyla aynı tutulur
 const SUPPORT_EMAIL='';                  // destek e-postası mağaza paketinde yazılır
 const POLICY_DATE={tr:'16 Aralık 2026',en:'December 16, 2026'};
 const CAN_VIB=IS_NATIVE||(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function');
@@ -1578,8 +1580,19 @@ function cloudWrite(json){
     else cloud.cool=Date.now()+30000;
   }).then(()=>{cloud.busy=false;if(cloud.pending&&cloud.ready&&Date.now()>=cloud.cool){const p=cloud.pending;cloud.pending=null;cloudWrite(p)}});
 }
+const TAB_ID=Math.random().toString(36).slice(2,10);let tabDead=false;
+function tabClaim(){if(!NET_ON||IS_NATIVE)return;try{localStorage.setItem('corbaci-tab',TAB_ID+':'+Date.now())}catch(e){}}
+function tabLost(){
+  if(tabDead||IS_NATIVE)return;tabDead=true;
+  try{if(R)R.run=false}catch(e){}
+  const d=document.createElement('div');d.id='tabdead';d.setAttribute('role','alertdialog');
+  d.innerHTML='<div><b>'+tx('Oyun başka bir sekmede açık','The game is open in another tab')+'</b><p>'+tx('Kaydın karışmasın diye bu sekme durduruldu. Burada oynamak istersen yenile; son kayıt yüklenir.','This tab was paused so your save doesn\'t get mixed up. To play here, reload; the latest save loads.')+'</p><button class="btn primary" type="button">'+tx('Burada devam et','Continue here')+'</button></div>';
+  d.querySelector('button').addEventListener('click',()=>location.reload());
+  document.body.appendChild(d);
+}
+try{window.addEventListener('storage',e=>{if(e.key==='corbaci-tab'&&e.newValue&&e.newValue.split(':')[0]!==TAB_ID)tabLost()})}catch(e){}
 function saveGame(manual){
-  if(!G||!R||!ready)return;
+  if(!G||!R||!ready||tabDead)return;
   G.savedAt=Date.now();G.lastActive=Date.now();G.maxTs=Math.max(num(G.maxTs,0),G.savedAt);
   let json;try{json=JSON.stringify(serialize())}catch(e){if(manual)toast(tx('Kayıt hazırlanamadı.','Couldn\'t prepare the save.'),'bad');return}
   let ok=false;try{localStorage.setItem(KEY,json);ok=true}catch(e){}
@@ -3619,7 +3632,7 @@ function settingsHTML(){
   const seg=(k,v)=>'<div class="seg">'+LV_NAMES().map((t,i)=>'<button type="button" data-m="'+k+':'+i+'" class="'+(v===i?'on':'')+'" aria-pressed="'+(v===i)+'">'+t+'</button>').join('')+'</div>';
   const share=IS_NATIVE?'<button class="btn blue" type="button" data-m="nshare"'+tx('>Arkadaşına öner<','>Tell a friend<')+'/button>':NET_ON&&G.net.code?'<button class="btn blue" type="button" data-m="fshare">'+tx('Arkadaşına öner','Tell a friend')+'</button>':shareState?'<button class="btn blue" type="button" data-m="share">'+tx('Paylaş','Share')+(shareState.description?' · '+esc(shareState.description):'')+'</button>':'';
   const note=IS_NATIVE||NET_ON?'':shareState?tx('Paylaş\'a dokun, bağlantıyı herkese açık yap ve arkadaşına gönder. Arkadaşın kendi dükkanını kendi cihazında oynar, senin kaydını değiştiremez.','Tap Share, make the link public and send it to a friend. Your friend plays their own shop on their own device and can\'t change your save.'):tx('Arkadaşınla paylaşmak için claude.ai/code/artifacts sayfasında bu oyunun Paylaş menüsünü kullanabilirsin.','To share with a friend, use this game\'s Share menu on the claude.ai/code/artifacts page.');
-  return tx('<h2>Ayarlar</h2>','<h2>Settings</h2>')+'<div class="setg"><div class="setc"><div class="seth"'+tx('>SES VE TİTREŞİM<','>SOUND AND VIBRATION<')+'/div>'+
+  return tx('<h2>Ayarlar</h2>','<h2>Settings</h2>')+'<div class="setg" data-scroll="1"><div class="setc"><div class="seth"'+tx('>SES VE TİTREŞİM<','>SOUND AND VIBRATION<')+'/div>'+
     '<div class="setr"><span'+tx('>Müzik<','>Music<')+'/span>'+seg('mus',G.mus)+'</div><div class="setr"><span'+tx('>Efektler<','>Effects<')+'/span>'+seg('sfx',G.sfx)+'</div>'+
     '<div class="setr"><span>'+tx('Dil','Language')+'</span><div class="seg"><button type="button" data-m="lang:tr" class="'+(LANG==='tr'?'on':'')+'">Türkçe</button><button type="button" data-m="lang:en" class="'+(LANG==='en'?'on':'')+'">English</button></div></div>'+
     (CAN_VIB?'<div class="setr"><span'+tx('>Titreşim<','>Vibration<')+'/span><button type="button" class="tgl'+(G.vib?' on':'')+'" data-m="vib" aria-pressed="'+G.vib+'"><i></i>'+(G.vib?tx('Açık','On'):tx('Kapalı','Off'))+'</button></div>':'')+
@@ -3627,7 +3640,7 @@ function settingsHTML(){
     '<div class="setc"><div class="seth"'+tx('>OYUN<','>GAME<')+'/div><div class="setb"><button class="btn" type="button" data-m="rename"'+tx('>Dükkan adını değiştir<','>Rename the shop<')+'/button><button class="btn" type="button" data-m="help"'+tx('>Nasıl oynanır<','>How to play<')+'/button>'+
     (NET_ON&&!G.net.off&&G.net.uid?'<button class="btn" type="button" data-m="blklist">'+tx('Engellenenler','Blocked players')+'</button><button class="btn danger" type="button" data-m="ndel">'+tx('Çevrimiçi verilerimi sil','Delete my online data')+'</button>':'')+
     '<button class="btn" type="button" data-m="svout">'+tx('Kaydını taşı','Move your save')+'</button><button class="btn" type="button" data-m="svin">'+tx('Kayıt kodu yükle','Load a save code')+'</button><button class="btn" type="button" data-m="store"'+tx('>Mağaza<','>Store<')+'/button><button class="btn" type="button" data-m="savenow"'+tx('>Şimdi kaydet<','>Save now<')+'/button>'+share+(ADMIN?'<button class="btn adm" type="button" data-m="admin">'+tx('Yönetici paneli','Admin panel')+'</button>':'')+'<button class="btn" type="button" data-m="legal">'+tx('Gizlilik ve lisanslar','Privacy and licenses')+'</button><button class="btn danger" type="button" data-m="newgame"'+tx('>Yeni oyun başlat<','>Start a new game<')+'/button></div>'+
-    (IS_NATIVE||G.notch===1||(rawIns&&['l','t','r','b'].some(k=>rawIns[k]>0))?'<div class="setr" title="'+tx('Çentiğin ya da kamera deliğinin olduğu yan.','The side with the notch or camera hole.')+'"><span>'+tx('Çentik tarafı','Notch side')+'</span><div class="seg">'+[[0,tx('Boş bırak','Keep clear')],[1,tx('Ekranı doldur','Fill the screen')]].map(o=>'<button type="button" data-m="notch:'+o[0]+'" class="'+((G.notch===1?1:0)===o[0]?'on':'')+'" aria-pressed="'+((G.notch===1?1:0)===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>':'')+
+    (IS_NATIVE||IS_ANDROID||G.ns||(rawIns&&['l','t','r','b'].some(k=>rawIns[k]>0))?'<div class="setr" title="'+tx('Çentiğin ya da kamera deliğinin olduğu yan.','The side with the notch or camera hole.')+'"><span>'+tx('Çentik tarafı','Notch side')+'</span><div class="seg">'+[[0,tx('Boş bırak','Keep clear')],[1,tx('Ekranı doldur','Fill the screen')]].map(o=>'<button type="button" data-m="notch:'+o[0]+'" class="'+((notchFill()?1:0)===o[0]?'on':'')+'" aria-pressed="'+((notchFill()?1:0)===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>':'')+
     '<div class="setr" title="'+tx('Kavisli ya da çentikli ekranlarda kenarlar kesiliyorsa artır.','Raise it if the edges get cut off on a curved or notched screen.')+'"><span>'+tx('Ekran kenar payı','Screen margin')+'</span><div class="seg">'+[tx('Oto','Auto'),tx('Az','S'),tx('Orta','M'),tx('Çok','L')].map((t,i)=>'<button type="button" data-m="edge:'+i+'" class="'+((G.edge|0)===i?'on':'')+'" aria-pressed="'+((G.edge|0)===i)+'">'+t+'</button>').join('')+'</div></div>'+
     (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+(()=>{const g=IS_NATIVE?hostDiag():null;if(!g)return '';const f=x=>Array.isArray(x)?x.join('/'):'-';return '<br>'+tx('Uygulama ','App ')+(g.ver||'?')+' · Android '+(g.sdk||'?')+' · '+tx('çentik ','notch ')+f(g.notch)+' · '+tx('güvenli ','safe ')+f(g.safe)+' · '+tx('pencere ','window ')+f(g.win)+'/'+f(g.real)+(g.pos?'@'+f(g.pos):'')})()+(natPending()?' · <button type="button" class="lnk" data-m="updopen">'+tx('Uygulamayı güncelle','Update the app')+'</button>':'')+(NET_ON&&G.net.uid&&!G.net.off?' · <button type="button" class="lnk" data-m="uidcopy">'+tx('Oyuncu kimliğini kopyala','Copy player ID')+'</button>':'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
 }
@@ -3690,7 +3703,7 @@ function modalAction(m,btn){
     case 'dash':hideModal();dashResolve(arg);break;
     case 'restart':startFresh(G.name);break;
     case 'savenow':saveGame(true);break;
-    case 'notch':G.notch=arg==='1'?1:0;lastFit='';needSize=true;fit();reSet();saveGame(false);break;
+    case 'notch':G.ns=arg==='1'?'fill':'keep';lastFit='';needSize=true;fit();reSet();saveGame(false);break;
     case 'edge':G.edge=clamp(parseInt(arg,10)||0,0,3);lastFit='';needSize=true;fit();reSet();saveGame(false);break;
     case 'mus':case 'sfx':
       G[m]=clamp(parseInt(arg,10)||0,0,3);unlockAudio();applyVolumes();musicSync();
@@ -4220,13 +4233,16 @@ async function netPoll(){
   if(r.s!==200)throw new Error('poll '+r.s);
   const items=(r.j&&Array.isArray(r.j.documents)?r.j.documents:[]).map(d=>Object.assign(fsObj(d.fields),{id:docId(d)}))
     .filter(x=>UID_RE.test(String(x.from))&&(x.from!==N.uid||x.id[0]==='m')&&String(x.id).indexOf('_'+x.from)===1);
-  const reqs=[],gifts=[],ag=[];let ch=false;
+  const reqs=[],gifts=[],ag=[];let ch=false,paid=0;
   for(const x of items){
     const f=x.from,code=/^[A-HJ-NP-Z2-9]{6}$/.test(String(x.code))?String(x.code):'',nm=cleanName(x.name),t=x.id[0];
     if(t==='m'){   // oyun yönetiminden para hediyesi (yalnız yöneticiler gönderebilir, kurallar denetler)
       const amt=Math.floor(num(x.amt,0));
       if(!/^m_[A-Za-z0-9]{6,64}_\d{10,16}$/.test(x.id)||amt<=0||N.got.indexOf(x.id)>=0){await netDel(x.id);continue}
-      ag.push({id:x.id,amt:Math.min(amt,1e12),note:String(x.note||'').replace(/[<>]/g,'').slice(0,120)});continue;
+      // Pencereyi görmesini beklemeden hemen kasaya işlenir (eğitim, açık pencere ya da kapatılan bildirim parayı kaybettirmez).
+      const a={id:x.id,amt:Math.min(amt,1e12),note:String(x.note||'').replace(/[<>]/g,'').slice(0,120)};
+      N.got.push(a.id);if(N.got.length>150)N.got.splice(0,N.got.length-150);
+      G.cash+=a.amt;paid+=a.amt;ag.push(a);continue;
     }
     if(N.blk[f]&&(t==='r'||t==='g')){await netDel(x.id);continue}
     if(t==='r'){
@@ -4243,8 +4259,9 @@ async function netPoll(){
       if(N.fr[f]){delete N.fr[f];ch=true}delete N.out[f];await netDel(x.id);
     }
   }
-  NET.reqs=reqs;NET.gifts=gifts;NET.agifts=ag;
-  if(ch)saveGame(false);
+  NET.reqs=reqs;NET.gifts=gifts;NET.agifts=NET.agifts.concat(ag);
+  if(ch||paid)saveGame(false);
+  if(paid){refreshTop();for(const a of ag)await netDel(a.id)}   // önce kayıt, sonra sunucudan silme
 }
 async function netFetchPlayers(force){
   const N=G.net,ids=[];Object.keys(N.fr).concat(Object.keys(N.out),NET.reqs.map(x=>x.from),NET.gifts.map(x=>x.from)).forEach(u=>{if(ids.indexOf(u)<0)ids.push(u)});
@@ -4278,10 +4295,11 @@ async function netCycle(force){
 function refreshVisit(){const sh=$('#sheet');if(sh&&sh.classList.contains('visit')&&$('#sheet .vis')){sh.innerHTML=visitHTML()}}
 function netDot(){const d=$('#rapDot');if(d)d.hidden=!(NET.reqs.length||NET.gifts.length||NET.agifts.length)}
 function netTick(){
-  if(!NET_ON||!G||!G.named||!ready||G.net.off)return;
+  if(!NET_ON||!G||!G.named||!ready||G.net.off||tabDead)return;
   if(document.hidden)return;
   const gap=NET.st==='err'?60000:30000;
   if(Date.now()-NET.last>=gap)netCycle(false);
+  siteVerCheck(false);
   if(G.pendCode)netPending();
 }
 /* bildirimler: önce arkadaşlık istekleri, sonra hediyeler */
@@ -4485,16 +4503,15 @@ function relAgo(t){const m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<60)
 const COIN_ART='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="50" rx="20" ry="6" fill="#a8812a"/><rect x="12" y="40" width="40" height="10" fill="#c39a35"/><ellipse cx="32" cy="40" rx="20" ry="6" fill="#f6e68a"/><ellipse cx="32" cy="36" rx="20" ry="6" fill="#a8812a"/><rect x="12" y="26" width="40" height="10" fill="#d8b24a"/><ellipse cx="32" cy="26" rx="20" ry="6" fill="#f6e68a"/><ellipse cx="32" cy="26" rx="13" ry="3.6" fill="none" stroke="#c39a35" stroke-width="1.6"/><text x="32" y="29" text-anchor="middle" font-size="8" font-weight="800" fill="#a8812a">₺</text><path d="M48 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f6e68a"/><path d="M14 12l1.2 3 3 1.2-3 1.2L14 21l-1.2-3.6-3-1.2 3-1.2z" fill="#6fd59a"/></svg>';
 function netAdmGiftHTML(x){
   return '<div class="gotg">'+COIN_ART+'</div><h2>'+tx('Oyun yönetiminden hediye!','A gift from the game team!')+'</h2><p>'+
-    tx('Kasana <b>'+money(x.amt)+'</b> hediye geldi.','<b>'+money(x.amt)+'</b> has been gifted to your till.')+'</p>'+
+    tx('Kasana <b>'+money(x.amt)+'</b> hediye eklendi.','<b>'+money(x.amt)+'</b> has been added to your till.')+'</p>'+
     (x.note?'<p class="agnote">“'+esc(x.note)+'”</p>':'')+
     '<div class="srow"><button class="btn primary" type="button" data-m="ngadm:'+esc(x.id)+'" style="flex:1">'+tx('Teşekkürler, al','Thanks, take it')+'</button></div>';
 }
-function netAdmClaim(id){
-  const x=NET.agifts.find(g=>g.id===id),N=G.net;if(!x||N.got.indexOf(x.id)>=0)return;
-  N.got.push(x.id);if(N.got.length>150)N.got.splice(0,N.got.length-150);
-  G.cash+=x.amt;NET.agifts=NET.agifts.filter(g=>g!==x);
+function netAdmClaim(id){   // para netPoll'da işlendi; burada yalnız bildirim kapanır
+  const x=NET.agifts.find(g=>g.id===id);if(!x)return;
+  NET.agifts=NET.agifts.filter(g=>g!==x);
   sfxCoin();buzz('mid');toast(tx('Kasana +'+money(x.amt)+' eklendi.','+'+money(x.amt)+' added to your till.'),'good');
-  refreshTop();saveGame(false);netDel(x.id);netDot();
+  refreshTop();netDot();
 }
 /* yönetici: koda para gönder */
 let admDraft={code:'',amt:'',note:''},admTarget=null;
@@ -4704,6 +4721,26 @@ window.__cbUpd=()=>{try{
   else if(modalOpen&&sh&&sh.querySelector('.setg')){const k=JSON.stringify(natPending());if(k!==updSetK){updSetK=k;sh.innerHTML=settingsHTML()}}
   else nativeCheck();
 }catch(e){}};
+/* Sitede açık kalan eski sayfa (arka planda bekleyen sekme, ana ekran kısayolu) yeni sürüm yayınlanınca kendini yeniler.
+   Böylece tarayıcıdan oynayanlar da her zaman güncel oyunla (hediye, yönetici parası vb.) oynar. */
+let verLast=0;
+async function siteVerCheck(resume){
+  if(!NET_ON||tabDead||!G||!G.named||String(location.href).indexOf(SITE_URL)!==0)return;
+  if(Date.now()-verLast<(resume?20000:600000))return;verLast=Date.now();
+  try{
+    const r=await fetch(SITE_URL+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const j=await r.json(),v=String(j&&j.v||'');if(!/^\d+\.\d+\.\d+$/.test(v)||verCmp(v,APP_VERSION)<=0)return;
+    let tried='';try{tried=sessionStorage.getItem('corbaci-reload')||''}catch(e){}
+    if(tried===v)return;   // aynı sürüme bir kez denendi, döngüye girme
+    siteReload(v,resume);
+  }catch(e){}
+}
+function siteReload(v,now){
+  if(!now&&(modalOpen||tutActive()||(G.phase==='open'&&R&&R.run))){setTimeout(()=>siteReload(v,false),15000);return}
+  try{sessionStorage.setItem('corbaci-reload',v)}catch(e){}
+  saveGame(false);
+  location.replace(location.pathname+'?v='+encodeURIComponent(v));   // sorgu, önbellekteki eski sayfayı atlatır
+}
 /* Claude bağlantısında: arkadaşlar yeni adreste */
 function netOffHTML(){
   const body=IN_ARTIFACT
@@ -5628,6 +5665,9 @@ let needSize=true,lastFit='';
    çentik / damla / kamera deliği ve sistem çubuğu payının büyüğü alınır (bazı WebView sürümleri env değerini 0 verir) */
 const EDGE_PX=[0,8,16,28];
 let fitInfo={vw:0,vh:0,ins:{t:0,r:0,b:0,l:0},s:1,lw:0,lh:0},rawIns=null;
+/* Çentik tarafı: Android'de oyun varsayılan olarak ekranın tamamını kaplar (G.ns: 'fill' | 'keep'). */
+const IS_ANDROID=PLATFORM==='android'||/Android/i.test(navigator.userAgent||'');
+function notchFill(){return G?(G.ns?G.ns==='fill':IS_ANDROID):IS_ANDROID}
 /* Android uygulamasının ham ölçüleri (çentiğin gerçek derinliği, güvenli alan, pencere) */
 function hostDiag(){const H=window.CorbaciHost;if(!H||typeof H.diag!=='function')return null;try{const o=JSON.parse(String(H.diag()));return o&&typeof o==='object'?o:null}catch(e){return null}}
 function hostInsets(){
@@ -5649,7 +5689,7 @@ function hostInsets(){
 function readInsets(){
   const s=getComputedStyle($('#probe')),o={t:parseFloat(s.paddingTop)||0,r:parseFloat(s.paddingRight)||0,b:parseFloat(s.paddingBottom)||0,l:parseFloat(s.paddingLeft)||0},h=hostInsets();
   rawIns={t:Math.max(o.t,h?h.t:0),r:Math.max(o.r,h?h.r:0),b:Math.max(o.b,h?h.b:0),l:Math.max(o.l,h?h.l:0)};
-  if(G&&G.notch===1)return {t:0,r:0,b:0,l:0};   // Ayarlar › Çentik tarafı › Ekranı doldur
+  if(notchFill())return {t:0,r:0,b:0,l:0};   // Ayarlar › Çentik tarafı › Ekranı doldur
   ['t','r','b','l'].forEach(k=>{o[k]=clamp(Math.round(Math.max(o[k],h?h[k]:0)*10)/10,0,160)});
   return o;
 }
@@ -5673,7 +5713,7 @@ function fit(){
     LW=W/s;LH=H/s;ox=0;oy=0;
     iL=(pl+edge)/s;iR=(pr+edge)/s;iT=pt/s;iB=pb/s;
     // yuvarlak ekran köşeleri için çentiksiz yanda da en az 4 px ek pay
-    iL=Math.max(iL,4/s);iR=Math.max(iR,4/s);
+    if(!notchFill()){iL=Math.max(iL,4/s);iR=Math.max(iR,4/s)}
   }else{
     const pad=4,aw=Math.max(200,W-pl-pr-2*pad),ah=Math.max(150,H-pt-pb-2*pad);
     LH=clamp(Math.round(660*ah/aw),400,500);
@@ -5899,7 +5939,7 @@ function bind(){
   document.addEventListener('gesturestart',e=>e.preventDefault());
   document.addEventListener('input',e=>{if(e.target&&e.target.id==='svIn')svUpdate()});
   window.addEventListener('hashchange',()=>{readHash();savePending()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(NET_ON&&Date.now()-NET.last>8000)netCycle('poll');setTimeout(nativeCheck,1500)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(NET_ON&&Date.now()-NET.last>8000)netCycle('poll');setTimeout(nativeCheck,1500);siteVerCheck(true)});
   setInterval(()=>{netTick();savePending()},2500);
   document.addEventListener('visibilitychange',()=>bgChange(document.hidden));
   window.addEventListener('pagehide',()=>saveGame(false));
@@ -5985,6 +6025,8 @@ const WN_ICON={
 };
 /* sürüm sürüm notlar: oyuncunun görmediği sürümlerin hepsi birlikte gösterilir (en yenisi üstte) */
 const WN=[
+  {v:'5.6.2',items:()=>IS_ANDROID?[
+    ['screen',tx('Oyun tüm ekranı kaplıyor','The game fills the whole screen'),tx('Çentik yanındaki boşluk kalktı; oyun ekranın tamamına yayılıyor. İstersen Ayarlar › Çentik tarafı\'ndan eski haline döndürebilirsin.','The gap beside the notch is gone; the game spreads across the whole screen. You can switch back in Settings › Notch side.')]]:[]},
   {v:'5.6.1',items:()=>(IS_NATIVE?[
     ['away',tx('Uygulama tek dokunuşla güncellenir','The app updates with one tap'),tx('Yeni bir uygulama sürümü çıkınca oyunda "Şimdi güncelle" penceresi açılır; indirme ve kurulum uygulamanın içinden yapılır, dosya aramana gerek kalmaz. Kaydın korunur.','When a new app version is out, an "Update now" window opens in the game; it downloads and installs from inside the app, so there\'s no file to look for. Your save is kept.')],
     ['screen',tx('Çentik tarafı','Notch side'),tx('Ayarlar\'daki Çentik tarafı ile çentiğin olduğu yanı boş bırakabilir ya da oyunu tüm ekrana yayabilirsin.','With Notch side in Settings you can keep the notch side clear or spread the game across the whole screen.')]]:[])},
@@ -6034,6 +6076,7 @@ function afterLoad(opts){
   const since=G.lastActive;
   loginCheck();
   const tutOn=G.named&&!G.tut.done;
+  tabClaim();
   setTimeout(nativeCheck,4000);   // uygulama güncellemesi: açık pencere/eğitim bitince sorar
   // önce güncelleme notları (güncellemeden sonraki ilk girişte bir kez), sonra sen yokken ekranı
   const awayFn=G.named&&since>0&&!tutOn&&!(opts&&opts.quiet&&Date.now()-since<60000)?awayScreen(since,true):null;
