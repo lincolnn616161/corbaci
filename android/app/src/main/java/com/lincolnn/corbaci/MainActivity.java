@@ -5,12 +5,15 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.DisplayCutout;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -23,8 +26,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.window.OnBackInvokedDispatcher;
 
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -87,11 +88,11 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new Client());
 
-        ViewCompat.setOnApplyWindowInsetsListener(web, (v, insets) -> {
-            Insets i = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            insL = i.left; insT = i.top; insR = i.right; insB = i.bottom;
-            v.post(() -> js("window.__cbIns&&window.__cbIns()"));
-            return WindowInsetsCompat.CONSUMED;
+        // Çentik payı: doğrudan çentikten (DisplayCutout) ve görünen sistem çubuklarından okunur.
+        // MIUI gibi arayüzlerde genel kenar payı sıfır gelebildiği için eski APK'daki bu yöntem kullanılır.
+        w.getDecorView().setOnApplyWindowInsetsListener((v, in) -> {
+            updInsets(in);
+            return v.onApplyWindowInsets(in);
         });
 
         if (Build.VERSION.SDK_INT >= 33) {
@@ -101,6 +102,46 @@ public class MainActivity extends Activity {
 
         hideBars();
         web.loadUrl(SITE);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void updInsets(WindowInsets in) {
+        if (in == null) in = getWindow().getDecorView().getRootWindowInsets();
+        if (in == null) return;
+        int l = 0, t = 0, r = 0, b = 0;
+        if (Build.VERSION.SDK_INT >= 28) {
+            DisplayCutout c = in.getDisplayCutout();
+            if (c != null) {
+                l = c.getSafeInsetLeft(); t = c.getSafeInsetTop(); r = c.getSafeInsetRight(); b = c.getSafeInsetBottom();
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.graphics.Insets c = in.getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout());
+            android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars());
+            l = Math.max(l, Math.max(c.left, s.left)); t = Math.max(t, Math.max(c.top, s.top));
+            r = Math.max(r, Math.max(c.right, s.right)); b = Math.max(b, Math.max(c.bottom, s.bottom));
+        } else {
+            l = Math.max(l, in.getSystemWindowInsetLeft()); t = Math.max(t, in.getSystemWindowInsetTop());
+            r = Math.max(r, in.getSystemWindowInsetRight()); b = Math.max(b, in.getSystemWindowInsetBottom());
+        }
+        if (l != insL || t != insT || r != insR || b != insB) {
+            insL = l; insT = t; insR = r; insB = b;
+            js("window.__cbIns&&window.__cbIns()");
+        }
+    }
+
+    private void refreshInsets() {
+        View d = getWindow().getDecorView();
+        d.post(() -> {
+            updInsets(null);
+            d.requestApplyInsets();
+        });
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        refreshInsets();
     }
 
     private void hideBars() {
@@ -126,7 +167,10 @@ public class MainActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) hideBars();
+        if (hasFocus) {
+            hideBars();
+            refreshInsets();
+        }
     }
 
     @Override
@@ -253,6 +297,12 @@ public class MainActivity extends Activity {
         }
 
         @Override
+        public void onPageFinished(WebView view, String url) {
+            refreshInsets();
+            js("window.__cbIns&&window.__cbIns()");
+        }
+
+        @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
             String url = req.getUrl().toString();
             if (url.startsWith(SITE)) return false;
@@ -323,6 +373,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String ins() {
+            runOnUiThread(() -> updInsets(null));
             return insL + "," + insT + "," + insR + "," + insB;
         }
 
