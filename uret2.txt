@@ -1,0 +1,40 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  50%|█████     | 3/6 [00:00<00:00,  6.55it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:07<00:01,  1.85s/it]Fetching 6 files: 100%|██████████| 6/6 [00:11<00:00,  2.28s/it]Fetching 6 files: 100%|██████████| 6/6 [00:11<00:00,  1.87s/it]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+Downloading: "https://github.com/explosion/spacy-pkuseg/releases/download/v0.0.26/spacy_ontonotes.zip" to /home/runner/.pkuseg/spacy_ontonotes.zip
+  0%|          | 0/34567143 [00:00<?, ?it/s] 62%|██████▏   | 21577728/34567143 [00:00<00:00, 215730166.38it/s]100%|██████████| 34567143/34567143 [00:00<00:00, 222721982.39it/s]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+The following generation flags are not valid and may be ignored: ['output_attentions']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+WARNING:transformers.generation.configuration_utils:The following generation flags are not valid and may be ignored: ['output_attentions']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+loaded PerthNet (Implicit) at step 250,000
+{'n': '3a', 'i': 0, 'ex': 0.9, 'cfg': 0.3, 'seed': 101, 'f': 'out/d3a_0.wav', 'sec': 3.72, 'metin': 'Dükkanını güzelleştir, herkesin gözü sende olsun!'}
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+{'n': '3a', 'i': 1, 'ex': 0.9, 'cfg': 0.3, 'seed': 202, 'f': 'out/d3a_1.wav', 'sec': 3.88, 'metin': 'Dükkanını güzelleştir, herkesin gözü sende olsun!'}
+{'n': '3a', 'i': 2, 'ex': 1.0, 'cfg': 0.3, 'seed': 303, 'f': 'out/d3a_2.wav', 'sec': 3.96, 'metin': 'Dükkanını güzelleştir, herkesin gözü sende olsun!'}
+{'n': '3a', 'i': 3, 'ex': 0.8, 'cfg': 0.4, 'seed': 404, 'f': 'out/d3a_3.wav', 'sec': 3.96, 'metin': 'Dükkanını güzelleştir, herkesin gözü sende olsun!'}
+{'n': '3a', 'i': 4, 'ex': 0.9, 'cfg': 0.35, 'seed': 505, 'f': 'out/d3a_4.wav', 'sec': 4.0, 'metin': 'Dükkanını güzelleştir, herkesin gözü sende olsun!'}
+{'n': '3a', 'i': 5, 'ex': 1.0, 'cfg': 0.4, 'seed': 606, 'f': 'out/d3a_5.wav', 'sec': 3.4, 'metin': 'Dükkanını güzelleştir, herkesin gözü sende olsun!'}
+{'n': '3b', 'i': 0, 'ex': 0.9, 'cfg': 0.3, 'seed': 101, 'f': 'out/d3b_0.wav', 'sec': 4.36, 'metin': 'Tabelasından vitrinine, dükkanını baştan yarat!'}
+{'n': '3b', 'i': 1, 'ex': 0.9, 'cfg': 0.3, 'seed': 202, 'f': 'out/d3b_1.wav', 'sec': 5.16, 'metin': 'Tabelasından vitrinine, dükkanını baştan yarat!'}
+{'n': '3b', 'i': 2, 'ex': 1.0, 'cfg': 0.3, 'seed': 303, 'f': 'out/d3b_2.wav', 'sec': 3.32, 'metin': 'Tabelasından vitrinine, dükkanını baştan yarat!'}
+{'n': '3b', 'i': 3, 'ex': 0.8, 'cfg': 0.4, 'seed': 404, 'f': 'out/d3b_3.wav', 'sec': 4.16, 'metin': 'Tabelasından vitrinine, dükkanını baştan yarat!'}
+{'n': '3b', 'i': 4, 'ex': 0.9, 'cfg': 0.35, 'seed': 505, 'f': 'out/d3b_4.wav', 'sec': 4.4, 'metin': 'Tabelasından vitrinine, dükkanını baştan yarat!'}
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+{'n': '3b', 'i': 5, 'ex': 1.0, 'cfg': 0.4, 'seed': 606, 'f': 'out/d3b_5.wav', 'sec': 15.16, 'metin': 'Tabelasından vitrinine, dükkanını baştan yarat!'}
+{'n': '7a', 'i': 0, 'ex': 0.9, 'cfg': 0.3, 'seed': 101, 'f': 'out/d7a_0.wav', 'sec': 3.6, 'metin': 'Çorbacı Simülatörü! Hemen ücretsiz oyna!'}
+{'n': '7a', 'i': 1, 'ex': 0.9, 'cfg': 0.3, 'seed': 202, 'f': 'out/d7a_1.wav', 'sec': 3.76, 'metin': 'Çorbacı Simülatörü! Hemen ücretsiz oyna!'}
+{'n': '7a', 'i': 2, 'ex': 1.0, 'cfg': 0.3, 'seed': 303, 'f': 'out/d7a_2.wav', 'sec': 4.44, 'metin': 'Çorbacı Simülatörü! Hemen ücretsiz oyna!'}
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+{'n': '7a', 'i': 3, 'ex': 0.8, 'cfg': 0.4, 'seed': 404, 'f': 'out/d7a_3.wav', 'sec': 2.76, 'metin': 'Çorbacı Simülatörü! Hemen ücretsiz oyna!'}
+{'n': '7a', 'i': 4, 'ex': 0.9, 'cfg': 0.35, 'seed': 505, 'f': 'out/d7a_4.wav', 'sec': 3.96, 'metin': 'Çorbacı Simülatörü! Hemen ücretsiz oyna!'}
+{'n': '7a', 'i': 5, 'ex': 1.0, 'cfg': 0.4, 'seed': 606, 'f': 'out/d7a_5.wav', 'sec': 3.88, 'metin': 'Çorbacı Simülatörü! Hemen ücretsiz oyna!'}
+{'n': '7b', 'i': 0, 'ex': 0.9, 'cfg': 0.3, 'seed': 101, 'f': 'out/d7b_0.wav', 'sec': 3.72, 'metin': "Çorbacı Simülatörü'nü hemen ücretsiz oyna!"}
+{'n': '7b', 'i': 1, 'ex': 0.9, 'cfg': 0.3, 'seed': 202, 'f': 'out/d7b_1.wav', 'sec': 4.96, 'metin': "Çorbacı Simülatörü'nü hemen ücretsiz oyna!"}
+{'n': '7b', 'i': 2, 'ex': 1.0, 'cfg': 0.3, 'seed': 303, 'f': 'out/d7b_2.wav', 'sec': 4.32, 'metin': "Çorbacı Simülatörü'nü hemen ücretsiz oyna!"}
+{'n': '7b', 'i': 3, 'ex': 0.8, 'cfg': 0.4, 'seed': 404, 'f': 'out/d7b_3.wav', 'sec': 4.36, 'metin': "Çorbacı Simülatörü'nü hemen ücretsiz oyna!"}
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+{'n': '7b', 'i': 4, 'ex': 0.9, 'cfg': 0.35, 'seed': 505, 'f': 'out/d7b_4.wav', 'sec': 4.04, 'metin': "Çorbacı Simülatörü'nü hemen ücretsiz oyna!"}
+{'n': '7b', 'i': 5, 'ex': 1.0, 'cfg': 0.4, 'seed': 606, 'f': 'out/d7b_5.wav', 'sec': 4.2, 'metin': "Çorbacı Simülatörü'nü hemen ücretsiz oyna!"}
