@@ -59,19 +59,25 @@ jobs:
           CORBACI_KS_PASS: ${{ secrets.CORBACI_KEYSTORE_PASSWORD || 'gecici-anahtar' }}
         run: |
           set -o pipefail
-          gradle --no-daemon --stacktrace bundleRelease assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
+          gradle --no-daemon --stacktrace bundlePlayRelease assembleWebRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Dosyaları topla
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/bundle/release/*.aab dist/corbaci.aab
-          cp android/app/build/outputs/apk/release/*.apk dist/corbaci.apk
+          cp android/app/build/outputs/bundle/playRelease/*.aab dist/corbaci.aab
+          cp android/app/build/outputs/apk/web/release/*.apk dist/corbaci.apk
           ls -la dist
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           { echo "== apksigner"; "$BT/apksigner" verify --print-certs dist/corbaci.apk 2>&1 | head -6;
             echo "== aab imzası"; jarsigner -verify dist/corbaci.aab 2>&1 | tail -2;
             echo "== badging"; "$BT/aapt2" dump badging dist/corbaci.apk 2>&1 | grep -E "^package|sdkVersion|targetSdkVersion|application-label:|uses-permission" ; } > "$RUNNER_TEMP/verify.txt" 2>&1 || true
           cat "$RUNNER_TEMP/verify.txt"
+          # Uygulama içi güncelleme bu dosyaya bakar: yalnız yeni APK yüklendikten sonra yayınlanır.
+          VC=$("$BT/aapt2" dump badging dist/corbaci.apk | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)
+          VN=$("$BT/aapt2" dump badging dist/corbaci.apk | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          test -n "$VC"
+          printf '{"code":%s,"name":"%s","size":%s}\n' "$VC" "$VN" "$(stat -c %s dist/corbaci.apk)" > dist/corbaci.json
+          cat dist/corbaci.json | tee -a "$RUNNER_TEMP/verify.txt"
 
       - name: Sürümü yayınla
         if: env.SIGNED == '1'
@@ -82,6 +88,7 @@ jobs:
             gh release create android --title "Çorbacı Simülatörü – Android" --notes "Telefona kurmak için corbaci.apk dosyasını indir. Google Play için corbaci.aab kullanılır. Oyun her açılışta kendiliğinden güncellenir." --latest
           fi
           gh release upload android dist/corbaci.apk dist/corbaci.aab --clobber
+          gh release upload android dist/corbaci.json --clobber
 
       - name: Derleme kaydını ci-log dalına yaz
         if: always()

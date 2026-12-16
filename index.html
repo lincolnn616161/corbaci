@@ -543,6 +543,8 @@ claude-share{--claude-height:28px;--claude-radius:9px;--claude-font-family:var(-
 .cdst{min-height:16px;font-size:11px;color:var(--muted);margin-bottom:6px}.cdst.pv{color:var(--good,#6fd59a)}.cdst.nv{color:var(--bad,#e8735d)}
 .btn.wa{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .gotg.sm svg{width:44px;height:44px}
+.upbar{height:12px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}.upbar i{display:block;height:100%;background:var(--gold);transition:width .3s}.upct{text-align:center;font-weight:800;color:var(--gold);margin:0 0 6px}
+.adr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.adbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.adbox span{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);width:100%}.adbox b{flex:1;font-size:16px;letter-spacing:.06em;color:var(--gold)}.adl{font-size:10.5px;color:var(--muted);align-self:center}.adq .btn.on{border-color:var(--gold-line);color:var(--gold)}
 .adf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adf label,.adf1{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted)}.adf .cdt,.adf1 .cdt{margin:0}
 .adq{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.alog{display:flex;flex-direction:column;font-size:10px;color:var(--muted);margin:2px 0 6px}
 .agnote{font-style:italic;color:var(--soft)}.admrep{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin:6px 0}
@@ -1023,7 +1025,7 @@ const PLATFORM=IS_NATIVE&&typeof CAPN.getPlatform==='function'?CAPN.getPlatform(
 const plug=n=>(IS_NATIVE&&CAPN.Plugins&&CAPN.Plugins[n])||null;
 const pcall=(p,f,a)=>{try{if(p&&typeof p[f]==='function'){const r=p[f](a);if(r&&typeof r.catch==='function')r.catch(()=>{});return r}}catch(e){}return null};
 const STORE_URL={android:'',ios:''};   // mağaza bağlantıları yayından sonra buraya yazılır
-const APP_VERSION='5.6.0';               // mağaza sürüm numarasıyla aynı tutulur
+const APP_VERSION='5.6.1';               // mağaza sürüm numarasıyla aynı tutulur
 const SUPPORT_EMAIL='';                  // destek e-postası mağaza paketinde yazılır
 const POLICY_DATE={tr:'16 Aralık 2026',en:'December 16, 2026'};
 const CAN_VIB=IS_NATIVE||(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function');
@@ -3625,8 +3627,9 @@ function settingsHTML(){
     '<div class="setc"><div class="seth"'+tx('>OYUN<','>GAME<')+'/div><div class="setb"><button class="btn" type="button" data-m="rename"'+tx('>Dükkan adını değiştir<','>Rename the shop<')+'/button><button class="btn" type="button" data-m="help"'+tx('>Nasıl oynanır<','>How to play<')+'/button>'+
     (NET_ON&&!G.net.off&&G.net.uid?'<button class="btn" type="button" data-m="blklist">'+tx('Engellenenler','Blocked players')+'</button><button class="btn danger" type="button" data-m="ndel">'+tx('Çevrimiçi verilerimi sil','Delete my online data')+'</button>':'')+
     '<button class="btn" type="button" data-m="svout">'+tx('Kaydını taşı','Move your save')+'</button><button class="btn" type="button" data-m="svin">'+tx('Kayıt kodu yükle','Load a save code')+'</button><button class="btn" type="button" data-m="store"'+tx('>Mağaza<','>Store<')+'/button><button class="btn" type="button" data-m="savenow"'+tx('>Şimdi kaydet<','>Save now<')+'/button>'+share+(ADMIN?'<button class="btn adm" type="button" data-m="admin">'+tx('Yönetici paneli','Admin panel')+'</button>':'')+'<button class="btn" type="button" data-m="legal">'+tx('Gizlilik ve lisanslar','Privacy and licenses')+'</button><button class="btn danger" type="button" data-m="newgame"'+tx('>Yeni oyun başlat<','>Start a new game<')+'/button></div>'+
+    (IS_NATIVE||G.notch===1||(rawIns&&['l','t','r','b'].some(k=>rawIns[k]>0))?'<div class="setr" title="'+tx('Çentiğin ya da kamera deliğinin olduğu yan.','The side with the notch or camera hole.')+'"><span>'+tx('Çentik tarafı','Notch side')+'</span><div class="seg">'+[[0,tx('Boş bırak','Keep clear')],[1,tx('Ekranı doldur','Fill the screen')]].map(o=>'<button type="button" data-m="notch:'+o[0]+'" class="'+((G.notch===1?1:0)===o[0]?'on':'')+'" aria-pressed="'+((G.notch===1?1:0)===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>':'')+
     '<div class="setr" title="'+tx('Kavisli ya da çentikli ekranlarda kenarlar kesiliyorsa artır.','Raise it if the edges get cut off on a curved or notched screen.')+'"><span>'+tx('Ekran kenar payı','Screen margin')+'</span><div class="seg">'+[tx('Oto','Auto'),tx('Az','S'),tx('Orta','M'),tx('Çok','L')].map((t,i)=>'<button type="button" data-m="edge:'+i+'" class="'+((G.edge|0)===i?'on':'')+'" aria-pressed="'+((G.edge|0)===i)+'">'+t+'</button>').join('')+'</div></div>'+
-    (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+(()=>{const g=IS_NATIVE?hostDiag():null;if(!g)return '';const f=x=>Array.isArray(x)?x.join('/'):'-';return '<br>'+tx('Uygulama ','App ')+(g.ver||'?')+' · Android '+(g.sdk||'?')+' · '+tx('çentik ','notch ')+f(g.notch)+' · '+tx('güvenli ','safe ')+f(g.safe)+' · '+tx('pencere ','window ')+f(g.win)+'/'+f(g.real)})()+(NET_ON&&G.net.uid&&!G.net.off?' · <button type="button" class="lnk" data-m="uidcopy">'+tx('Oyuncu kimliğini kopyala','Copy player ID')+'</button>':'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
+    (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+(()=>{const g=IS_NATIVE?hostDiag():null;if(!g)return '';const f=x=>Array.isArray(x)?x.join('/'):'-';return '<br>'+tx('Uygulama ','App ')+(g.ver||'?')+' · Android '+(g.sdk||'?')+' · '+tx('çentik ','notch ')+f(g.notch)+' · '+tx('güvenli ','safe ')+f(g.safe)+' · '+tx('pencere ','window ')+f(g.win)+'/'+f(g.real)+(g.pos?'@'+f(g.pos):'')})()+(natPending()?' · <button type="button" class="lnk" data-m="updopen">'+tx('Uygulamayı güncelle','Update the app')+'</button>':'')+(NET_ON&&G.net.uid&&!G.net.off?' · <button type="button" class="lnk" data-m="uidcopy">'+tx('Oyuncu kimliğini kopyala','Copy player ID')+'</button>':'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
 }
 function showSettings(){if(G&&ready&&!tutActive()){openModal(settingsHTML,true,false,'wide');if(NET_ON&&!NET.admin&&G.net.uid&&!G.net.off){NET.adminChk=false;netCycle('poll')}}}
 function helpHTML(){
@@ -3652,7 +3655,9 @@ function modalAction(m,btn){
     case 'nrepw':repWhy=arg;$('#sheet').innerHTML=reportHTML();break;
     case 'nrepgo':hideModal();netReport();break;
     case 'nvis':hideModal();openVisit('n:'+arg);break;
-    case 'admq':{admRead();const v=parseInt(arg,10)||0;admDraft.amt=v?String((parseInt(admDraft.amt,10)||0)+v):'';$('#sheet').innerHTML=admSendHTML();break}
+    case 'admq':{admRead();const v=parseInt(arg,10)||0;admDraft.amt=v?String(Math.min(1e12,(parseInt(admDraft.amt,10)||0)+v)):'';$('#sheet').innerHTML=admSendHTML();break}
+    case 'admpick':admRead();admDraft.code=arg;$('#sheet').innerHTML=admSendHTML();break;
+    case 'admkp':admRead();kpMode='admin';fcVal=admDraft.code||'';$('#sheet').innerHTML=friendAddHTML();break;
     case 'admgo':admGo();break;
     case 'admyes':admYes();break;
     case 'admban':admBan(arg);break;
@@ -3664,6 +3669,8 @@ function modalAction(m,btn){
     case 'ndelyes':{const b=$('#sheet [data-m=ndelyes]');if(b){b.disabled=true;b.textContent=tx('Siliniyor…','Deleting…')}netDeleteAll();break}
     case 'uidcopy':copyPlain(G.net.uid,tx('Oyuncu kimliğin kopyalandı. ','Your player ID was copied. ')+(NET.admin?tx('Yöneticisin.','You are an admin.'):NET.adminSt===403?tx('Yönetici kontrolü: Firebase kuralları eski, yeni kuralları yayınla.','Admin check: the Firebase rules are outdated; publish the new rules.'):NET.adminSt===404?tx('Yönetici kontrolü: admins koleksiyonunda bu kimlik bulunamadı.','Admin check: this ID isn\'t in the admins collection.'):tx('Yönetici kontrolü yapılamadı, internetini kontrol et.','The admin check couldn\'t run; check your connection.')));break;
     case 'appdl':{hideModal();try{window.CorbaciHost.open(APK_URL)}catch(e){}break}
+    case 'updgo':{try{window.CorbaciHost.updGo()}catch(e){}const sh=$('#sheet');if(sh&&sh.classList.contains('nupd'))setTimeout(()=>{if(modalOpen&&sh.classList.contains('nupd'))sh.innerHTML=updHTML()},300);break}
+    case 'updopen':updOpen();break;
     case 'nrej':hideModal();netReject(arg);break;
     case 'nsend':hideModal();netAddByCode(arg);break;
     case 'ngok':hideModal();netClaim(arg);setTimeout(netNotify,300);break;
@@ -3683,6 +3690,7 @@ function modalAction(m,btn){
     case 'dash':hideModal();dashResolve(arg);break;
     case 'restart':startFresh(G.name);break;
     case 'savenow':saveGame(true);break;
+    case 'notch':G.notch=arg==='1'?1:0;lastFit='';needSize=true;fit();reSet();saveGame(false);break;
     case 'edge':G.edge=clamp(parseInt(arg,10)||0,0,3);lastFit='';needSize=true;fit();reSet();saveGame(false);break;
     case 'mus':case 'sfx':
       G[m]=clamp(parseInt(arg,10)||0,0,3);unlockAudio();applyVolumes();musicSync();
@@ -3705,7 +3713,7 @@ function modalAction(m,btn){
     case 'mga':hideModal();mgrFill(arg);break;
     case 'mgrset':if(arg==='auto')G.mgrAuto=!G.mgrAuto;else G.mgrAsk=!G.mgrAsk;$('#sheet').innerHTML=mgrSetHTML();saveGame(false);if(view==='personel')renderPersonel();break;
     case 'fck':if(arg==='del')fcVal=fcVal.slice(0,-1);else if(fcVal.length<6&&LB_ALPHA.indexOf(arg)>=0)fcVal+=arg;buzz('tap');$('#sheet').innerHTML=friendAddHTML();break;
-    case 'fcok':if(fcVal.length===6){const c=fcVal;fcVal='';hideModal();netAddByCode(c)}break;
+    case 'fcok':if(fcVal.length===6){const c=fcVal;fcVal='';if(kpMode==='admin'){kpMode='friend';admDraft.code=c;$('#sheet').innerHTML=admSendHTML()}else{hideModal();netAddByCode(c)}}break;
     case 'shop':hideModal();ui.shop=arg==='main'||G.branches.some(b=>b.id===arg)?arg:'main';if(ui.shop!=='main'&&ui.sub.dukkan==='sube')ui.sub.dukkan='gelistir';if(view==='dukkan')renderDukkan();break;
     case 'rvtr':{const q=arg.split(':'),id=parseInt(q[0],10);transfer(id,parseInt(q[1],10));if(rivalById(id))$('#sheet').innerHTML=rivalHTML(id);if(view==='piyasa')renderMarket();break;}
     case 'rvbuy':{const id=parseInt(arg,10);if(buyRival(id))hideModal();if(view==='piyasa')renderMarket();break;}
@@ -3980,11 +3988,13 @@ function lbRow(rank,nm,score,sub,me,extra){
 }
 /* arkadaş kodu girişi: kendi tuş takımı (ekran döndürülmüş olsa da çalışır) */
 let fcVal='';
+let kpMode='friend';
 function friendAddHTML(){
+  const adm=kpMode==='admin';
   let slots='';for(let i=0;i<6;i++)slots+='<span class="'+(i<fcVal.length?'on':'')+'">'+(fcVal[i]||'')+'</span>';
-  return '<h2>'+tx('Arkadaş ekle','Add a friend')+'</h2><p>'+tx('Arkadaşının 6 haneli arkadaş kodunu yaz. Ekle\'ye basınca ona arkadaşlık isteği gider; kabul edince arkadaş olursunuz.','Type your friend\'s 6-character friend code. Tap Add to send them a friend request; once they accept, you\'re friends.')+'</p><div class="fcs">'+slots+'</div><div class="fck">'+
+  return '<h2>'+(adm?tx('Alıcının kodu','Recipient\'s code'):tx('Arkadaş ekle','Add a friend'))+'</h2><p>'+(adm?tx('Para göndereceğin oyuncunun 6 haneli arkadaş kodunu yaz.','Type the 6-character friend code of the player you\'re sending money to.'):tx('Arkadaşının 6 haneli arkadaş kodunu yaz. Ekle\'ye basınca ona arkadaşlık isteği gider; kabul edince arkadaş olursunuz.','Type your friend\'s 6-character friend code. Tap Add to send them a friend request; once they accept, you\'re friends.'))+'</p><div class="fcs">'+slots+'</div><div class="fck">'+
     LB_ALPHA.split('').map(c=>'<button type="button" data-m="fck:'+c+'">'+c+'</button>').join('')+'<button type="button" class="w" data-m="fck:del" aria-label="'+tx('Sil','Delete')+'">⌫</button></div>'+
-    '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Vazgeç','Cancel')+'</button><button class="btn primary" type="button" data-m="fcok" style="flex:1"'+(fcVal.length===6?'':' disabled')+'>'+tx('Ekle','Add')+'</button></div>';
+    '<div class="srow"><button class="btn" type="button" data-m="'+(adm?'adm:send':'close')+'">'+tx('Vazgeç','Cancel')+'</button><button class="btn primary" type="button" data-m="fcok" style="flex:1"'+(fcVal.length===6?'':' disabled')+'>'+(adm?tx('Tamam','OK'):tx('Ekle','Add'))+'</button></div>';
 }
 /* ================= ARKADAŞ: dükkan ziyareti ve günlük ücretsiz hediye =================
    Her oyuncu kendi sıralama kaydına dükkan özetini (v) ve gönderdiği son hediyeleri (g) yazar.
@@ -4489,17 +4499,19 @@ function netAdmClaim(id){
 /* yönetici: koda para gönder */
 let admDraft={code:'',amt:'',note:''},admTarget=null;
 function admSendHTML(){
-  const d=admDraft,q=[1000,10000,100000,1000000,10000000];
-  return '<h2>'+tx('Oyuncuya para gönder','Send money to a player')+'</h2><p>'+tx('Arkadaş kodunu ve tutarı yaz. Oyuncu oyuna girince “Oyun yönetiminden hediye” bildirimiyle karşılanır.','Enter the friend code and the amount. The player sees a “Gift from the game team” notification when they open the game.')+'</p>'+
-    '<div class="adf"><label><span>'+tx('Arkadaş kodu','Friend code')+'</span><input class="cdt" id="adCode" maxlength="6" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" value="'+esc(d.code)+'" placeholder="ABC234"></label>'+
-    '<label><span>'+tx('Tutar (₺)','Amount (₺)')+'</span><input class="cdt" id="adAmt" inputmode="numeric" autocomplete="off" value="'+esc(d.amt)+'" placeholder="100000"></label></div>'+
-    '<div class="adq">'+q.map(v=>'<button class="btn sm" type="button" data-m="admq:'+v+'">+'+kmoney(v)+'</button>').join('')+'<button class="btn sm" type="button" data-m="admq:0">'+tx('Sıfırla','Clear')+'</button></div>'+
+  const d=admDraft,q=[1000,10000,100000,1000000,10000000],amt=parseInt(d.amt,10)||0,N=G.net;
+  const fr=Object.keys(N.fr).map(u=>({c:N.fr[u].c,n:netName((NET.players[u]||{}).name||N.fr[u].n,N.fr[u].c)})).filter(x=>x.c);
+  return '<h2>'+tx('Oyuncuya para gönder','Send money to a player')+'</h2>'+
+    '<div class="adr"><div class="adbox"><span>'+tx('ALICI','RECIPIENT')+'</span><b>'+(d.code?esc(d.code):'——————')+'</b><button class="btn sm" type="button" data-m="admkp">'+tx('Kodu tuşla','Type the code')+'</button></div>'+
+    '<div class="adbox"><span>'+tx('TUTAR','AMOUNT')+'</span><b>'+(amt?money(amt):'0 ₺')+'</b><button class="btn sm" type="button" data-m="admq:0">'+tx('Sıfırla','Clear')+'</button></div></div>'+
+    (fr.length?'<div class="adq"><span class="adl">'+tx('Arkadaşların:','Your friends:')+'</span>'+fr.map(x=>'<button class="btn sm'+(d.code===x.c?' on':'')+'" type="button" data-m="admpick:'+esc(x.c)+'">'+esc(x.n)+'</button>').join('')+'</div>':'')+
+    '<div class="adq"><span class="adl">'+tx('Ekle:','Add:')+'</span>'+q.map(v=>'<button class="btn sm" type="button" data-m="admq:'+v+'">+'+kmoney(v)+'</button>').join('')+'</div>'+
     '<label class="adf1"><span>'+tx('Mesaj (isteğe bağlı)','Message (optional)')+'</span><input class="cdt" id="adNote" maxlength="80" autocomplete="off" value="'+esc(d.note)+'" placeholder="'+tx('Örn. Yeni yıl hediyesi','e.g. New Year gift')+'"></label>'+
     '<div class="cdst" id="adSt" role="status"></div>'+
-    (NET.alog.length?'<div class="alog">'+NET.alog.slice(-4).reverse().map(l=>'<span>'+esc(l)+'</span>').join('')+'</div>':'')+
-    '<div class="srow"><button class="btn" type="button" data-m="admin">'+tx('Yönetici paneline dön','Back to the admin panel')+'</button><button class="btn primary" type="button" data-m="admgo" style="flex:1">'+tx('Devam','Continue')+'</button></div>';
+    (NET.alog.length?'<div class="alog">'+NET.alog.slice(-3).reverse().map(l=>'<span>'+esc(l)+'</span>').join('')+'</div>':'')+
+    '<div class="srow"><button class="btn" type="button" data-m="admin">'+tx('Yönetici paneline dön','Back to the admin panel')+'</button><button class="btn primary" type="button" data-m="admgo" style="flex:1"'+(PID_RE.test(d.code)&&amt>0?'':' disabled')+'>'+tx('Devam','Continue')+'</button></div>';
 }
-function admRead(){const c=$('#adCode'),a=$('#adAmt'),n=$('#adNote');if(c)admDraft.code=c.value.trim().toUpperCase();if(a)admDraft.amt=a.value.replace(/\D/g,'');if(n)admDraft.note=n.value.trim().slice(0,80)}
+function admRead(){const n=$('#adNote');if(n)admDraft.note=n.value.trim().slice(0,80)}
 async function admGo(){
   admRead();const st=$('#adSt'),say=(t,c)=>{if(st){st.className='cdst '+(c||'');st.innerHTML=t}};
   const c=admDraft.code,amt=parseInt(admDraft.amt,10)||0;
@@ -4637,18 +4649,61 @@ function copyPlain(t,okMsg){
   fb();
 }
 /* Android uygulaması: kabuğun yeni sürümü varsa (Google Play dışından kurulduysa) haber ver */
-const NATIVE_LATEST=2,APK_URL='https://github.com/lincolnn616161/corbaci/releases/latest/download/corbaci.apk';
+const NATIVE_LATEST=4,APK_URL='https://github.com/lincolnn616161/corbaci/releases/latest/download/corbaci.apk';
+/* Android uygulamasının güncellemesi. 1.3 ve sonrası kendini içeriden günceller (CorbaciHost.upd/updGo);
+   daha eski kabuklar için son bir kez "İndir" yolu gösterilir. Play'den kurulanlara hiç sorulmaz. */
+let updShown='',updTries=0,updSetK='';
+function hostUpd(){const H=window.CorbaciHost;if(!H||typeof H.upd!=='function')return null;try{const o=JSON.parse(String(H.upd()));return o&&typeof o==='object'?o:null}catch(e){return null}}
+function natSrc(){try{const H=window.CorbaciHost;return H&&typeof H.src==='function'?String(H.src()):''}catch(e){return ''}}
+function natVer(){try{return parseInt(window.CorbaciHost.ver(),10)||0}catch(e){return 0}}
+/* güncelleme var mı: {name} ya da null */
+function natPending(){
+  if(!IS_NATIVE||!window.CorbaciHost||typeof window.CorbaciHost.ver!=='function'||natSrc()==='com.android.vending')return null;
+  const u=hostUpd();
+  if(u)return u.on&&u.code>u.cur&&u.st!=='none'?{key:'u'+u.code,name:String(u.name||'')}:null;
+  return natVer()<NATIVE_LATEST?{key:'v'+NATIVE_LATEST,name:''}:null;
+}
 function nativeCheck(){
   try{
-    const H=window.CorbaciHost;if(!IS_NATIVE||!H||typeof H.ver!=='function')return;
-    const v=parseInt(H.ver(),10)||0,src=typeof H.src==='function'?String(H.src()):'';
-    let last='';try{last=localStorage.getItem('corbaci-natask')||''}catch(e){}
-    if(v>=NATIVE_LATEST||src==='com.android.vending'||last===dayKey())return;
-    try{localStorage.setItem('corbaci-natask',dayKey())}catch(e){}
-    openModal(()=>'<h2>'+tx('Uygulamanın yeni sürümü hazır','A new version of the app is ready')+'</h2><p>'+tx('Oyun kendiliğinden güncelleniyor, ama uygulamanın kendisinin de yeni bir sürümü var. İndirip kurman yeterli; kaydın korunur.','The game updates itself, but there\'s also a new version of the app. Just download and install it; your save is kept.')+'</p>'+
-      '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Sonra','Later')+'</button><button class="btn primary" type="button" data-m="appdl" style="flex:1">'+tx('İndir','Download')+'</button></div>',true,false,'nreq');
+    const p=natPending();if(!p)return;
+    const key=dayKey()+':'+p.key;let last='';try{last=localStorage.getItem('corbaci-natask')||''}catch(e){}
+    if(last===key||updShown===key)return;
+    // başka bir pencere ya da eğitim açıksa sonra yeniden dene (önceden pencere sıraya girip kaybolabiliyordu)
+    if(!ready||modalOpen||tutActive()){if(++updTries<200)setTimeout(nativeCheck,3000);return}
+    updShown=key;try{localStorage.setItem('corbaci-natask',key)}catch(e){}
+    openModal(updHTML,true,false,'nreq nupd');
   }catch(e){}
 }
+function updOpen(){hideModal(true);openModal(updHTML,true,false,'nreq nupd')}
+function updHTML(){
+  const u=hostUpd(),T='<h2>'+tx('Uygulamanın yeni sürümü hazır','A new version of the app is ready')+'</h2>',
+    later='<button class="btn" type="button" data-m="close">'+tx('Sonra','Later')+'</button>',
+    dl='<button class="btn" type="button" data-m="appdl">'+tx('Tarayıcıyla indir','Download in browser')+'</button>';
+  if(!u)return T+'<p>'+tx('Bu sürümü bir kez elle kurman gerekiyor; bundan sonra uygulama kendini içeriden, tek dokunuşla güncelleyecek. <b>İndir</b>\'e bas, inen dosyayı aç ve <b>Güncelle</b>\'ye dokun. Kaydın korunur.','You need to install this version by hand once; after that the app updates itself from inside with one tap. Tap <b>Download</b>, open the file and tap <b>Update</b>. Your save is kept.')+'</p>'+
+    '<div class="srow">'+later+'<button class="btn primary" type="button" data-m="appdl" style="flex:1">'+tx('İndir','Download')+'</button></div>';
+  const nm=u.name?' '+esc(u.name):'',pct=clamp(num(u.pct,0),0,100)|0;
+  switch(u.st){
+    case 'dl':return T+'<p>'+tx('Sürüm'+nm+' indiriliyor…','Downloading version'+nm+'…')+'</p><div class="upbar" role="progressbar" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><p class="upct">%'+pct+'</p>'+
+      '<div class="srow"><button class="btn" type="button" data-m="close" style="flex:1">'+tx('Oynamaya devam et','Keep playing')+'</button></div>';
+    case 'inst':case 'confirm':return T+'<p>'+tx('Android\'in kurulum penceresi açılıyor. Orada <b>Güncelle</b>\'ye dokun. Kurulum bitince oyunu yeniden aç; kaydın olduğu gibi kalır.','Android\'s install window is opening. Tap <b>Update</b> there. When it\'s done, open the game again; your save stays as it is.')+'</p>'+
+      '<div class="srow">'+later+'<button class="btn primary" type="button" data-m="updgo" style="flex:1">'+tx('Kurulum penceresini yeniden aç','Open the install window again')+'</button></div>';
+    case 'perm':return T+'<p>'+tx('Telefonun, uygulamanın kendi güncellemesini kurmasına <b>bir kez</b> izin vermeni istiyor. Açılan ekranda <b>Bu kaynaktan izin ver</b> seçeneğini aç ve geri dön; güncelleme kendiliğinden başlar.','Your phone asks you to allow the app to install its own update <b>once</b>. On the screen that opens, turn on <b>Allow from this source</b> and come back; the update starts by itself.')+'</p>'+
+      '<div class="srow">'+later+'<button class="btn primary" type="button" data-m="updgo" style="flex:1">'+tx('İzin ekranını aç','Open the permission screen')+'</button></div>';
+    case 'cancel':return T+'<p>'+tx('Kurulum iptal edildi. İstediğin zaman yeniden başlatabilirsin.','The install was cancelled. You can start it again any time.')+'</p>'+
+      '<div class="srow">'+later+'<button class="btn primary" type="button" data-m="updgo" style="flex:1">'+tx('Yeniden dene','Try again')+'</button></div>';
+    case 'err':return T+'<p>'+tx('Güncelleme yapılamadı','The update didn\'t go through')+(u.err?' <span class="lbnote">('+esc(String(u.err).slice(0,80))+')</span>':'')+'. '+tx('İnternet bağlantını kontrol edip yeniden dene.','Check your connection and try again.')+'</p>'+
+      '<div class="srow">'+later+dl+'<button class="btn primary" type="button" data-m="updgo" style="flex:1">'+tx('Yeniden dene','Try again')+'</button></div>';
+    default:return T+'<p>'+tx('Uygulamanın'+nm+' sürümü yayında. Tek dokunuşla indirilip kurulur; kaydın korunur.','Version'+nm+' of the app is out. One tap downloads and installs it; your save is kept.')+'</p>'+
+      '<div class="srow">'+later+'<button class="btn primary" type="button" data-m="updgo" style="flex:1">'+tx('Şimdi güncelle','Update now')+'</button></div>';
+  }
+}
+/* Android kabuğu güncelleme durumu değişince çağırır */
+window.__cbUpd=()=>{try{
+  const sh=$('#sheet');
+  if(modalOpen&&sh&&sh.classList.contains('nupd'))sh.innerHTML=updHTML();
+  else if(modalOpen&&sh&&sh.querySelector('.setg')){const k=JSON.stringify(natPending());if(k!==updSetK){updSetK=k;sh.innerHTML=settingsHTML()}}
+  else nativeCheck();
+}catch(e){}};
 /* Claude bağlantısında: arkadaşlar yeni adreste */
 function netOffHTML(){
   const body=IN_ARTIFACT
@@ -5572,7 +5627,7 @@ let needSize=true,lastFit='';
 /* güvenli alan: tarayıcının env(safe-area-inset-*) değeri ile Android kabuğunun cihazdan okuduğu
    çentik / damla / kamera deliği ve sistem çubuğu payının büyüğü alınır (bazı WebView sürümleri env değerini 0 verir) */
 const EDGE_PX=[0,8,16,28];
-let fitInfo={vw:0,vh:0,ins:{t:0,r:0,b:0,l:0},s:1,lw:0,lh:0};
+let fitInfo={vw:0,vh:0,ins:{t:0,r:0,b:0,l:0},s:1,lw:0,lh:0},rawIns=null;
 /* Android uygulamasının ham ölçüleri (çentiğin gerçek derinliği, güvenli alan, pencere) */
 function hostDiag(){const H=window.CorbaciHost;if(!H||typeof H.diag!=='function')return null;try{const o=JSON.parse(String(H.diag()));return o&&typeof o==='object'?o:null}catch(e){return null}}
 function hostInsets(){
@@ -5582,11 +5637,19 @@ function hostInsets(){
     // Çentiğin gerçek derinliği biliniyorsa onu kullan: bazı arayüzler (MIUI) güvenli alanı damladan çok daha geniş bildirir.
     const g=hostDiag(),n=g&&Array.isArray(g.notch)&&g.notch.length===4?g.notch.map(Number):null;
     const v=n&&n.every(x=>isFinite(x)&&x>=0)?a.map((x,i)=>n[i]>0?Math.min(x||n[i],n[i]):x):a;
+    // Sistem pencereyi çentikten uzak tutmuşsa (o yanda zaten siyah şerit var) oyun ayrıca pay bırakmaz.
+    if(g&&Array.isArray(g.win)&&Array.isArray(g.real)&&Array.isArray(g.pos)){
+      const W=+g.win[0],H=+g.win[1],RW=+g.real[0],RH=+g.real[1],X=+g.pos[0],Y=+g.pos[1];
+      if(W>0&&RW>0){if(X>2)v[0]=0;if(X+W<RW-2)v[2]=0}
+      if(H>0&&RH>0){if(Y>2)v[1]=0;if(Y+H<RH-2)v[3]=0}
+    }
     return {l:v[0]/d,t:v[1]/d,r:v[2]/d,b:v[3]/d};
   }catch(e){return null}
 }
 function readInsets(){
   const s=getComputedStyle($('#probe')),o={t:parseFloat(s.paddingTop)||0,r:parseFloat(s.paddingRight)||0,b:parseFloat(s.paddingBottom)||0,l:parseFloat(s.paddingLeft)||0},h=hostInsets();
+  rawIns={t:Math.max(o.t,h?h.t:0),r:Math.max(o.r,h?h.r:0),b:Math.max(o.b,h?h.b:0),l:Math.max(o.l,h?h.l:0)};
+  if(G&&G.notch===1)return {t:0,r:0,b:0,l:0};   // Ayarlar › Çentik tarafı › Ekranı doldur
   ['t','r','b','l'].forEach(k=>{o[k]=clamp(Math.round(Math.max(o[k],h?h[k]:0)*10)/10,0,160)});
   return o;
 }
@@ -5786,7 +5849,7 @@ function bind(){
   $('#v-rapor').addEventListener('click',e=>{
     const t=e.target.closest('[data-lbt]');if(t){LB.tab=t.getAttribute('data-lbt');LB.tabSet=true;renderReport();if(NET_ON)netCycle('poll');return}
     if(e.target.closest('[data-lbshare]')){openFShare();return}
-    if(e.target.closest('[data-lbadd]')){fcVal='';openModal(friendAddHTML,false,false,'fca');return}
+    if(e.target.closest('[data-lbadd]')){fcVal='';kpMode='friend';openModal(friendAddHTML,false,false,'fca');return}
     const nq=e.target.closest('[data-nreq]');if(nq){const v=nq.getAttribute('data-nreq');nq.disabled=true;if(v.slice(0,4)==='acc:')netAccept(v.slice(4));else netReject(v.slice(4));return}
     const na=e.target.closest('[data-nadd]');if(na){na.disabled=true;netAddByCode(na.getAttribute('data-nadd'));return}
     if(e.target.closest('[data-npub]')){G.net.pub=!G.net.pub;saveGame(false);NET.pubKey='';NET.lastPub=0;NET.board=null;renderReport();netCycle('poll');return}
@@ -5922,6 +5985,9 @@ const WN_ICON={
 };
 /* sürüm sürüm notlar: oyuncunun görmediği sürümlerin hepsi birlikte gösterilir (en yenisi üstte) */
 const WN=[
+  {v:'5.6.1',items:()=>(IS_NATIVE?[
+    ['away',tx('Uygulama tek dokunuşla güncellenir','The app updates with one tap'),tx('Yeni bir uygulama sürümü çıkınca oyunda "Şimdi güncelle" penceresi açılır; indirme ve kurulum uygulamanın içinden yapılır, dosya aramana gerek kalmaz. Kaydın korunur.','When a new app version is out, an "Update now" window opens in the game; it downloads and installs from inside the app, so there\'s no file to look for. Your save is kept.')],
+    ['screen',tx('Çentik tarafı','Notch side'),tx('Ayarlar\'daki Çentik tarafı ile çentiğin olduğu yanı boş bırakabilir ya da oyunu tüm ekrana yayabilirsin.','With Notch side in Settings you can keep the notch side clear or spread the game across the whole screen.')]]:[])},
   {v:'5.6.0',items:()=>NET_ON?[
     ['gift',tx('Bildir ve engelle','Report and block'),tx('Sıralamada bir oyuncunun yanındaki ⋯ düğmesinden ya da arkadaşının dükkanından onu bildirebilir veya engelleyebilirsin. Engellediğin oyuncu sana istek ya da hediye gönderemez.','Use the ⋯ button next to a player on the leaderboard, or a friend\'s shop, to report or block them. Blocked players can\'t send you requests or gifts.')],
     ['screen',tx('Verilerini silebilirsin','You can delete your data'),tx('Ayarlar\'daki Çevrimiçi verilerimi sil ile sunucudaki dükkan özetini, arkadaş kodunu ve hesabını silebilirsin. Bu cihazdaki oyun kaydın silinmez.','Use Delete my online data in Settings to remove your shop summary, friend code and account from the server. The game saved on this device stays.')]].concat(IS_NATIVE?[['away',tx('Uygulama kendini güncelliyor','The app updates itself'),tx('Android uygulaması oyunu her açılışta internetten güncel haliyle açar. İnternet yoksa son sürümle çalışmaya devam eder.','The Android app opens the latest game from the internet every time. Offline, it keeps working with the last version.')]]:[])
@@ -5951,9 +6017,10 @@ const WN=[
     IS_NATIVE?null:['gift',tx('Arkadaş ziyareti ve hediye','Visit friends and send gifts'),tx('Rapor › Sıralama › Arkadaşlar\'da bir arkadaşına dokun: dükkanını ziyaret et, her gün ücretsiz bir hediye gönder.','In Report › Leaderboard › Friends, tap a friend to visit their shop and send them a free gift every day.')]]}
 ];
 function verCmp(a,b){const A=String(a||'0').split('.').map(n=>parseInt(n,10)||0),B=String(b||'0').split('.').map(n=>parseInt(n,10)||0);for(let i=0;i<3;i++){const d=(A[i]||0)-(B[i]||0);if(d)return d}return 0}
+function wnNew(){let L=[];WN.forEach(w=>{if(verCmp(w.v,G.seenVer)>0)L=L.concat(w.items().filter(Boolean))});return L}
 function whatsNewHTML(){
-  let L=[];WN.forEach(w=>{if(verCmp(w.v,G.seenVer)>0)L=L.concat(w.items().filter(Boolean))});
-  if(!L.length)L=WN[0].items().filter(Boolean);
+  let L=wnNew();
+  if(!L.length)for(const w of WN){L=w.items().filter(Boolean);if(L.length)break}
   setTimeout(()=>{const u=$('#sheet .wnl');if(!u)return;const f=()=>u.classList.toggle('more',u.scrollTop+u.clientHeight<u.scrollHeight-2);f();u.addEventListener('scroll',f,{passive:true})},0);
   return '<div class="wn-h"><span class="pill y">'+tx('YENİ','NEW')+'</span><h2>'+tx('Sürüm '+APP_VERSION+' yenilikleri','What\'s new in version '+APP_VERSION)+'</h2></div>'+
     '<ul class="wnl" data-scroll="1">'+L.map(x=>'<li><span class="wni">'+WN_ICON[x[0]]+'</span><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></li>').join('')+'</ul>'+
@@ -5967,9 +6034,10 @@ function afterLoad(opts){
   const since=G.lastActive;
   loginCheck();
   const tutOn=G.named&&!G.tut.done;
+  setTimeout(nativeCheck,4000);   // uygulama güncellemesi: açık pencere/eğitim bitince sorar
   // önce güncelleme notları (güncellemeden sonraki ilk girişte bir kez), sonra sen yokken ekranı
   const awayFn=G.named&&since>0&&!tutOn&&!(opts&&opts.quiet&&Date.now()-since<60000)?awayScreen(since,true):null;
-  if(G.named&&!tutOn&&G.seenVer!==APP_VERSION)openModal(whatsNewHTML,true,false,'wn');
+  if(G.named&&!tutOn&&G.seenVer!==APP_VERSION){if(wnNew().length)openModal(whatsNewHTML,true,false,'wn');else G.seenVer=APP_VERSION}
   if(awayFn)openModal(awayFn,true,false,'away');
   if(G.phase==='summary'){const r=G.hist.length&&G.hist[G.hist.length-1].day===G.day?G.hist[G.hist.length-1]:null;if(r)showSummary(r);else{G.phase='prep';resetRun();renderServe()}}
   else if(G.phase==='open'&&R&&R.zr)zPrompt();
@@ -5979,7 +6047,7 @@ function afterLoad(opts){
   G.seen=true;
   if(tutOn){readHash();tutStart();return}
   if(canClaim())openModal(loginModalHTML);
-  readHash();netCycle(true);savePending();setTimeout(nativeCheck,4000);
+  readHash();netCycle(true);savePending();
 }
 
 /* ================= DİL ================= */
@@ -6055,7 +6123,7 @@ function start(hot){
   const np=nativeRead();
   Promise.race([cp,new Promise(r=>setTimeout(r,2500))]).then(()=>np).then(n=>{natSv=n;finish()},()=>finish());
 }
-window.__corbaci={get G(){return G},get R(){return R},get ready(){return ready},step:()=>stepMinute(),spawn:()=>spawn(),remote:(k,a)=>spawnRemote(k,a),sync:()=>{syncQueue();refreshTop()},save:()=>saveGame(false),next:()=>nextDay(),fit:()=>{lastFit='';fit()},insp:()=>runInspection(),setDate:f=>{todayFn=f},login:()=>loginCheck(),away:s=>awayScreen(s),name:v=>{nameVal=v;renderName()},type:k=>typeKey(k),ok:()=>confirmName(),ui,bubble:t=>sceneBubble(t),hire:id=>hireApp(id),t:{rivalsDaily:()=>rivalsDaily(),dash:(id,seen)=>{const c=findC(id);if(c)dashAttempt(c,seen)},canDash:id=>canDash(findC(id)),netWorth:()=>netWorth(),nameBad:n=>nameBad(n),branchEst:(id)=>{const b=G.branches.find(x=>x.id===id);return b?branchEst(b.id,b.lvl,1,b):null},LB:()=>LB,errP:st=>errP(st),shares:()=>shares(),awayRun:m=>awayRun(m),econDaily:q=>econDaily(q),econ:()=>econ(),market:a=>marketUpdate(a),lbDoc:()=>lbDoc(),lbV:v=>lbV(v),lbG:g=>lbG(g),giftScan:()=>giftScan(),visit:id=>openVisit(id),drawV:()=>drawV,dayKey:()=>dayKey(),startFresh:n=>startFresh(n),zCust:r=>zCust(r),NET:()=>NET,netCycle:f=>netCycle(f),saveCode:()=>saveCode(),parseSaveCode:t=>parseSaveCode(t),NET_ON:()=>NET_ON,openSettings:()=>{hideModal(true);openModal(settingsHTML,true,false,'wide')},netAddByCode:c=>netAddByCode(c)},audio:()=>({ctx:snd.ctx?snd.ctx.state:'none',mus:mus.on,pos:mus.pos,loop:mus.loop,bufs:!!mus.bufs})};
+window.__corbaci={get G(){return G},get R(){return R},get ready(){return ready},step:()=>stepMinute(),spawn:()=>spawn(),remote:(k,a)=>spawnRemote(k,a),sync:()=>{syncQueue();refreshTop()},save:()=>saveGame(false),next:()=>nextDay(),fit:()=>{lastFit='';fit()},insp:()=>runInspection(),setDate:f=>{todayFn=f},login:()=>loginCheck(),away:s=>awayScreen(s),name:v=>{nameVal=v;renderName()},type:k=>typeKey(k),ok:()=>confirmName(),ui,bubble:t=>sceneBubble(t),hire:id=>hireApp(id),t:{rivalsDaily:()=>rivalsDaily(),dash:(id,seen)=>{const c=findC(id);if(c)dashAttempt(c,seen)},canDash:id=>canDash(findC(id)),netWorth:()=>netWorth(),nameBad:n=>nameBad(n),branchEst:(id)=>{const b=G.branches.find(x=>x.id===id);return b?branchEst(b.id,b.lvl,1,b):null},LB:()=>LB,errP:st=>errP(st),shares:()=>shares(),awayRun:m=>awayRun(m),econDaily:q=>econDaily(q),econ:()=>econ(),market:a=>marketUpdate(a),lbDoc:()=>lbDoc(),lbV:v=>lbV(v),lbG:g=>lbG(g),giftScan:()=>giftScan(),visit:id=>openVisit(id),drawV:()=>drawV,dayKey:()=>dayKey(),startFresh:n=>startFresh(n),zCust:r=>zCust(r),NET:()=>NET,netCycle:f=>netCycle(f),saveCode:()=>saveCode(),parseSaveCode:t=>parseSaveCode(t),NET_ON:()=>NET_ON,openSettings:()=>{hideModal(true);openModal(settingsHTML,true,false,'wide')},netAddByCode:c=>netAddByCode(c),hide:()=>hideModal(true)},audio:()=>({ctx:snd.ctx?snd.ctx.state:'none',mus:mus.on,pos:mus.pos,loop:mus.loop,bufs:!!mus.bufs})};
 try{
   const hot=window.claude&&window.claude.hot;
   if(hot&&typeof hot.ready==='function')hot.ready(start);else start((hot&&hot.data)||{});

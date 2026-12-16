@@ -17,7 +17,7 @@
 ## Güncellemeler nasıl yayılır
 
 - **Oyun:** `index.html` değişince GitHub Pages siteyi 1–2 dakikada günceller. Android uygulaması da bir sonraki açılışta yeni sürümü yükler; APK yeniden kurulmaz.
-- **Android kabuğu:** `android/` değişince iş akışı yeni AAB/APK üretir. Kabuk değiştiyse `versionCode` ve oyundaki `NATIVE_LATEST` artırılır; Play dışından kuranlara oyun içinde "yeni sürüm" bildirimi çıkar.
+- **Android kabuğu:** `android/` değişince iş akışı yeni AAB/APK üretir; yalnız `versionCode`/`versionName` artırılır. İş akışı `corbaci.json` dosyasını yayınlar, 1.3 ve sonrası uygulamalar bunu görüp oyunda **Şimdi güncelle** penceresi açar; APK uygulamanın içinden indirilip kurulur (kayıt korunur). GitHub APK'sı `web`, Play AAB'si `play` türüyle derlenir; Play sürümünde kendini güncelleme kapalıdır, güncellemeyi Play yapar. 1.2 ve öncesi için oyundaki `NATIVE_LATEST` son bir kez elle kurulum ister.
 
 ## İndirme
 

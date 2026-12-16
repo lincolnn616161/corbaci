@@ -2,6 +2,12 @@ package com.lincolnn.corbaci;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -9,6 +15,9 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.DisplayCutout;
@@ -16,6 +25,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.Window;
 import android.view.WindowManager;
+import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
@@ -26,6 +36,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.window.OnBackInvokedDispatcher;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -35,12 +46,16 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.FileInputStream;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
+
+import org.json.JSONObject;
 
 /**
  * Çorbacı Simülatörü — Android kabuğu.
@@ -55,6 +70,17 @@ public class MainActivity extends Activity {
     private WebView web;
     private String shim = "";
     private volatile int insL, insT, insR, insB;
+
+    /* Uygulama içi güncelleme (yalnız GitHub APK'sı; Play sürümünde Play günceller). */
+    static final String REL = "https://github.com/lincolnn616161/corbaci/releases/latest/download/";
+    static final String ACT_INSTALL = "com.lincolnn.corbaci.INSTALL_RESULT";
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private volatile String updSt = "none";   // none, avail, perm, dl, inst, confirm, done, cancel, err
+    private volatile int updCode, updPct;
+    private volatile String updName = "", updErr = "";
+    private volatile boolean updBusy, updWantPerm;
+    private long updLast;
+    private BroadcastReceiver instRcv;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -100,8 +126,210 @@ public class MainActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         }
 
+        if (BuildConfig.SELF_UPDATE) {
+            instRcv = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context ctx, Intent it) {
+                    onInstallResult(it);
+                }
+            };
+            ContextCompat.registerReceiver(this, instRcv, new IntentFilter(ACT_INSTALL), ContextCompat.RECEIVER_NOT_EXPORTED);
+        }
+
         hideBars();
         web.loadUrl(SITE);
+        updCheck(true);
+    }
+
+    /* ---------- uygulama içi güncelleme ---------- */
+
+    private void updNotify() {
+        ui.post(() -> js("window.__cbUpd&&window.__cbUpd()"));
+    }
+
+    private String updJson() {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("on", BuildConfig.SELF_UPDATE);
+            o.put("st", updSt);
+            o.put("cur", BuildConfig.VERSION_CODE);
+            o.put("curName", BuildConfig.VERSION_NAME);
+            o.put("code", updCode);
+            o.put("name", updName);
+            o.put("pct", updPct);
+            o.put("err", updErr);
+            return o.toString();
+        } catch (Exception e) {
+            return "{}";
+        }
+    }
+
+    private static HttpURLConnection openUrl(String url) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(10000);
+        c.setReadTimeout(30000);
+        c.setUseCaches(false);
+        c.setInstanceFollowRedirects(true);
+        c.setRequestProperty("Cache-Control", "no-cache");
+        return c;
+    }
+
+    /** GitHub'daki son sürümün numarasını okur (corbaci.json). */
+    private void updCheck(boolean force) {
+        if (!BuildConfig.SELF_UPDATE || updBusy) return;
+        long now = SystemClock.elapsedRealtime();
+        if (!force && updLast != 0 && now - updLast < 20 * 60 * 1000) return;
+        updLast = now;
+        new Thread(() -> {
+            HttpURLConnection c = null;
+            try {
+                c = openUrl(REL + "corbaci.json");
+                if (c.getResponseCode() != 200) return;
+                byte[] b;
+                try (InputStream in = c.getInputStream()) {
+                    b = readAll(in);
+                }
+                JSONObject o = new JSONObject(new String(b, StandardCharsets.UTF_8));
+                int code = o.optInt("code", 0);
+                if (code > BuildConfig.VERSION_CODE && !updBusy) {
+                    updCode = code;
+                    updName = o.optString("name", "");
+                    if (!"perm".equals(updSt)) updSt = "avail";
+                    updNotify();
+                }
+            } catch (Exception ignored) {
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
+    }
+
+    /** Yeni APK'yı indirir ve Android'in kurulum onayını açar. Kayıt silinmez (aynı paket, aynı imza). */
+    private void updStart() {
+        if (!BuildConfig.SELF_UPDATE || updBusy) return;
+        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            updSt = "perm";
+            updWantPerm = true;
+            updNotify();
+            try {
+                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+            } catch (Exception e) {
+                updWantPerm = false;
+                updSt = "err";
+                updErr = "izin ekranı açılamadı";
+                updNotify();
+            }
+            return;
+        }
+        updBusy = true;
+        updSt = "dl";
+        updPct = 0;
+        updErr = "";
+        updNotify();
+        new Thread(() -> {
+            File f = new File(getCacheDir(), "guncelleme.apk");
+            HttpURLConnection c = null;
+            try {
+                c = openUrl(REL + "corbaci.apk");
+                if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
+                long len = c.getContentLengthLong(), got = 0;
+                int last = -1;
+                try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(f)) {
+                    byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                        got += n;
+                        if (len > 0) {
+                            int p = (int) (got * 100 / len);
+                            if (p != last && p % 2 == 0) {
+                                last = p;
+                                updPct = p;
+                                updNotify();
+                            }
+                        }
+                    }
+                }
+                if (len > 0 && got != len) throw new IOException("eksik indirildi");
+                PackageInfo pi = getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
+                if (pi == null || !getPackageName().equals(pi.packageName)) throw new IOException("dosya doğrulanamadı");
+                long vc = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+                if (vc <= BuildConfig.VERSION_CODE) {
+                    updBusy = false;
+                    updSt = "none";
+                    updNotify();
+                    return;
+                }
+                updSt = "inst";
+                updPct = 100;
+                updNotify();
+                install(f);
+            } catch (Exception e) {
+                updBusy = false;
+                updSt = "err";
+                updErr = String.valueOf(e.getMessage());
+                updNotify();
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
+    }
+
+    private void install(File f) throws IOException {
+        PackageInstaller pi = getPackageManager().getPackageInstaller();
+        PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+        p.setAppPackageName(getPackageName());
+        // Uygulamayı bir kez kendisi güncelledikten sonra Android sonraki güncellemeleri onaysız kurabilir.
+        if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+        int id = pi.createSession(p);
+        try (PackageInstaller.Session s = pi.openSession(id)) {
+            try (InputStream in = new FileInputStream(f); OutputStream out = s.openWrite("base.apk", 0, f.length())) {
+                byte[] buf = new byte[65536];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                s.fsync(out);
+            }
+            Intent i = new Intent(ACT_INSTALL).setPackage(getPackageName());
+            int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+            PendingIntent pend = PendingIntent.getBroadcast(this, 7, i, fl);
+            s.commit(pend.getIntentSender());
+        } catch (IOException | RuntimeException e) {
+            try {
+                pi.abandonSession(id);
+            } catch (Exception ignored) {
+            }
+            throw e;
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private void onInstallResult(Intent it) {
+        int st = it.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent conf = Build.VERSION.SDK_INT >= 33
+                    ? it.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class)
+                    : it.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (conf != null) {
+                conf.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                try {
+                    startActivity(conf);
+                    updSt = "confirm";
+                } catch (Exception e) {
+                    updBusy = false;
+                    updSt = "err";
+                    updErr = "kurulum ekranı açılamadı";
+                }
+            }
+        } else if (st == PackageInstaller.STATUS_SUCCESS) {
+            updSt = "done";
+            updBusy = false;
+        } else {
+            updBusy = false;
+            updSt = st == PackageInstaller.STATUS_FAILURE_ABORTED ? "cancel" : "err";
+            String m = it.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+            updErr = m == null ? ("durum " + st) : m;
+        }
+        updNotify();
     }
 
     @SuppressWarnings("deprecation")
@@ -236,10 +464,38 @@ public class MainActivity extends Activity {
             js("window.__cbState&&window.__cbState(true)");
         }
         hideBars();
+        if (BuildConfig.SELF_UPDATE) {
+            if (updWantPerm && (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls())) {
+                updWantPerm = false;
+                updSt = "none";
+                updStart();
+            } else if (updWantPerm) {
+                updWantPerm = false;
+                updSt = "avail";
+                updNotify();
+            } else if ("confirm".equals(updSt)) {
+                // Onay ekranı kapatıldı ama sonuç gelmedi: düğme yeniden kullanılabilsin.
+                ui.postDelayed(() -> {
+                    if ("confirm".equals(updSt)) {
+                        updBusy = false;
+                        updSt = "avail";
+                        updNotify();
+                    }
+                }, 4000);
+            }
+            updCheck(false);
+        }
     }
 
     @Override
     protected void onDestroy() {
+        if (instRcv != null) {
+            try {
+                unregisterReceiver(instRcv);
+            } catch (Exception ignored) {
+            }
+            instRcv = null;
+        }
         if (web != null) {
             web.destroy();
             web = null;
@@ -428,6 +684,21 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String diag() {
             return diagJson;
+        }
+
+        @JavascriptInterface
+        public String upd() {
+            return updJson();
+        }
+
+        @JavascriptInterface
+        public void updGo() {
+            runOnUiThread(MainActivity.this::updStart);
+        }
+
+        @JavascriptInterface
+        public void updCheck() {
+            runOnUiThread(() -> MainActivity.this.updCheck(true));
         }
 
         @JavascriptInterface

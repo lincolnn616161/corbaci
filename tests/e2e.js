@@ -24,7 +24,8 @@ async function player(b,name){
   await q.evaluate(n=>{__corbaci.name(n);__corbaci.ok();const k=document.querySelector('#tut [data-t=skip]');k&&k.click()},name);await clear(q);
   await cyc(q);return q;
 }
-async function clear(q){for(let i=0;i<10&&await q.$('#modal:not([hidden])');i++){await q.evaluate(()=>{const b=document.querySelector('#sheet [data-m=close]')||document.querySelector('#sheet [data-m=claim]')||document.querySelector('#sheet [data-m]');b&&b.click()});await q.waitForTimeout(100)}}
+async function clear(q){for(let i=0;i<10&&await q.$('#modal:not([hidden])');i++){await q.evaluate(()=>{const b=document.querySelector('#sheet [data-m=close]')||document.querySelector('#sheet [data-m=claim]')||document.querySelector('#sheet [data-m^=ng]');if(b)b.click();else __corbaci.t.hide()});await q.waitForTimeout(100)}}
+async function kp(q,code){await q.click('#sheet [data-m=admkp]');await q.waitForTimeout(100);for(const ch of code){await q.click('#sheet [data-m="fck:'+ch+'"]')}await q.click('#sheet [data-m=fcok]');await q.waitForTimeout(100)}
 async function cyc(q){await q.evaluate(async()=>{const N=__corbaci.t.NET();for(let i=0;i<100&&N.busy;i++)await new Promise(r=>setTimeout(r,50));await __corbaci.t.netCycle('poll')});await q.waitForTimeout(400)}
 const net=q=>q.evaluate(()=>({uid:__corbaci.G.net.uid,code:__corbaci.G.net.code,st:__corbaci.t.NET().st,admin:__corbaci.t.NET().admin,adminSt:__corbaci.t.NET().adminSt}));
 const sheet=q=>q.evaluate(()=>({cls:document.querySelector('#sheet').className,t:document.querySelector('#sheet').innerText.replace(/\s+/g,' ').slice(0,200),h:document.querySelector('#modal').hidden}));
@@ -54,7 +55,7 @@ const sheet=q=>q.evaluate(()=>({cls:document.querySelector('#sheet').className,t
   // yönetici paneli arayüzüyle gönderim
   await clear(A);await A.evaluate(()=>__corbaci.t.openSettings());await A.waitForTimeout(400);
   await A.click('#sheet [data-m=admin]');await A.waitForTimeout(300);await A.click('#sheet [data-m="adm:send"]');await A.waitForTimeout(200);
-  await A.fill('#adCode',bb.code.toLowerCase());await A.fill('#adAmt','250000');await A.fill('#adNote','Hoş geldin');
+  await kp(A,bb.code);for(const v of [100000,100000,10000,10000,10000,10000,10000])await A.click('#sheet [data-m="admq:'+v+'"]');await A.fill('#adNote','Hoş geldin');
   await A.screenshot({path:OUT+'/admin-send.png'});
   await A.click('#sheet [data-m=admgo]');await A.waitForTimeout(1500);s=await sheet(A);
   ok(/Kazan Başı/.test(s.t)&&/250\.000/.test(s.t),'onay ekranı '+s.t.slice(0,120));
@@ -80,7 +81,7 @@ const sheet=q=>q.evaluate(()=>({cls:document.querySelector('#sheet').className,t
   ok(pc.s===404&&cc.s===404&&(await C.evaluate(()=>__corbaci.G.net.off)),'veriler silindi (oyuncu '+pc.s+', kod '+cc.s+')');
   // sıralama
   await clear(A);await A.evaluate(()=>{document.querySelector('[data-v=rapor]').click();document.querySelector('[data-seg="rapor"][data-val="sira"]').click()});await A.waitForTimeout(400);
-  await A.click('[data-lbt="all"]');await A.waitForTimeout(1500);const rows=await A.evaluate(()=>document.querySelectorAll('.lbls .lbr').length);
+  await clear(A);await A.evaluate(()=>{document.querySelector('[data-v=rapor]').click();document.querySelector('[data-seg="rapor"][data-val="sira"]').click()});await A.waitForSelector('[data-lbt="all"]',{timeout:5000});await A.click('[data-lbt="all"]');await A.waitForTimeout(1500);const rows=await A.evaluate(()=>document.querySelectorAll('.lbls .lbr').length);
   ok(rows===2,'Herkes sıralaması '+rows+' oyuncu');await A.screenshot({path:OUT+'/board.png'});
   const errs=[A,B,C].map(q=>q.errs).flat();ok(!errs.length,'sayfa hatası yok '+JSON.stringify(errs));
  }catch(e){ok(false,'çöktü: '+e.message)}
