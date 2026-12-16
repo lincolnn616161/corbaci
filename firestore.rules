@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function shortStr(v) { return v is string && v.size() <= 40; }
+
+    // Yöneticiler: yalnız Firebase konsolundan eklenir. Herkes yalnız kendi kaydını okuyabilir.
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Oyuncu kartı: herkes okur, yalnız sahibi yazar. Sıralamadan kaldırılan oyuncu yazamaz.
+    match /players/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && !exists(/databases/$(database)/documents/bans/$(uid))
+        && request.resource.data.keys().hasOnly(['code', 'name', 'day', 'worth', 'rating', 'v', 'pub', 't'])
+        && shortStr(request.resource.data.name)
+        && request.resource.data.v is string && request.resource.data.v.size() <= 600
+        && request.resource.data.worth is number;
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // Arkadaş kodu: bir kez alınır, yalnız sahibi silebilir.
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && code.matches('[A-HJ-NP-Z2-9]{6}')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Gelen kutusu: istek (r_), kabul (a_), çıkarma (x_), günlük hediye (g_), yönetici hediyesi (m_)
+    match /inbox/{uid}/items/{id} {
+      allow get, list, delete: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn()
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.keys().hasOnly(['from', 'code', 'name', 't', 'type', 'k', 'dt', 'amt', 'note'])
+        && shortStr(request.resource.data.name)
+        && (
+          (request.auth.uid != uid && (
+            id == 'r_' + request.auth.uid
+            || id == 'x_' + request.auth.uid
+            || id.matches('g_' + request.auth.uid + '_[0-9]{8}')
+            || (id == 'a_' + request.auth.uid
+              && exists(/databases/$(database)/documents/inbox/$(request.auth.uid)/items/$('r_' + uid)))))
+          || (isAdmin() && id.matches('m_' + request.auth.uid + '_[0-9]{10,16}')
+            && request.resource.data.amt is int && request.resource.data.amt > 0
+            && request.resource.data.amt <= 1000000000000
+            && request.resource.data.note is string && request.resource.data.note.size() <= 120)
+        );
+    }
+
+    // Bildirimler: herkes kendi adına bildirir, yalnız yöneticiler okur ve siler.
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.by == request.auth.uid
+        && request.resource.data.keys().hasOnly(['by', 'target', 'code', 'name', 'reason', 't'])
+        && request.resource.data.target is string && request.resource.data.target.size() <= 64
+        && shortStr(request.resource.data.name)
+        && request.resource.data.reason in ['name', 'abuse', 'cheat', 'other'];
+      allow read, delete: if isAdmin();
+    }
+
+    // Sıralamadan kaldırılanlar: herkes okur, yalnız yöneticiler yazar.
+    match /bans/{uid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

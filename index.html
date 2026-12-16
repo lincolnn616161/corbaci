@@ -543,6 +543,11 @@ claude-share{--claude-height:28px;--claude-radius:9px;--claude-font-family:var(-
 .cdst{min-height:16px;font-size:11px;color:var(--muted);margin-bottom:6px}.cdst.pv{color:var(--good,#6fd59a)}.cdst.nv{color:var(--bad,#e8735d)}
 .btn.wa{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .gotg.sm svg{width:44px;height:44px}
+.adf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adf label,.adf1{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted)}.adf .cdt,.adf1 .cdt{margin:0}
+.adq{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.alog{display:flex;flex-direction:column;font-size:10px;color:var(--muted);margin:2px 0 6px}
+.agnote{font-style:italic;color:var(--soft)}.admrep{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.lbx.lbmore{min-width:28px;padding:0 6px;font-weight:800}.repseg{flex-wrap:wrap;margin:6px 0 10px}.lbmsg.bad{color:var(--warn)}
+.lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
 .lbsec{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:6px 2px 3px}
 .lbr.req{border-color:var(--gold-line);background:var(--gold-soft)}.lbr.out{opacity:.75}
 .nst{display:block;font-size:10.5px;color:var(--muted);margin:2px 0}.nst.ok{color:var(--good)}.nst.bad{color:var(--warn)}
@@ -830,7 +835,7 @@ claude-share{--claude-height:28px;--claude-radius:9px;--claude-font-family:var(-
       </div>
       <div class="bt-tip"><b data-en="TIP">İPUCU</b> · <span id="bTip"></span></div>
     </div>
-    <div class="bt-ver">v5.5.0</div>
+    <div class="bt-ver">v5.6.0</div>
   </div>
 </div></div></div>
 <div id="probe"></div>
@@ -1018,7 +1023,7 @@ const PLATFORM=IS_NATIVE&&typeof CAPN.getPlatform==='function'?CAPN.getPlatform(
 const plug=n=>(IS_NATIVE&&CAPN.Plugins&&CAPN.Plugins[n])||null;
 const pcall=(p,f,a)=>{try{if(p&&typeof p[f]==='function'){const r=p[f](a);if(r&&typeof r.catch==='function')r.catch(()=>{});return r}}catch(e){}return null};
 const STORE_URL={android:'',ios:''};   // mağaza bağlantıları yayından sonra buraya yazılır
-const APP_VERSION='5.5.0';               // mağaza sürüm numarasıyla aynı tutulur
+const APP_VERSION='5.6.0';               // mağaza sürüm numarasıyla aynı tutulur
 const SUPPORT_EMAIL='';                  // destek e-postası mağaza paketinde yazılır
 const POLICY_DATE={tr:'16 Aralık 2026',en:'December 16, 2026'};
 const CAN_VIB=IS_NATIVE||(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function');
@@ -3618,9 +3623,10 @@ function settingsHTML(){
     (CAN_VIB?'<div class="setr"><span'+tx('>Titreşim<','>Vibration<')+'/span><button type="button" class="tgl'+(G.vib?' on':'')+'" data-m="vib" aria-pressed="'+G.vib+'"><i></i>'+(G.vib?tx('Açık','On'):tx('Kapalı','Off'))+'</button></div>':'')+
     '<div class="seth" style="margin-top:6px"'+tx('>KAYIT<','>SAVING<')+'/div><p>'+where+tx(' Otomatik kayıt her 20 saniyede ve gün sonunda yapılır.',' It autosaves every 20 seconds and at the end of each day.')+'</p></div>'+
     '<div class="setc"><div class="seth"'+tx('>OYUN<','>GAME<')+'/div><div class="setb"><button class="btn" type="button" data-m="rename"'+tx('>Dükkan adını değiştir<','>Rename the shop<')+'/button><button class="btn" type="button" data-m="help"'+tx('>Nasıl oynanır<','>How to play<')+'/button>'+
+    (NET_ON&&!G.net.off&&G.net.uid?'<button class="btn" type="button" data-m="blklist">'+tx('Engellenenler','Blocked players')+'</button><button class="btn danger" type="button" data-m="ndel">'+tx('Çevrimiçi verilerimi sil','Delete my online data')+'</button>':'')+
     '<button class="btn" type="button" data-m="svout">'+tx('Kaydını taşı','Move your save')+'</button><button class="btn" type="button" data-m="svin">'+tx('Kayıt kodu yükle','Load a save code')+'</button><button class="btn" type="button" data-m="store"'+tx('>Mağaza<','>Store<')+'/button><button class="btn" type="button" data-m="savenow"'+tx('>Şimdi kaydet<','>Save now<')+'/button>'+share+(ADMIN?'<button class="btn adm" type="button" data-m="admin">'+tx('Yönetici paneli','Admin panel')+'</button>':'')+'<button class="btn" type="button" data-m="legal">'+tx('Gizlilik ve lisanslar','Privacy and licenses')+'</button><button class="btn danger" type="button" data-m="newgame"'+tx('>Yeni oyun başlat<','>Start a new game<')+'/button></div>'+
     '<div class="setr" title="'+tx('Kavisli ya da çentikli ekranlarda kenarlar kesiliyorsa artır.','Raise it if the edges get cut off on a curved or notched screen.')+'"><span>'+tx('Ekran kenar payı','Screen margin')+'</span><div class="seg">'+[tx('Oto','Auto'),tx('Az','S'),tx('Orta','M'),tx('Çok','L')].map((t,i)=>'<button type="button" data-m="edge:'+i+'" class="'+((G.edge|0)===i?'on':'')+'" aria-pressed="'+((G.edge|0)===i)+'">'+t+'</button>').join('')+'</div></div>'+
-    (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
+    (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+(NET_ON&&G.net.uid&&!G.net.off?' · <button type="button" class="lnk" data-m="uidcopy">'+tx('Oyuncu kimliğini kopyala','Copy player ID')+'</button>':'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
 }
 function showSettings(){if(G&&ready&&!tutActive())openModal(settingsHTML,true,false,'wide')}
 function helpHTML(){
@@ -3639,6 +3645,25 @@ function modalAction(m,btn){
     case 'gift':giftSend(parseInt(arg,10));break;
     case 'econset':if(ADMIN&&ECON[arg]&&G.econ.ph!==arg){const e=G.econ,E=ECON[arg];e.past.push({ph:e.ph,start:e.start,len:Math.max(1,G.day-e.start)});if(e.past.length>4)e.past.shift();e.ph=arg;e.start=G.day;e.len=ri(E.mo[0],E.mo[1])*MONTH_DAYS;addNews(econMsg(arg));toast(econMsg(arg),'good');saveGame(false);$('#sheet').innerHTML=econHTML();if(view==='piyasa')renderView()}break;
     case 'nacc':hideModal();netAccept(arg);break;
+    case 'ngadm':hideModal();netAdmClaim(arg);setTimeout(netNotify,300);break;
+    case 'nblkr':{const q=NET.reqs.find(x=>x.id===arg);hideModal();if(q)netBlock(q.from);break}
+    case 'nblk':drawV=null;hideModal();netBlock(arg);break;
+    case 'nrep':repUid=arg;repWhy='name';drawV=null;$('#sheet').className='sheet';$('#sheet').innerHTML=reportHTML();break;
+    case 'nrepw':repWhy=arg;$('#sheet').innerHTML=reportHTML();break;
+    case 'nrepgo':hideModal();netReport();break;
+    case 'nvis':hideModal();openVisit('n:'+arg);break;
+    case 'admq':{admRead();const v=parseInt(arg,10)||0;admDraft.amt=v?String((parseInt(admDraft.amt,10)||0)+v):'';$('#sheet').innerHTML=admSendHTML();break}
+    case 'admgo':admGo();break;
+    case 'admyes':admYes();break;
+    case 'admban':admBan(arg);break;
+    case 'admign':admIgnore(arg);break;
+    case 'admunban':admUnban(arg);break;
+    case 'blklist':$('#sheet').innerHTML=blockListHTML();break;
+    case 'unblk':delete G.net.blk[arg];saveGame(false);NET.board=null;$('#sheet').innerHTML=blockListHTML();break;
+    case 'ndel':$('#sheet').innerHTML=delDataHTML();break;
+    case 'ndelyes':{const b=$('#sheet [data-m=ndelyes]');if(b){b.disabled=true;b.textContent=tx('Siliniyor…','Deleting…')}netDeleteAll();break}
+    case 'uidcopy':copyPlain(G.net.uid,tx('Oyuncu kimliğin kopyalandı.','Your player ID was copied.'));break;
+    case 'appdl':{hideModal();try{window.CorbaciHost.open(APK_URL)}catch(e){}break}
     case 'nrej':hideModal();netReject(arg);break;
     case 'nsend':hideModal();netAddByCode(arg);break;
     case 'ngok':hideModal();netClaim(arg);setTimeout(netNotify,300);break;
@@ -3688,7 +3713,7 @@ function modalAction(m,btn){
     case 'admin':if(ADMIN){$('#sheet').className='sheet wide';$('#sheet').innerHTML=adminHTML()}break;
     case 'adm':adminAct(arg);break;
     case 'wipe':
-      if(btn.getAttribute('data-sure')==='1'){wipeAll();return}
+      if(btn.getAttribute('data-sure')==='1'){if(NET_ON&&G.net.uid&&!G.net.off)netDeleteAll().finally(wipeAll);else wipeAll();return}
       btn.setAttribute('data-sure','1');btn.textContent=tx('Emin misin? Geri alınamaz, tekrar dokun','Sure? This can\'t be undone. Tap again');
       setTimeout(()=>{if(btn.isConnected){btn.removeAttribute('data-sure');btn.textContent=tx('Tüm verilerimi sil','Delete all my data')}},3500);break;
     case 'aclaim':claimAch(arg);break;
@@ -3707,16 +3732,16 @@ function modalAction(m,btn){
 function legalHTML(){
   const P=PLATFORM==='ios'?'App Store':PLATFORM==='android'?'Google Play':tx('uygulama mağazası','the app store');
   const pol=LANG==='en'?
-    '<p><b>Çorbacı Simülatörü does not collect personal data.</b> There are no accounts, ads, analytics or tracking tools in the game.</p>'+
+    (NET_ON?'<p><b>Çorbacı Simülatörü has no ads, analytics or tracking tools.</b></p>':'<p><b>Çorbacı Simülatörü does not collect personal data.</b> There are no accounts, ads, analytics or tracking tools in the game.</p>')+
     '<p>Your progress is stored only on this device'+(cloud.ok&&cloud.ready?' and, in the web version, in your Claude account so you can continue on another device':'')+'. Nothing is sent to us.</p>'+
     '<p>In-app purchases are processed by '+P+'. We never see your payment details. Permanent purchases are kept in your store account and can be brought back with "Restore purchases".</p>'+
-    (IS_NATIVE?'<p>The leaderboard and friends run on '+(PLATFORM==='ios'?'Game Center':'Google Play Games')+', which has its own privacy terms. Only your net worth score is sent there.</p>':'<p>If you join the leaderboard, your shop name, net worth, day, rating and friend code are shown on this game\'s shared board. You can turn this off in Report › Leaderboard.</p>')+
+    (NET_ON?'<p>For friends, gifts and the leaderboard the game creates an anonymous account on Google Firebase; no e-mail, phone number or real name is asked for. The server stores your shop name, friend code, net worth, game day, rating and shop look, friend requests and gifts until they are opened, and any reports you send. Your shop name and these details are shown to other players. Delete my online data in Settings removes all of it for good. Full policy: '+esc(SITE_URL)+'gizlilik.html</p>':IS_NATIVE?'<p>The leaderboard and friends run on '+(PLATFORM==='ios'?'Game Center':'Google Play Games')+', which has its own privacy terms. Only your net worth score is sent there.</p>':'<p>If you join the leaderboard, your shop name, net worth, day, rating and friend code are shown on this game\'s shared board. You can turn this off in Report › Leaderboard.</p>')+
     '<p>The Share button opens your device\'s own share sheet, and you choose what to send and to whom.</p>'+
     '<p>To delete your data, use the button below or uninstall the game.'+(SUPPORT_EMAIL?' Questions: '+esc(SUPPORT_EMAIL)+'.':'')+' Last updated: '+POLICY_DATE.en+'.</p>':
-    '<p><b>Çorbacı Simülatörü kişisel veri toplamaz.</b> Oyunda hesap açma, reklam, analiz ya da takip aracı yoktur.</p>'+
+    (NET_ON?'<p><b>Çorbacı Simülatörü reklam, analiz ya da takip aracı kullanmaz.</b></p>':'<p><b>Çorbacı Simülatörü kişisel veri toplamaz.</b> Oyunda hesap açma, reklam, analiz ya da takip aracı yoktur.</p>')+
     '<p>Oyun ilerlemen yalnızca bu cihazda saklanır'+(cloud.ok&&cloud.ready?'; web sürümünde ayrıca başka cihazdan devam edebilmen için Claude hesabına kaydedilir':'')+'. Bize hiçbir şey gönderilmez.</p>'+
     '<p>Uygulama içi satın alımları '+P+' işler. Ödeme bilgilerini hiçbir zaman görmeyiz. Kalıcı satın alımlar mağaza hesabında tutulur ve "Satın alımları geri yükle" ile geri gelir.</p>'+
-    (IS_NATIVE?'<p>Sıralama ve arkadaşlar '+(PLATFORM==='ios'?'Game Center':'Google Play Games')+' üzerinden çalışır; bu hizmetin kendi gizlilik koşulları vardır. Oraya yalnızca servet puanın gönderilir.</p>':'<p>Sıralamaya katılırsan dükkan adın, servetin, günün, puanın ve arkadaş kodun bu oyunun ortak sıralamasında görünür. Rapor › Sıralama bölümünden kapatabilirsin.</p>')+
+    (NET_ON?'<p>Arkadaşlar, hediyeler ve sıralama için oyun Google Firebase üzerinde anonim bir hesap açar; e-posta, telefon ya da gerçek adın istenmez. Sunucuda dükkan adın, arkadaş kodun, servetin, oyun günün, puanın ve dükkanının görünüşü; açılana kadar arkadaşlık istekleri ve hediyeler; gönderdiğin bildirimler tutulur. Dükkan adın ve bu bilgiler diğer oyunculara görünür. Ayarlar\'daki Çevrimiçi verilerimi sil hepsini kalıcı olarak siler. Tam metin: '+esc(SITE_URL)+'gizlilik.html</p>':IS_NATIVE?'<p>Sıralama ve arkadaşlar '+(PLATFORM==='ios'?'Game Center':'Google Play Games')+' üzerinden çalışır; bu hizmetin kendi gizlilik koşulları vardır. Oraya yalnızca servet puanın gönderilir.</p>':'<p>Sıralamaya katılırsan dükkan adın, servetin, günün, puanın ve arkadaş kodun bu oyunun ortak sıralamasında görünür. Rapor › Sıralama bölümünden kapatabilirsin.</p>')+
     '<p>Paylaş düğmesi cihazının kendi paylaşım penceresini açar; neyi kime göndereceğini sen seçersin.</p>'+
     '<p>Verilerini silmek için aşağıdaki düğmeyi kullanabilir ya da oyunu kaldırabilirsin.'+(SUPPORT_EMAIL?' Sorular için: '+esc(SUPPORT_EMAIL)+'.':'')+' Son güncelleme: '+POLICY_DATE.tr+'.</p>';
   return '<h2>'+tx('Gizlilik ve lisanslar','Privacy and licenses')+'</h2><div class="lgl"><div class="lgc"><div class="seth">'+tx('GİZLİLİK POLİTİKASI','PRIVACY POLICY')+'</div>'+pol+'</div>'+
@@ -3773,6 +3798,7 @@ function adminHTML(){
     sec(tx('MÜŞTERİ GETİR','SEND A CUSTOMER'),B('sp:normal',tx('Normal','Regular walk-in'),!live)+B('sp:reg',tx('Müdavim','Regular'),!live||!G.regs.length)+B('sp:drunk',tx('Ayyaş','Drunk'),!live||R.customers.some(x=>x.drunk))+B('sp:homeless',tx('İhtiyaç sahibi','Person in need'),!live)+B('sp:poor',tx('Parası yetmeyen','Short on cash'),!live)+B('sp:online',tx('Uygulama siparişi','App order'),!live||!app)+B('dash',tx('Kaçak müşteri','Runaway customer'),!live||!!R.dashQ),live?tx('Sıra en fazla ','The line holds up to ')+QUEUE_CAP+tx(' kişi alır.',' people.'):tx('Dükkan açıkken kullanılır.','Works while the shop is open.'))+
     sec(tx('ZAMAN','TIME'),B('hour',tx('1 saat ileri','Forward 1 hour'),!live)+B('toclose',tx('Kapanışa atla','Skip to closing'),!live)+B('closenow',tx('Dükkanı hemen kapat','Close the shop now'),!open)+B('x3',tx('3x hız','3x speed'),!open)+B('turbo',R&&R.speed===10?tx('Turbo kapat','Turbo off'):tx('Turbo 10x','Turbo 10x'),!open)+B('away:30',tx('Yokluk 30 dk','Away 30 min')),open?tx('Saat ','Time ')+fmtT(R.t)+' · '+tx('kapanış ','closing ')+fmtT(closeAt()):tx('Dükkan açıkken kullanılır.','Works while the shop is open.'))+
     sec(tx('DÜKKAN','SHOP'),B('fill',tx('Stokları bedava doldur','Free full restock'))+B('menu',tx('Tüm çorbaları aç','Unlock all soups'),SOUPS.every(x=>unlocked(x.id)))+B('app',tx('5★ başvuru ekle','Add a 5★ applicant'))+B('tasks',tx('Günlük görevleri tamamla','Complete daily tasks')),'')+
+    (NET_ON?sec(tx('OYUNCULAR','PLAYERS'),B('send',tx('Oyuncuya para gönder','Send money to a player'),!NET.admin)+B('reports',tx('Bildirimler','Reports'),!NET.admin),NET.admin?tx('Arkadaş koduyla istediğin oyuncuya para gönder; oyuncu oyuna girince hediye olarak görür.','Send money to any player by friend code; they see it as a gift when they open the game.'):tx('Bu bölüm için hesabının sunucuda yönetici olarak tanımlanması gerekir.','Your account must be set as an admin on the server for this section.')):'')+
     sec(tx('OLAYLAR','EVENTS'),B('insp',tx('Denetim gönder','Send an inspector'),!live)+B('market',tx('Piyasayı güncelle','Update the market'))+ev.map(e=>B('ev:'+(e[0]||'none'),e[1],false,(G.event||'')===e[0]?'on':'')).join(''),tx('Özel gün, bugünün kalabalığını değiştirir.','Sets today\'s special day.'))+
     '</div><div class="srow"><button class="btn" type="button" data-m="setback">'+tx('Ayarlara dön','Back to settings')+'</button><button class="btn primary" type="button" data-m="close" style="flex:1">'+tx('Kapat','Close')+'</button></div>';
 }
@@ -3784,6 +3810,8 @@ function adminAct(arg){
   switch(cmd){
     case 'cash':G.cash+=clamp(parseInt(val,10)||0,0,1e6);msg=tx('Kasaya para eklendi.','Cash added.');break;
     case 'cash0':G.cash=0;msg=tx('Kasa sıfırlandı.','Cash set to 0.');break;
+    case 'send':if(NET.admin){$('#sheet').innerHTML=admSendHTML();return}break;
+    case 'reports':if(NET.admin){admReports();return}break;
     case 'rep':G.rep=clamp(G.rep+(parseInt(val,10)||0),2,100);break;
     case 'hyg':G.hyg=100;break;
     case 'score':G.bank.score=clamp(G.bank.score+100,0,1900);break;
@@ -3910,6 +3938,7 @@ function lbRowsFor(tab){
 }
 function boardHTML(){
   if(!NET_ON)return netOffHTML();
+  if(G.net.off)return netPausedHTML();
   if(Date.now()-NET.last>15000)setTimeout(()=>netCycle('poll'),0);
   const tab=LB.tab==='all'?'all':'fr',score=netWorth(),N=G.net;
   let h='<div class="lbw"><div class="lbt"><div class="seg">'+[['fr',tx('Arkadaşlar','Friends')+(NET.reqs.length?' <span class="nb">'+NET.reqs.length+'</span>':'')],['all',tx('Herkes','Everyone')]].map(o=>'<button type="button" data-lbt="'+o[0]+'" class="'+(tab===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div>'+
@@ -3933,9 +3962,10 @@ function boardHTML(){
     if(!rows)list=msg(NET.st==='err'?tx('Sunucuya şu an ulaşılamıyor. İnternet bağlantını kontrol et.','The server can\'t be reached right now. Check your internet connection.'):tx('Sıralama yükleniyor…','Loading the leaderboard…'));
     else if(!rows.length)list=msg(tx('Sıralama henüz boş.','The board is still empty.'));
     else list=rows.slice(0,100).map((p,i)=>{const me=p.uid===N.uid,fr=!!N.fr[p.uid],nm=nameBad(p.name)?tx('Dükkan ','Shop ')+esc(p.code):esc(p.name);
-      const act=me?'':fr?'<button type="button" class="lbx lbvis" data-lbvisit="n:'+esc(p.uid)+'">'+tx('Ziyaret et','Visit')+'</button>':N.out[p.uid]?'<span class="pill">'+tx('İstek gönderildi','Request sent')+'</span>':'<button type="button" class="lbx" data-nadd="'+esc(p.code)+'">'+tx('Arkadaş ekle','Add friend')+'</button>';
+      const act=me?'':(fr?'<button type="button" class="lbx lbvis" data-lbvisit="n:'+esc(p.uid)+'">'+tx('Ziyaret et','Visit')+'</button>':N.out[p.uid]?'<span class="pill">'+tx('İstek gönderildi','Request sent')+'</span>':'<button type="button" class="lbx" data-nadd="'+esc(p.code)+'">'+tx('Arkadaş ekle','Add friend')+'</button>')+'<button type="button" class="lbx lbmore" data-nmore="'+esc(p.uid)+'" aria-label="'+tx('Diğer seçenekler','More options')+'">⋯</button>';
       return lbRow(i+1,nm,p.worth,tx('Gün ','Day ')+p.day+' · ★ '+dec1(p.rating),me,act)}).join('');
   }
+  if(NET.banned)list='<div class="lbmsg bad">'+tx('Dükkanın bir bildirim üzerine sıralamadan kaldırıldı. Arkadaşlarınla oynamaya devam edebilirsin.','Your shop was removed from the leaderboard after a report. You can keep playing with your friends.')+'</div>'+list;
   const stTx=NET.st==='ok'?'<span class="nst ok">'+tx('Çevrimiçi','Online')+'</span>':NET.st==='err'?'<span class="nst bad">'+tx('Bağlantı yok, tekrar denenecek','Offline, will retry')+'</span>':'<span class="nst">'+tx('Bağlanıyor…','Connecting…')+'</span>';
   h+='<div class="lbls">'+list+'</div><div class="lbs">';
   h+='<div class="seth">'+tx('ARKADAŞ KODUN','YOUR FRIEND CODE')+'</div><div class="lbcode">'+(N.code?esc(N.code):'······')+'</div>'+
@@ -4043,7 +4073,7 @@ function visitHTML(){
   return '<div class="vis"><div class="vis-l">'+left+
     '<div class="vis-n"><b>'+esc(nm)+'</b><span>'+tx('Arkadaş kodu ','Friend code ')+esc(r.c)+'</span></div>'+(menu?'<div class="vis-m"><span class="k">'+tx('Menü','Menu')+'</span>'+menu+'</div>':'')+'</div>'+
     '<div class="vis-r"><div class="aw-k">'+tx('DÜKKAN ZİYARETİ','SHOP VISIT')+'</div><div class="vs">'+st+'</div><div class="aw-h">'+tx('HEDİYE GÖNDER','SEND A GIFT')+'</div><div class="gfts">'+tiles+'</div><p class="gnote">'+gnote+'</p>'+
-    '<span style="flex:1"></span><div class="srow"><button class="btn sm" type="button" data-m="unfriend">'+tx('Arkadaşlıktan çıkar','Remove friend')+'</button>'+
+    '<span style="flex:1"></span><div class="srow"><button class="btn sm" type="button" data-m="unfriend">'+tx('Arkadaşlıktan çıkar','Remove friend')+'</button><button class="btn sm" type="button" data-m="nrep:'+esc(r.uid)+'">'+tx('Bildir','Report')+'</button><button class="btn sm" type="button" data-m="nblk:'+esc(r.uid)+'">'+tx('Engelle','Block')+'</button>'+
     '<button class="btn primary" type="button" data-m="close" style="flex:1">'+tx('Dükkandan çık','Leave the shop')+'</button></div></div></div>';
 }
 function openVisit(id){visitId=id;openModal(visitHTML,true,false,'visit');netCycle(true)}
@@ -4061,11 +4091,11 @@ const FB={apiKey:'AIzaSyDbzvFSFAQP5omnpB9nOVj0KDxclZZaYKM',project:'corbaci-simu
 const IN_ARTIFACT=(()=>{try{return !!(window.claude&&typeof window.claude.use==='function')||/claudeusercontent\.com$|claude\.ai$|claude\.site$/.test(location.hostname)}catch(e){return false}})();
 const NET_ON=!IN_ARTIFACT&&FB.apiKey.slice(0,2)!=='__'&&FB.project.slice(0,2)!=='__'&&typeof fetch==='function';
 const SITE_OK=SITE_URL.slice(0,2)!=='__';
-const NET={st:NET_ON?'idle':'off',idt:'',exp:0,reqs:[],gifts:[],players:{},board:null,boardAt:0,fetchAt:0,last:0,busy:false,lastPub:0,pubKey:'',shown:{},gbusy:false,open:false};
+const NET={st:NET_ON?'idle':'off',idt:'',exp:0,reqs:[],gifts:[],agifts:[],players:{},board:null,boardAt:0,fetchAt:0,last:0,busy:false,lastPub:0,pubKey:'',shown:{},gbusy:false,open:false,admin:false,adminChk:false,banned:false,bans:{},reports:null,alog:[]};
 const UID_RE=/^[A-Za-z0-9]{6,64}$/;
 const netName=(n,c)=>{const x=cleanName(n);return x.length>=2&&!nameBad(x)?x:tx('Dükkan ','Shop ')+(c||'')};
 function normNet(o){
-  const n={uid:'',rt:'',code:'',fr:{},out:{},sent:{},got:[],pub:true};
+  const n={uid:'',rt:'',code:'',fr:{},out:{},sent:{},got:[],blk:{},pub:true,off:false};
   if(!o||typeof o!=='object')return n;
   if(typeof o.uid==='string'&&UID_RE.test(o.uid))n.uid=o.uid;
   if(typeof o.rt==='string'&&o.rt.length<4000)n.rt=o.rt;
@@ -4074,8 +4104,9 @@ function normNet(o){
   if(o.fr&&typeof o.fr==='object')Object.keys(o.fr).filter(k=>UID_RE.test(k)).slice(0,100).forEach(k=>n.fr[k]=pc(o.fr[k]));
   if(o.out&&typeof o.out==='object')Object.keys(o.out).filter(k=>UID_RE.test(k)&&!n.fr[k]).slice(0,50).forEach(k=>n.out[k]=pc(o.out[k]));
   if(o.sent&&typeof o.sent==='object')Object.keys(o.sent).filter(k=>UID_RE.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(String(o.sent[k]))).slice(0,100).forEach(k=>n.sent[k]=String(o.sent[k]));
-  if(Array.isArray(o.got))n.got=o.got.filter(x=>typeof x==='string'&&/^g_[A-Za-z0-9]{6,64}_\d{8}$/.test(x)).slice(-150);
-  n.pub=o.pub!==false;
+  if(Array.isArray(o.got))n.got=o.got.filter(x=>typeof x==='string'&&/^[gm]_[A-Za-z0-9]{6,64}_\d{8,16}$/.test(x)).slice(-150);
+  if(o.blk&&typeof o.blk==='object')Object.keys(o.blk).filter(k=>UID_RE.test(k)).slice(0,200).forEach(k=>n.blk[k]=pc(o.blk[k]));
+  n.pub=o.pub!==false;n.off=o.off===true;
   return n;
 }
 /* oyuncunun kalıcı kodu (eski sıralama kodu da korunur) */
@@ -4155,7 +4186,9 @@ function netPlayerDoc(){return {code:G.net.code,name:cleanName(G.name),day:G.day
 async function netPublish(force){
   const d=netPlayerDoc(),key=[d.name,d.day,d.worth,d.rating,d.v,d.pub].join('|');
   if(!force&&(key===NET.pubKey||Date.now()-NET.lastPub<180000))return;
+  if(NET.banned)return;
   const r=await fs('PATCH','/players/'+G.net.uid,{fields:fsFields(d)});
+  if(r.s===403){const b=await fs('GET','/bans/'+G.net.uid);if(b.s===200){NET.banned=true;return}}
   if(r.s!==200)throw new Error('publish '+r.s);
   NET.pubKey=key;NET.lastPub=Date.now();
 }
@@ -4175,10 +4208,16 @@ async function netPoll(){
   const N=G.net,r=await fs('GET','/inbox/'+N.uid+'/items?pageSize=200');
   if(r.s!==200)throw new Error('poll '+r.s);
   const items=(r.j&&Array.isArray(r.j.documents)?r.j.documents:[]).map(d=>Object.assign(fsObj(d.fields),{id:docId(d)}))
-    .filter(x=>UID_RE.test(String(x.from))&&x.from!==N.uid&&String(x.id).indexOf('_'+x.from)===1);
-  const reqs=[],gifts=[];let ch=false;
+    .filter(x=>UID_RE.test(String(x.from))&&(x.from!==N.uid||x.id[0]==='m')&&String(x.id).indexOf('_'+x.from)===1);
+  const reqs=[],gifts=[],ag=[];let ch=false;
   for(const x of items){
     const f=x.from,code=/^[A-HJ-NP-Z2-9]{6}$/.test(String(x.code))?String(x.code):'',nm=cleanName(x.name),t=x.id[0];
+    if(t==='m'){   // oyun yönetiminden para hediyesi (yalnız yöneticiler gönderebilir, kurallar denetler)
+      const amt=Math.floor(num(x.amt,0));
+      if(!/^m_[A-Za-z0-9]{6,64}_\d{10,16}$/.test(x.id)||amt<=0||N.got.indexOf(x.id)>=0){await netDel(x.id);continue}
+      ag.push({id:x.id,amt:Math.min(amt,1e12),note:String(x.note||'').replace(/[<>]/g,'').slice(0,120)});continue;
+    }
+    if(N.blk[f]&&(t==='r'||t==='g')){await netDel(x.id);continue}
     if(t==='r'){
       if(N.fr[f]){await netPut(f,'a_'+N.uid,{type:'acc'});await netDel(x.id);continue}
       if(N.out[f]){await netAcceptX({id:x.id,from:f,code,name:nm});ch=true;continue}  // ikimiz de istek gönderdiysek doğrudan arkadaş
@@ -4193,7 +4232,7 @@ async function netPoll(){
       if(N.fr[f]){delete N.fr[f];ch=true}delete N.out[f];await netDel(x.id);
     }
   }
-  NET.reqs=reqs;NET.gifts=gifts;
+  NET.reqs=reqs;NET.gifts=gifts;NET.agifts=ag;
   if(ch)saveGame(false);
 }
 async function netFetchPlayers(force){
@@ -4208,25 +4247,27 @@ async function netBoard(force){
   if(!force&&NET.board&&Date.now()-NET.boardAt<60000)return;
   const r=await fs('POST',':runQuery',{structuredQuery:{from:[{collectionId:'players'}],orderBy:[{field:{fieldPath:'worth'},direction:'DESCENDING'}],limit:150}});
   if(r.s!==200||!Array.isArray(r.j))throw new Error('board '+r.s);
-  NET.board=r.j.filter(x=>x&&x.document).map(x=>netPlayer(x.document)).filter(p=>p.code&&(p.pub||p.uid===G.net.uid));
+  const bl=await fs('GET','/bans?pageSize=300');NET.bans={};if(bl.s===200&&bl.j&&Array.isArray(bl.j.documents))bl.j.documents.forEach(d=>NET.bans[docId(d)]=1);
+  NET.board=r.j.filter(x=>x&&x.document).map(x=>netPlayer(x.document)).filter(p=>p.code&&!NET.bans[p.uid]&&!G.net.blk[p.uid]&&(p.pub||p.uid===G.net.uid));
   NET.board.forEach(p=>{if(G.net.fr[p.uid])NET.players[p.uid]=p});
   NET.boardAt=Date.now();
 }
 /* ana döngü: giriş, kod, dükkan özeti, gelen kutusu, arkadaş bilgileri */
 async function netCycle(force){
-  if(!NET_ON||!G||!G.named||NET.busy)return;
+  if(!NET_ON||!G||!G.named||NET.busy||G.net.off)return;
   NET.busy=true;NET.last=Date.now();
   try{
-    await netToken();await netEnsureCode();await netPublish(!!force&&force!=='poll');await netPoll();await netFetchPlayers(!!force);
+    await netToken();await netEnsureCode();
+    if(!NET.adminChk){const a=await fs('GET','/admins/'+G.net.uid);if(a.s===200||a.s===404||a.s===403){NET.adminChk=true;NET.admin=a.s===200;if(NET.admin)ADMIN=true}}await netPublish(!!force&&force!=='poll');await netPoll();await netFetchPlayers(!!force);
     if(ready&&view==='rapor'&&ui.sub.rapor==='sira'&&LB.tab==='all')await netBoard(!!force);
     NET.st='ok';
   }catch(e){NET.st='err'}
   finally{NET.busy=false;lbRender();netDot();netNotify();if($('#sheet .vis'))refreshVisit()}
 }
 function refreshVisit(){const sh=$('#sheet');if(sh&&sh.classList.contains('visit')&&$('#sheet .vis')){sh.innerHTML=visitHTML()}}
-function netDot(){const d=$('#rapDot');if(d)d.hidden=!(NET.reqs.length||NET.gifts.length)}
+function netDot(){const d=$('#rapDot');if(d)d.hidden=!(NET.reqs.length||NET.gifts.length||NET.agifts.length)}
 function netTick(){
-  if(!NET_ON||!G||!G.named||!ready)return;
+  if(!NET_ON||!G||!G.named||!ready||G.net.off)return;
   if(document.hidden)return;
   const gap=NET.st==='err'?60000:30000;
   if(Date.now()-NET.last>=gap)netCycle(false);
@@ -4236,6 +4277,8 @@ function netTick(){
 const canPop=()=>ready&&G&&G.named&&!tutActive()&&$('#naming').hidden&&!modalOpen;
 function netNotify(){
   if(!NET_ON||!canPop())return;
+  const a=NET.agifts.find(x=>!NET.shown[x.id]);
+  if(a){NET.shown[a.id]=1;openModal(()=>netAdmGiftHTML(a),true,false,'gift');return}
   const q=NET.reqs.find(x=>!NET.shown[x.id]);
   if(q){NET.shown[q.id]=1;openModal(()=>netReqHTML(q),true,false,'nreq');return}
   const g=NET.gifts[0];
@@ -4244,7 +4287,7 @@ function netNotify(){
 function netReqHTML(x){
   const p=NET.players[x.from],nm=netName(p?p.name:x.name,x.code);
   return '<h2>'+tx('Arkadaşlık isteği','Friend request')+'</h2><p><b>'+esc(nm)+'</b> '+tx('(kod '+esc(x.code)+') seni arkadaş olarak eklemek istiyor. Kabul edersen birbirinizin dükkanını ziyaret edip her gün hediye gönderebilirsiniz.','(code '+esc(x.code)+') wants to be your friend. Accept and you can visit each other\'s shops and send gifts every day.')+'</p>'+
-    '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Sonra','Later')+'</button><button class="btn" type="button" data-m="nrej:'+esc(x.id)+'">'+tx('Reddet','Decline')+'</button><button class="btn primary" type="button" data-m="nacc:'+esc(x.id)+'" style="flex:1">'+tx('Kabul et','Accept')+'</button></div>';
+    '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Sonra','Later')+'</button><button class="btn sm" type="button" data-m="nblkr:'+esc(x.id)+'">'+tx('Engelle','Block')+'</button><button class="btn" type="button" data-m="nrej:'+esc(x.id)+'">'+tx('Reddet','Decline')+'</button><button class="btn primary" type="button" data-m="nacc:'+esc(x.id)+'" style="flex:1">'+tx('Kabul et','Accept')+'</button></div>';
 }
 function netGiftHTML(x){
   const nm=netName((NET.players[x.from]||{}).name||x.name,x.code),today=dayKey(),capped=G.gifts.day===today&&(G.gifts.n>=GIFT_DAY_MAX||G.gifts.from[x.code||x.from.slice(0,6)]);
@@ -4425,6 +4468,185 @@ async function savePending(){
   if(!pendSave||!ready||modalOpen)return;
   const t=pendSave;pendSave='';
   try{const sv=await parseSaveCode('CSZ1'===t.slice(0,4)||'CSJ1'===t.slice(0,4)?t:'');if(sv&&!sv.err){saveIn=sv;$('#naming').hidden=true;openModal(()=>saveConfirmHTML(sv),true,true,'svm')}}catch(e){}
+}
+/* ================= YÖNETİCİ HEDİYESİ, BİLDİR, ENGELLE, VERİ SİLME ================= */
+function relAgo(t){const m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<60)return tx('az önce','just now');const h=Math.floor(m/60);if(h<24)return tx(h+' saat önce',h+(h===1?' hour ago':' hours ago'));const d=Math.floor(h/24);return tx(d+' gün önce',d+(d===1?' day ago':' days ago'))}
+const COIN_ART='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="50" rx="20" ry="6" fill="#a8812a"/><rect x="12" y="40" width="40" height="10" fill="#c39a35"/><ellipse cx="32" cy="40" rx="20" ry="6" fill="#f6e68a"/><ellipse cx="32" cy="36" rx="20" ry="6" fill="#a8812a"/><rect x="12" y="26" width="40" height="10" fill="#d8b24a"/><ellipse cx="32" cy="26" rx="20" ry="6" fill="#f6e68a"/><ellipse cx="32" cy="26" rx="13" ry="3.6" fill="none" stroke="#c39a35" stroke-width="1.6"/><text x="32" y="29" text-anchor="middle" font-size="8" font-weight="800" fill="#a8812a">₺</text><path d="M48 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f6e68a"/><path d="M14 12l1.2 3 3 1.2-3 1.2L14 21l-1.2-3.6-3-1.2 3-1.2z" fill="#6fd59a"/></svg>';
+function netAdmGiftHTML(x){
+  return '<div class="gotg">'+COIN_ART+'</div><h2>'+tx('Oyun yönetiminden hediye!','A gift from the game team!')+'</h2><p>'+
+    tx('Kasana <b>'+money(x.amt)+'</b> hediye geldi.','<b>'+money(x.amt)+'</b> has been gifted to your till.')+'</p>'+
+    (x.note?'<p class="agnote">“'+esc(x.note)+'”</p>':'')+
+    '<div class="srow"><button class="btn primary" type="button" data-m="ngadm:'+esc(x.id)+'" style="flex:1">'+tx('Teşekkürler, al','Thanks, take it')+'</button></div>';
+}
+function netAdmClaim(id){
+  const x=NET.agifts.find(g=>g.id===id),N=G.net;if(!x||N.got.indexOf(x.id)>=0)return;
+  N.got.push(x.id);if(N.got.length>150)N.got.splice(0,N.got.length-150);
+  G.cash+=x.amt;NET.agifts=NET.agifts.filter(g=>g!==x);
+  sfxCoin();buzz('mid');toast(tx('Kasana +'+money(x.amt)+' eklendi.','+'+money(x.amt)+' added to your till.'),'good');
+  refreshTop();saveGame(false);netDel(x.id);netDot();
+}
+/* yönetici: koda para gönder */
+let admDraft={code:'',amt:'',note:''},admTarget=null;
+function admSendHTML(){
+  const d=admDraft,q=[1000,10000,100000,1000000,10000000];
+  return '<h2>'+tx('Oyuncuya para gönder','Send money to a player')+'</h2><p>'+tx('Arkadaş kodunu ve tutarı yaz. Oyuncu oyuna girince “Oyun yönetiminden hediye” bildirimiyle karşılanır.','Enter the friend code and the amount. The player sees a “Gift from the game team” notification when they open the game.')+'</p>'+
+    '<div class="adf"><label><span>'+tx('Arkadaş kodu','Friend code')+'</span><input class="cdt" id="adCode" maxlength="6" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" value="'+esc(d.code)+'" placeholder="ABC234"></label>'+
+    '<label><span>'+tx('Tutar (₺)','Amount (₺)')+'</span><input class="cdt" id="adAmt" inputmode="numeric" autocomplete="off" value="'+esc(d.amt)+'" placeholder="100000"></label></div>'+
+    '<div class="adq">'+q.map(v=>'<button class="btn sm" type="button" data-m="admq:'+v+'">+'+kmoney(v)+'</button>').join('')+'<button class="btn sm" type="button" data-m="admq:0">'+tx('Sıfırla','Clear')+'</button></div>'+
+    '<label class="adf1"><span>'+tx('Mesaj (isteğe bağlı)','Message (optional)')+'</span><input class="cdt" id="adNote" maxlength="80" autocomplete="off" value="'+esc(d.note)+'" placeholder="'+tx('Örn. Yeni yıl hediyesi','e.g. New Year gift')+'"></label>'+
+    '<div class="cdst" id="adSt" role="status"></div>'+
+    (NET.alog.length?'<div class="alog">'+NET.alog.slice(-4).reverse().map(l=>'<span>'+esc(l)+'</span>').join('')+'</div>':'')+
+    '<div class="srow"><button class="btn" type="button" data-m="admin">'+tx('Yönetici paneline dön','Back to the admin panel')+'</button><button class="btn primary" type="button" data-m="admgo" style="flex:1">'+tx('Devam','Continue')+'</button></div>';
+}
+function admRead(){const c=$('#adCode'),a=$('#adAmt'),n=$('#adNote');if(c)admDraft.code=c.value.trim().toUpperCase();if(a)admDraft.amt=a.value.replace(/\D/g,'');if(n)admDraft.note=n.value.trim().slice(0,80)}
+async function admGo(){
+  admRead();const st=$('#adSt'),say=(t,c)=>{if(st){st.className='cdst '+(c||'');st.innerHTML=t}};
+  const c=admDraft.code,amt=parseInt(admDraft.amt,10)||0;
+  if(!PID_RE.test(c))return say(tx('Arkadaş kodu 6 haneli olmalı.','The friend code must be 6 characters.'),'nv');
+  if(!(amt>0&&amt<=1e12))return say(tx('Geçerli bir tutar yaz (1 ₺ – 1 trilyon ₺).','Enter a valid amount (1 ₺ – 1 trillion ₺).'),'nv');
+  say(tx('Oyuncu aranıyor…','Looking up the player…'));
+  try{
+    const g=await fs('GET','/codes/'+c);
+    if(g.s===404)return say(tx('Bu kodla bir oyuncu yok.','No player has this code.'),'nv');
+    if(g.s!==200)throw 0;
+    const u=String(fsObj(g.j.fields).uid||'');const p=await fs('GET','/players/'+u);
+    const nm=p.s===200?netName(netPlayer(p.j).name,c):tx('Dükkan ','Shop ')+c;
+    admTarget={uid:u,code:c,name:nm,amt,note:admDraft.note};
+    $('#sheet').innerHTML='<h2>'+tx('Gönderilsin mi?','Send it?')+'</h2><p>'+tx('<b>'+esc(nm)+'</b> (kod '+c+') adlı oyuncuya <b>'+money(amt)+'</b> gönderilecek.','<b>'+money(amt)+'</b> will be sent to <b>'+esc(nm)+'</b> (code '+c+').')+'</p>'+
+      (admTarget.note?'<p class="agnote">“'+esc(admTarget.note)+'”</p>':'')+
+      '<div class="srow"><button class="btn" type="button" data-m="adm:send">'+tx('Geri','Back')+'</button><button class="btn primary" type="button" data-m="admyes" style="flex:1">'+tx('Gönder','Send')+'</button></div>';
+  }catch(e){say(tx('Sunucuya ulaşılamadı.','Couldn\'t reach the server.'),'nv')}
+}
+async function admYes(){
+  const t=admTarget;if(!t)return;admTarget=null;
+  try{
+    const id='m_'+G.net.uid+'_'+Date.now();
+    const r=await fs('POST','/inbox/'+t.uid+'/items?documentId='+id,{fields:fsFields(Object.assign(netMe(),{type:'admin',amt:t.amt,note:t.note}))});
+    if(r.s!==200)throw new Error(r.s);
+    NET.alog.push(t.name+' · '+t.code+' · '+money(t.amt));admDraft={code:'',amt:'',note:''};
+    toast(tx(t.name+' adlı oyuncuya '+money(t.amt)+' gönderildi.',money(t.amt)+' sent to '+t.name+'.'),'good');
+    if(t.uid===G.net.uid)netCycle('poll');
+  }catch(e){toast(tx('Gönderilemedi. Hesabının yönetici olduğundan ve internetin açık olduğundan emin ol.','Couldn\'t send it. Make sure your account is an admin and you\'re online.'),'bad')}
+  if(modalOpen&&$('#sheet'))$('#sheet').innerHTML=admSendHTML();
+}
+/* yönetici: bildirimler ve kaldırılanlar */
+async function admReports(){
+  const sh=$('#sheet');sh.innerHTML='<h2>'+tx('Bildirimler','Reports')+'</h2><p>'+tx('Yükleniyor…','Loading…')+'</p>';
+  try{
+    const r=await fs('GET','/reports?pageSize=100'),b=await fs('GET','/bans?pageSize=300');
+    NET.reports=(r.s===200&&r.j&&Array.isArray(r.j.documents)?r.j.documents:[]).map(d=>Object.assign(fsObj(d.fields),{id:docId(d)})).sort((a,c)=>num(c.t,0)-num(a.t,0));
+    NET.banList=(b.s===200&&b.j&&Array.isArray(b.j.documents)?b.j.documents:[]).map(d=>Object.assign(fsObj(d.fields),{uid:docId(d)}));
+  }catch(e){NET.reports=[];NET.banList=[]}
+  if(modalOpen&&sh)sh.innerHTML=admReportsHTML();
+}
+const REP_R=()=>({name:tx('Uygunsuz dükkan adı','Inappropriate shop name'),abuse:tx('Hakaret ya da rahatsız etme','Insults or harassment'),cheat:tx('Hile','Cheating'),other:tx('Diğer','Other')});
+function admReportsHTML(){
+  const R0=NET.reports||[],B0=NET.banList||[],rr=REP_R();
+  const row=x=>'<div class="lbr"><div class="lbn"><b>'+esc(netName(x.name,x.code))+'</b><span>'+tx('Kod ','Code ')+esc(String(x.code||''))+' · '+esc(rr[x.reason]||rr.other)+' · '+relAgo(num(x.t,0))+'</span></div>'+
+    '<button class="lbx" type="button" data-m="admign:'+esc(x.id)+'">'+tx('Yoksay','Dismiss')+'</button><button class="lbx lbvis" type="button" data-m="admban:'+esc(x.id)+'">'+tx('Sıralamadan kaldır','Remove from board')+'</button></div>';
+  return '<h2>'+tx('Bildirimler','Reports')+'</h2><div class="admrep">'+(R0.length?R0.map(row).join(''):'<div class="lbmsg">'+tx('Bekleyen bildirim yok.','No pending reports.')+'</div>')+
+    (B0.length?'<div class="lbsec">'+tx('SIRALAMADAN KALDIRILANLAR','REMOVED FROM THE BOARD')+'</div>'+B0.map(x=>'<div class="lbr"><div class="lbn"><b>'+esc(netName(x.name,x.code))+'</b><span>'+tx('Kod ','Code ')+esc(String(x.code||''))+'</span></div><button class="lbx" type="button" data-m="admunban:'+esc(x.uid)+'">'+tx('Geri al','Restore')+'</button></div>').join(''):'')+
+    '</div><div class="srow"><button class="btn primary" type="button" data-m="admin" style="flex:1">'+tx('Yönetici paneline dön','Back to the admin panel')+'</button></div>';
+}
+async function admBan(id){
+  const x=(NET.reports||[]).find(r=>r.id===id);if(!x||!UID_RE.test(String(x.target)))return;
+  try{
+    const r=await fs('PATCH','/bans/'+x.target,{fields:fsFields({code:String(x.code||''),name:cleanName(x.name),by:G.net.uid,t:Date.now()})});
+    if(r.s!==200)throw 0;
+    await fs('DELETE','/players/'+x.target);
+    const all=(NET.reports||[]).filter(r=>r.target===x.target);for(const y of all)await fs('DELETE','/reports/'+y.id);
+    NET.board=null;toast(tx('Oyuncu sıralamadan kaldırıldı.','The player was removed from the board.'),'good');
+  }catch(e){toast(tx('İşlem yapılamadı.','That didn\'t work.'),'bad')}
+  admReports();
+}
+async function admIgnore(id){try{await fs('DELETE','/reports/'+id)}catch(e){}admReports()}
+async function admUnban(uid){try{await fs('DELETE','/bans/'+uid);NET.board=null;toast(tx('Oyuncu yeniden sıralamada görünebilir.','The player can appear on the board again.'),'good')}catch(e){}admReports()}
+/* oyuncu kartı (Herkes listesinden) */
+let moreUid='';
+function playerCardHTML(){
+  const p=(NET.board||[]).find(x=>x.uid===moreUid)||NET.players[moreUid];if(!p)return '<h2>'+tx('Oyuncu bulunamadı','Player not found')+'</h2><div class="srow"><button class="btn primary" type="button" data-m="close">'+tx('Kapat','Close')+'</button></div>';
+  const N=G.net,fr=!!N.fr[p.uid];
+  return '<h2>'+esc(netName(p.name,p.code))+'</h2><p>'+tx('Kod ','Code ')+esc(p.code)+' · '+tx('Gün ','Day ')+p.day+' · ★ '+dec1(p.rating)+' · '+kmoney(p.worth)+'</p>'+
+    '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Kapat','Close')+'</button><button class="btn" type="button" data-m="nrep:'+esc(p.uid)+'">'+tx('Bildir','Report')+'</button><button class="btn" type="button" data-m="nblk:'+esc(p.uid)+'">'+tx('Engelle','Block')+'</button>'+
+    (fr?'<button class="btn primary" type="button" data-m="nvis:'+esc(p.uid)+'" style="flex:1">'+tx('Ziyaret et','Visit')+'</button>':N.out[p.uid]?'':'<button class="btn primary" type="button" data-m="nsend:'+esc(p.code)+'" style="flex:1">'+tx('Arkadaş ekle','Add friend')+'</button>')+'</div>';
+}
+function netWho(uid){const p=NET.players[uid]||(NET.board||[]).find(x=>x.uid===uid),f=G.net.fr[uid]||G.net.out[uid],q=NET.reqs.find(x=>x.from===uid);return {c:(p&&p.code)||(f&&f.c)||(q&&q.code)||'',n:(p&&p.name)||(f&&f.n)||(q&&q.name)||''}}
+let repUid='',repWhy='name';
+function reportHTML(){
+  const w=netWho(repUid),rr=REP_R();
+  return '<h2>'+tx('Oyuncuyu bildir','Report a player')+'</h2><p><b>'+esc(netName(w.n,w.c))+'</b> '+tx('adlı oyuncuyu neden bildiriyorsun? Bildirimin oyun yönetimine iletilir.','— why are you reporting this player? Your report goes to the game team.')+'</p>'+
+    '<div class="seg repseg">'+Object.keys(rr).map(k=>'<button type="button" data-m="nrepw:'+k+'" class="'+(repWhy===k?'on':'')+'">'+rr[k]+'</button>').join('')+'</div>'+
+    '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Vazgeç','Cancel')+'</button><button class="btn primary" type="button" data-m="nrepgo" style="flex:1">'+tx('Bildir','Report')+'</button></div>';
+}
+async function netReport(){
+  const w=netWho(repUid);
+  try{
+    const r=await fs('POST','/reports',{fields:fsFields({by:G.net.uid,target:repUid,code:w.c,name:cleanName(w.n),reason:repWhy,t:Date.now()})});
+    if(r.s!==200)throw 0;toast(tx('Bildirimin iletildi. Teşekkürler.','Your report was sent. Thank you.'),'good');
+  }catch(e){toast(tx('Bildirim gönderilemedi, biraz sonra tekrar dene.','The report couldn\'t be sent. Try again in a moment.'),'bad')}
+}
+function netBlock(uid){
+  const N=G.net,w=netWho(uid);if(!UID_RE.test(uid))return;
+  N.blk[uid]={c:w.c,n:cleanName(w.n),t:Date.now()};
+  const q=NET.reqs.find(x=>x.from===uid);if(q){NET.reqs=NET.reqs.filter(x=>x!==q);netDel(q.id)}
+  NET.gifts.filter(x=>x.from===uid).forEach(x=>netDel(x.id));NET.gifts=NET.gifts.filter(x=>x.from!==uid);
+  delete N.out[uid];if(NET.board)NET.board=NET.board.filter(p=>p.uid!==uid);
+  if(N.fr[uid])netUnfriend(uid);
+  saveGame(false);lbRender();netDot();
+  toast(tx(netName(w.n,w.c)+' engellendi. Senden istek ya da hediye gönderemez, sıralamada görünmez.',netName(w.n,w.c)+' is blocked. They can\'t send you requests or gifts and won\'t show on your board.'),'good');
+}
+function blockListHTML(){
+  const N=G.net,ks=Object.keys(N.blk);
+  return '<h2>'+tx('Engellenen oyuncular','Blocked players')+'</h2>'+(ks.length?'<div class="admrep">'+ks.map(u=>'<div class="lbr"><div class="lbn"><b>'+esc(netName(N.blk[u].n,N.blk[u].c))+'</b><span>'+tx('Kod ','Code ')+esc(N.blk[u].c)+'</span></div><button class="lbx" type="button" data-m="unblk:'+esc(u)+'">'+tx('Engeli kaldır','Unblock')+'</button></div>').join('')+'</div>':'<p>'+tx('Engellediğin oyuncu yok.','You haven\'t blocked anyone.')+'</p>')+
+    '<div class="srow"><button class="btn primary" type="button" data-m="setback" style="flex:1">'+tx('Ayarlara dön','Back to settings')+'</button></div>';
+}
+/* çevrimiçi verileri silme */
+function delDataHTML(){
+  return '<h2>'+tx('Çevrimiçi verilerini sil','Delete your online data')+'</h2><p>'+tx('Sunucudaki dükkan özetin, arkadaş kodun, gelen kutun ve çevrimiçi hesabın kalıcı olarak silinir. Arkadaş listen boşalır ve sıralamadan çıkarsın. Bu cihazdaki oyun kaydın silinmez.','Your shop summary, friend code, inbox and online account are permanently deleted from the server. Your friends list is cleared and you leave the leaderboard. The game saved on this device is not deleted.')+'</p>'+
+    '<div class="srow"><button class="btn" type="button" data-m="setback">'+tx('Vazgeç','Cancel')+'</button><button class="btn danger" type="button" data-m="ndelyes" style="flex:1">'+tx('Kalıcı olarak sil','Delete permanently')+'</button></div>';
+}
+async function netDeleteAll(){
+  const N=G.net;
+  try{
+    if(N.uid&&N.rt){
+      const t=await netToken();
+      const r=await fs('GET','/inbox/'+N.uid+'/items?pageSize=300');
+      if(r.s===200&&r.j&&Array.isArray(r.j.documents))for(const d of r.j.documents)await fs('DELETE','/inbox/'+N.uid+'/items/'+docId(d));
+      const tasks=[fs('DELETE','/players/'+N.uid)];if(N.code)tasks.push(fs('DELETE','/codes/'+N.code));await Promise.all(tasks);
+      Object.keys(N.fr).forEach(u=>{netPut(u,'x_'+N.uid,{type:'rm'}).catch(()=>{})});
+      const d=await fx('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})});
+      if(d.s!==200)throw new Error('delete '+d.s);
+    }
+    G.net=normNet(null);G.net.off=true;G.pid='';
+    Object.assign(NET,{idt:'',exp:0,reqs:[],gifts:[],agifts:[],players:{},board:null,pubKey:'',lastPub:0,admin:false,adminChk:false,banned:false,st:'idle'});ADMIN=false;
+    saveGame(false);hideModal();lbRender();netDot();
+    toast(tx('Çevrimiçi verilerin silindi.','Your online data was deleted.'),'good');
+  }catch(e){toast(tx('Silme tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene.','The deletion couldn\'t finish. Check your connection and try again.'),'bad')}
+}
+function netPausedHTML(){
+  return '<div class="lbw"><div class="lbmv"><h2>'+tx('Çevrimiçi özellikler kapalı','Online features are off')+'</h2><p>'+tx('Çevrimiçi verilerini sildin. Arkadaş eklemek, hediye göndermek ve sıralamada görünmek için yeniden açabilirsin; yeni bir arkadaş kodu alırsın.','You deleted your online data. Turn them back on to add friends, send gifts and appear on the leaderboard; you\'ll get a new friend code.')+'</p>'+
+    '<div class="srow"><button class="btn primary" type="button" data-nresume="1">'+tx('Çevrimiçi özellikleri aç','Turn online features on')+'</button></div></div></div>';
+}
+/* panoya kopyalama (genel) */
+function copyPlain(t,okMsg){
+  const ok=()=>toast(okMsg||tx('Kopyalandı.','Copied.'),'good');
+  const fb=()=>{let done=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;font-size:16px';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);done=document.execCommand('copy');ta.remove()}catch(e){}
+    if(done)ok();else toast(tx('Kopyalanamadı.','Couldn\'t copy.'),'bad')};
+  try{const r=navigator.clipboard&&navigator.clipboard.writeText(t);if(r&&r.then){r.then(ok).catch(fb);return}}catch(e){}
+  fb();
+}
+/* Android uygulaması: kabuğun yeni sürümü varsa (Google Play dışından kurulduysa) haber ver */
+const NATIVE_LATEST=1,APK_URL='https://github.com/lincolnn616161/corbaci/releases/latest/download/corbaci.apk';
+function nativeCheck(){
+  try{
+    const H=window.CorbaciHost;if(!IS_NATIVE||!H||typeof H.ver!=='function')return;
+    const v=parseInt(H.ver(),10)||0,src=typeof H.src==='function'?String(H.src()):'';
+    let last='';try{last=localStorage.getItem('corbaci-natask')||''}catch(e){}
+    if(v>=NATIVE_LATEST||src==='com.android.vending'||last===dayKey())return;
+    try{localStorage.setItem('corbaci-natask',dayKey())}catch(e){}
+    openModal(()=>'<h2>'+tx('Uygulamanın yeni sürümü hazır','A new version of the app is ready')+'</h2><p>'+tx('Oyun kendiliğinden güncelleniyor, ama uygulamanın kendisinin de yeni bir sürümü var. İndirip kurman yeterli; kaydın korunur.','The game updates itself, but there\'s also a new version of the app. Just download and install it; your save is kept.')+'</p>'+
+      '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Sonra','Later')+'</button><button class="btn primary" type="button" data-m="appdl" style="flex:1">'+tx('İndir','Download')+'</button></div>',true,false,'nreq');
+  }catch(e){}
 }
 /* Claude bağlantısında: arkadaşlar yeni adreste */
 function netOffHTML(){
@@ -5560,6 +5782,8 @@ function bind(){
     const na=e.target.closest('[data-nadd]');if(na){na.disabled=true;netAddByCode(na.getAttribute('data-nadd'));return}
     if(e.target.closest('[data-npub]')){G.net.pub=!G.net.pub;saveGame(false);NET.pubKey='';NET.lastPub=0;NET.board=null;renderReport();netCycle('poll');return}
     if(e.target.closest('[data-svout]')){openSaveOut();return}
+    const nm=e.target.closest('[data-nmore]');if(nm){moreUid=nm.getAttribute('data-nmore');openModal(playerCardHTML,true,false,'nreq');return}
+    if(e.target.closest('[data-nresume]')){G.net.off=false;saveGame(false);NET.last=0;renderReport();netCycle(true);return}
     if(e.target.closest('[data-lbon]')){G.lbOn=!G.lbOn;LB.sentS=-1;saveGame(false);lbSubmit(true);renderReport();return}
     if(e.target.closest('[data-lbnat]')){pcall(LB.native,'show',{scope:LB.tab==='fr'?'friends':'global'});return}
     const vsb=e.target.closest('[data-lbvisit]');if(vsb){openVisit(vsb.getAttribute('data-lbvisit'));return}
@@ -5689,6 +5913,10 @@ const WN_ICON={
 };
 /* sürüm sürüm notlar: oyuncunun görmediği sürümlerin hepsi birlikte gösterilir (en yenisi üstte) */
 const WN=[
+  {v:'5.6.0',items:()=>NET_ON?[
+    ['gift',tx('Bildir ve engelle','Report and block'),tx('Sıralamada bir oyuncunun yanındaki ⋯ düğmesinden ya da arkadaşının dükkanından onu bildirebilir veya engelleyebilirsin. Engellediğin oyuncu sana istek ya da hediye gönderemez.','Use the ⋯ button next to a player on the leaderboard, or a friend\'s shop, to report or block them. Blocked players can\'t send you requests or gifts.')],
+    ['screen',tx('Verilerini silebilirsin','You can delete your data'),tx('Ayarlar\'daki Çevrimiçi verilerimi sil ile sunucudaki dükkan özetini, arkadaş kodunu ve hesabını silebilirsin. Bu cihazdaki oyun kaydın silinmez.','Use Delete my online data in Settings to remove your shop summary, friend code and account from the server. The game saved on this device stays.')]].concat(IS_NATIVE?[['away',tx('Uygulama kendini güncelliyor','The app updates itself'),tx('Android uygulaması oyunu her açılışta internetten güncel haliyle açar. İnternet yoksa son sürümle çalışmaya devam eder.','The Android app opens the latest game from the internet every time. Offline, it keeps working with the last version.')]]:[])
+   :[['screen',tx('Oyun yeni adresinde','The game has a new home'),tx('Arkadaşlar, hediyeler ve sıralama oyunun kendi adresinde. Rapor › Sıralama\'dan kaydınla oraya geçebilirsin.','Friends, gifts and the leaderboard live at the game\'s own address. Go to Report › Leaderboard to move there with your save.')]]},
   {v:'5.5.0',items:()=>NET_ON?[
     ['gift',tx('Gerçek arkadaşlık sistemi','A real friend system'),tx('Arkadaşının 6 haneli kodunu Rapor › Sıralama › Arkadaş ekle\'ye yaz. Ona istek gider; kabul edince ikiniz de birbirinizi dükkan adıyla listede görürsünüz.','Type your friend\'s 6-character code in Report › Leaderboard › Add a friend. They get a request; once they accept, you both see each other by shop name.')],
     ['gift',tx('Hediyeler doğrudan gider','Gifts go straight through'),tx('Arkadaşının dükkanında hediyeye dokun. Oyuna girince bildirim olarak görür ve kasasına hediye parası girer.','Tap a gift in your friend\'s shop. They see it as a notification when they open the game, and gift money goes into their till.')],
@@ -5742,7 +5970,7 @@ function afterLoad(opts){
   G.seen=true;
   if(tutOn){readHash();tutStart();return}
   if(canClaim())openModal(loginModalHTML);
-  readHash();netCycle(true);savePending();
+  readHash();netCycle(true);savePending();setTimeout(nativeCheck,4000);
 }
 
 /* ================= DİL ================= */
@@ -5818,7 +6046,7 @@ function start(hot){
   const np=nativeRead();
   Promise.race([cp,new Promise(r=>setTimeout(r,2500))]).then(()=>np).then(n=>{natSv=n;finish()},()=>finish());
 }
-window.__corbaci={get G(){return G},get R(){return R},get ready(){return ready},step:()=>stepMinute(),spawn:()=>spawn(),remote:(k,a)=>spawnRemote(k,a),sync:()=>{syncQueue();refreshTop()},save:()=>saveGame(false),next:()=>nextDay(),fit:()=>{lastFit='';fit()},insp:()=>runInspection(),setDate:f=>{todayFn=f},login:()=>loginCheck(),away:s=>awayScreen(s),name:v=>{nameVal=v;renderName()},type:k=>typeKey(k),ok:()=>confirmName(),ui,bubble:t=>sceneBubble(t),hire:id=>hireApp(id),t:{rivalsDaily:()=>rivalsDaily(),dash:(id,seen)=>{const c=findC(id);if(c)dashAttempt(c,seen)},canDash:id=>canDash(findC(id)),netWorth:()=>netWorth(),nameBad:n=>nameBad(n),branchEst:(id)=>{const b=G.branches.find(x=>x.id===id);return b?branchEst(b.id,b.lvl,1,b):null},LB:()=>LB,errP:st=>errP(st),shares:()=>shares(),awayRun:m=>awayRun(m),econDaily:q=>econDaily(q),econ:()=>econ(),market:a=>marketUpdate(a),lbDoc:()=>lbDoc(),lbV:v=>lbV(v),lbG:g=>lbG(g),giftScan:()=>giftScan(),visit:id=>openVisit(id),drawV:()=>drawV,dayKey:()=>dayKey(),startFresh:n=>startFresh(n),zCust:r=>zCust(r),NET:()=>NET,netCycle:f=>netCycle(f),saveCode:()=>saveCode(),parseSaveCode:t=>parseSaveCode(t),NET_ON:()=>NET_ON},audio:()=>({ctx:snd.ctx?snd.ctx.state:'none',mus:mus.on,pos:mus.pos,loop:mus.loop,bufs:!!mus.bufs})};
+window.__corbaci={get G(){return G},get R(){return R},get ready(){return ready},step:()=>stepMinute(),spawn:()=>spawn(),remote:(k,a)=>spawnRemote(k,a),sync:()=>{syncQueue();refreshTop()},save:()=>saveGame(false),next:()=>nextDay(),fit:()=>{lastFit='';fit()},insp:()=>runInspection(),setDate:f=>{todayFn=f},login:()=>loginCheck(),away:s=>awayScreen(s),name:v=>{nameVal=v;renderName()},type:k=>typeKey(k),ok:()=>confirmName(),ui,bubble:t=>sceneBubble(t),hire:id=>hireApp(id),t:{rivalsDaily:()=>rivalsDaily(),dash:(id,seen)=>{const c=findC(id);if(c)dashAttempt(c,seen)},canDash:id=>canDash(findC(id)),netWorth:()=>netWorth(),nameBad:n=>nameBad(n),branchEst:(id)=>{const b=G.branches.find(x=>x.id===id);return b?branchEst(b.id,b.lvl,1,b):null},LB:()=>LB,errP:st=>errP(st),shares:()=>shares(),awayRun:m=>awayRun(m),econDaily:q=>econDaily(q),econ:()=>econ(),market:a=>marketUpdate(a),lbDoc:()=>lbDoc(),lbV:v=>lbV(v),lbG:g=>lbG(g),giftScan:()=>giftScan(),visit:id=>openVisit(id),drawV:()=>drawV,dayKey:()=>dayKey(),startFresh:n=>startFresh(n),zCust:r=>zCust(r),NET:()=>NET,netCycle:f=>netCycle(f),saveCode:()=>saveCode(),parseSaveCode:t=>parseSaveCode(t),NET_ON:()=>NET_ON,openSettings:()=>{hideModal(true);openModal(settingsHTML,true,false,'wide')},netAddByCode:c=>netAddByCode(c)},audio:()=>({ctx:snd.ctx?snd.ctx.state:'none',mus:mus.on,pos:mus.pos,loop:mus.loop,bufs:!!mus.bufs})};
 try{
   const hot=window.claude&&window.claude.hot;
   if(hot&&typeof hot.ready==='function')hot.ready(start);else start((hot&&hot.data)||{});
