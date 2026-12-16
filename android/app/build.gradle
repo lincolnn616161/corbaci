@@ -3,6 +3,7 @@ plugins {
 }
 
 // İmza: GitHub gizli ayarlarından gelir (CORBACI_KEYSTORE, CORBACI_KEYSTORE_PASSWORD).
+// Derleme: android/ klasöründe bir değişiklik ya da Actions › Android uygulaması › Run workflow.
 def ksPath = System.getenv('CORBACI_KS')
 def ksPass = System.getenv('CORBACI_KS_PASS')
 
