@@ -4,8 +4,8 @@ meta = json.load(open('out/meta.json', encoding='utf-8'))
 ref = {l.split('|')[0]: l.split('|', 1)[1].strip() for l in open('tts/metin.txt', encoding='utf-8') if '|' in l}
 w = whisper.load_model('medium')
 for r in meta:
-    r['yazi'] = w.transcribe(r['f'], language='tr', fp16=False, temperature=0)['text'].strip()
     y, sr = librosa.load(r['f'], sr=16000)
+    r['yazi'] = w.transcribe(y.astype(np.float32), language='tr', fp16=False, temperature=0)['text'].strip()
     f0, v, _ = librosa.pyin(y, fmin=70, fmax=500, sr=sr)
     f0 = f0[~np.isnan(f0)]
     if len(f0) > 10:

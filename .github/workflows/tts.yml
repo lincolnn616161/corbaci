@@ -19,8 +19,13 @@ jobs:
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu > out/pip.txt 2>&1
           pip install chatterbox-tts openai-whisper librosa >> out/pip.txt 2>&1 || (tail -40 out/pip.txt; exit 1)
           pip list 2>/dev/null | grep -iE "torch|chatterbox|whisper|transformers|librosa" | tee out/surumler.txt
+      - name: Önceki denemeleri al
+        run: |
+          mkdir -p out && cd out && (git init -q && git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" seslendirme-sonuc && git checkout -q FETCH_HEAD -- . && rm -rf .git) || true
+          ls
       - name: Seslendir
-        run: python tts/uret.py 2>&1 | tee out/uret.txt
+        run: |
+          if [ -s out/c7_4.wav ] && [ -s out/meta.json ]; then echo "denemeler hazır"; else python tts/uret.py 2>&1 | tee out/uret.txt; fi
       - name: Denetle
         run: python tts/denetle.py 2>&1 | tee out/denetle.txt
       - name: Sonuçları seslendirme-sonuc dalına yaz
