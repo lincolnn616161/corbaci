@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// İmza: GitHub gizli ayarlarından gelir (CORBACI_KEYSTORE, CORBACI_KEYSTORE_PASSWORD).
+def ksPath = System.getenv('CORBACI_KS')
+def ksPass = System.getenv('CORBACI_KS_PASS')
+
+android {
+    namespace 'com.lincolnn.corbaci'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.lincolnn.corbaci'
+        minSdk 24
+        targetSdk 36
+        // Uygulama kabuğu değişince ikisini de artır ve oyundaki NATIVE_LATEST değerini aynı yap.
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword ksPass
+                keyAlias 'corbaci'
+                keyPassword ksPass
+                storeType 'pkcs12'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksPath ? signingConfigs.release : null
+        }
+    }
+
+    buildFeatures { buildConfig true }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}
