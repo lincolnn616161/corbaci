@@ -1,0 +1,19 @@
+name: probe
+on:
+  push:
+    paths: ['.github/workflows/probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ortam bilgisi
+        run: |
+          mkdir -p out
+          { echo "date: $(date -u)"; echo "java: $(java -version 2>&1 | head -1)"; echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" 2>&1; gradle --version 2>&1 | head -3; } > out/probe.txt
+      - name: Kaydı ci-log dalına yaz
+        run: |
+          cd out && git init -q && git checkout -q -b ci-log && git add . && git -c user.name=ci -c user.email=ci@local commit -qm "probe $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-log
