@@ -14,8 +14,14 @@
         android:enableOnBackInvokedCallback="true"
         android:supportsRtl="true">
 
+        <!-- Xiaomi (MIUI) ve Huawei: uygulamanın çentik alanını yatayda da kullanabilmesi -->
+        <meta-data android:name="notch.config" android:value="portrait|landscape" />
+        <meta-data android:name="android.notch_support" android:value="true" />
+        <meta-data android:name="android.max_aspect" android:value="2.4" />
+
         <activity
             android:name=".MainActivity"
+            android:theme="@style/AppTheme"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="sensorLandscape"

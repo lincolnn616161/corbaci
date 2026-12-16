@@ -96,5 +96,7 @@ jobs:
             echo "---- build.log (son 200 satır) ----"; tail -n 200 "$RUNNER_TEMP/build.log" 2>&1 || true
             echo "---- hatalar ----"; grep -n -E "error:|FAILED|What went wrong|Exception" "$RUNNER_TEMP/build.log" 2>/dev/null | head -60 || true
           } > log/android.txt
-          cd log && git init -q && git checkout -q -b ci-log && git add . && git -c user.name=ci -c user.email=ci@local commit -qm "android $GITHUB_SHA"
+          mkdir -p keep && cd keep && git init -q && (git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-log && git checkout -q FETCH_HEAD -- . ) 2>/dev/null || true
+          cp ../log/android.txt android.txt && git checkout -q -b ci-log 2>/dev/null || git checkout -q -B ci-log
+          git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "android $GITHUB_SHA"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-log

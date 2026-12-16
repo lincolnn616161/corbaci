@@ -61,12 +61,12 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         Window w = getWindow();
-        WindowCompat.setDecorFitsSystemWindows(w, false);
+        // Tam ekran: eski (iyi çalışan) APK ile aynı ayarlar. Çentik modu tüm sürümlerde SHORT_EDGES;
+        // MIUI gibi arayüzler ALWAYS modunda çentik tarafını boş bırakabiliyor.
+        w.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams lp = w.getAttributes();
-            lp.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30
-                    ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-                    : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             w.setAttributes(lp);
         }
 
@@ -107,6 +107,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private void updInsets(WindowInsets in) {
         if (in == null) in = getWindow().getDecorView().getRootWindowInsets();
+        updDiag(in);
         if (in == null) return;
         int l = 0, t = 0, r = 0, b = 0;
         if (Build.VERSION.SDK_INT >= 28) {
@@ -120,13 +121,55 @@ public class MainActivity extends Activity {
             android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars());
             l = Math.max(l, Math.max(c.left, s.left)); t = Math.max(t, Math.max(c.top, s.top));
             r = Math.max(r, Math.max(c.right, s.right)); b = Math.max(b, Math.max(c.bottom, s.bottom));
-        } else {
-            l = Math.max(l, in.getSystemWindowInsetLeft()); t = Math.max(t, in.getSystemWindowInsetTop());
-            r = Math.max(r, in.getSystemWindowInsetRight()); b = Math.max(b, in.getSystemWindowInsetBottom());
         }
+        // Android 10 ve öncesinde LAYOUT_STABLE yüzünden gizli çubuklar da pay olarak gelir; orada yalnız çentik kullanılır.
         if (l != insL || t != insT || r != insR || b != insB) {
             insL = l; insT = t; insR = r; insB = b;
             js("window.__cbIns&&window.__cbIns()");
+        }
+    }
+
+    /** Ham ölçüler (oyun kendi kararını verir; bu sayede ileride kabuk değişmeden ayar yapılabilir). */
+    private volatile String diagJson = "{}";
+
+    @SuppressWarnings("deprecation")
+    private void updDiag(WindowInsets in) {
+        try {
+            StringBuilder b = new StringBuilder("{");
+            b.append("\"sdk\":").append(Build.VERSION.SDK_INT);
+            b.append(",\"ver\":").append(BuildConfig.VERSION_CODE);
+            b.append(",\"brand\":\"").append(Build.MANUFACTURER.replace("\"", "")).append("\"");
+            View d = getWindow().getDecorView();
+            b.append(",\"win\":[").append(d.getWidth()).append(",").append(d.getHeight()).append("]");
+            android.graphics.Point real = new android.graphics.Point();
+            getWindowManager().getDefaultDisplay().getRealSize(real);
+            b.append(",\"real\":[").append(real.x).append(",").append(real.y).append("]");
+            int[] loc = new int[2];
+            d.getLocationOnScreen(loc);
+            b.append(",\"pos\":[").append(loc[0]).append(",").append(loc[1]).append("]");
+            if (in != null && Build.VERSION.SDK_INT >= 28) {
+                DisplayCutout c = in.getDisplayCutout();
+                if (c != null) {
+                    b.append(",\"safe\":[").append(c.getSafeInsetLeft()).append(",").append(c.getSafeInsetTop()).append(",")
+                            .append(c.getSafeInsetRight()).append(",").append(c.getSafeInsetBottom()).append("]");
+                    int dl = 0, dt = 0, dr = 0, db = 0, W = d.getWidth(), H = d.getHeight();
+                    for (android.graphics.Rect r : c.getBoundingRects()) {
+                        if (r.left <= 0) dl = Math.max(dl, r.right);
+                        if (r.top <= 0) dt = Math.max(dt, r.bottom);
+                        if (W > 0 && r.right >= W) dr = Math.max(dr, W - r.left);
+                        if (H > 0 && r.bottom >= H) db = Math.max(db, H - r.top);
+                    }
+                    b.append(",\"notch\":[").append(dl).append(",").append(dt).append(",").append(dr).append(",").append(db).append("]");
+                }
+            }
+            if (in != null) {
+                b.append(",\"sys\":[").append(in.getSystemWindowInsetLeft()).append(",").append(in.getSystemWindowInsetTop()).append(",")
+                        .append(in.getSystemWindowInsetRight()).append(",").append(in.getSystemWindowInsetBottom()).append("]");
+            }
+            b.append("}");
+            diagJson = b.toString();
+        } catch (Exception e) {
+            diagJson = "{\"err\":\"" + e.getClass().getSimpleName() + "\"}";
         }
     }
 
@@ -144,10 +187,15 @@ public class MainActivity extends Activity {
         refreshInsets();
     }
 
+    @SuppressWarnings("deprecation")
     private void hideBars() {
-        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), web);
-        c.hide(WindowInsetsCompat.Type.systemBars());
-        c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        // Eski APK'daki bayraklar: LAYOUT_STABLE|LAYOUT_HIDE_NAV|LAYOUT_FULLSCREEN|HIDE_NAV|FULLSCREEN|IMMERSIVE_STICKY
+        getWindow().getDecorView().setSystemUiVisibility(0x1706);
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            c.hide(WindowInsetsCompat.Type.systemBars());
+            c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        }
     }
 
     private void js(String code) {
@@ -375,6 +423,11 @@ public class MainActivity extends Activity {
         public String ins() {
             runOnUiThread(() -> updInsets(null));
             return insL + "," + insT + "," + insR + "," + insB;
+        }
+
+        @JavascriptInterface
+        public String diag() {
+            return diagJson;
         }
 
         @JavascriptInterface

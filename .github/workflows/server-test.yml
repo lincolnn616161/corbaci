@@ -1,0 +1,49 @@
+name: Sunucu testi
+
+# Oyunu gerçek Firebase emülatörüyle (depodaki firestore.rules ile) uçtan uca dener.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'firestore.rules', 'tests/**', 'firebase.json', '.github/workflows/server-test.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: server-test
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Araçlar
+        run: |
+          npm i -g firebase-tools
+          mkdir -p /tmp/t && cd /tmp/t && npm init -y >/dev/null && npm i playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Emülatörle test
+        run: |
+          set -o pipefail
+          export NODE_PATH=/tmp/t/node_modules OUT=$RUNNER_TEMP/out
+          firebase emulators:exec --only auth,firestore --project corbaci-simulator "node tests/e2e.js" 2>&1 | tee $RUNNER_TEMP/test.log
+      - name: Sonucu ci-log dalına yaz
+        if: always()
+        run: |
+          mkdir -p log && cd log
+          git init -q && git checkout -q -b ci-log
+          git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-log && git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          mkdir -p sunucu && rm -f sunucu/*
+          { echo "commit: $GITHUB_SHA"; echo "date: $(date -u)"; tail -n 120 $RUNNER_TEMP/test.log; } > sunucu/sonuc.txt
+          cp $RUNNER_TEMP/out/*.png sunucu/ 2>/dev/null || true
+          git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "sunucu $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-log

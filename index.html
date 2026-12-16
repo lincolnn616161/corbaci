@@ -3626,7 +3626,7 @@ function settingsHTML(){
     (NET_ON&&!G.net.off&&G.net.uid?'<button class="btn" type="button" data-m="blklist">'+tx('Engellenenler','Blocked players')+'</button><button class="btn danger" type="button" data-m="ndel">'+tx('Çevrimiçi verilerimi sil','Delete my online data')+'</button>':'')+
     '<button class="btn" type="button" data-m="svout">'+tx('Kaydını taşı','Move your save')+'</button><button class="btn" type="button" data-m="svin">'+tx('Kayıt kodu yükle','Load a save code')+'</button><button class="btn" type="button" data-m="store"'+tx('>Mağaza<','>Store<')+'/button><button class="btn" type="button" data-m="savenow"'+tx('>Şimdi kaydet<','>Save now<')+'/button>'+share+(ADMIN?'<button class="btn adm" type="button" data-m="admin">'+tx('Yönetici paneli','Admin panel')+'</button>':'')+'<button class="btn" type="button" data-m="legal">'+tx('Gizlilik ve lisanslar','Privacy and licenses')+'</button><button class="btn danger" type="button" data-m="newgame"'+tx('>Yeni oyun başlat<','>Start a new game<')+'/button></div>'+
     '<div class="setr" title="'+tx('Kavisli ya da çentikli ekranlarda kenarlar kesiliyorsa artır.','Raise it if the edges get cut off on a curved or notched screen.')+'"><span>'+tx('Ekran kenar payı','Screen margin')+'</span><div class="seg">'+[tx('Oto','Auto'),tx('Az','S'),tx('Orta','M'),tx('Çok','L')].map((t,i)=>'<button type="button" data-m="edge:'+i+'" class="'+((G.edge|0)===i?'on':'')+'" aria-pressed="'+((G.edge|0)===i)+'">'+t+'</button>').join('')+'</div></div>'+
-    (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+(NET_ON&&G.net.uid&&!G.net.off?' · <button type="button" class="lnk" data-m="uidcopy">'+tx('Oyuncu kimliğini kopyala','Copy player ID')+'</button>':'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
+    (note?'<p>'+note+'</p>':'')+'<p class="ver">'+tx('Sürüm ','Version ')+APP_VERSION+' · '+(PLATFORM==='ios'?'iOS':PLATFORM==='android'?'Android':'Web')+' · '+Math.round(fitInfo.vw)+'×'+Math.round(fitInfo.vh)+(['l','t','r','b'].some(k=>fitInfo.ins[k]>0)?' · '+tx('güvenli alan ','safe area ')+['l','t','r','b'].map(k=>Math.round(fitInfo.ins[k])).join('/'):'')+(()=>{const g=IS_NATIVE?hostDiag():null;if(!g)return '';const f=x=>Array.isArray(x)?x.join('/'):'-';return '<br>'+tx('Uygulama ','App ')+(g.ver||'?')+' · Android '+(g.sdk||'?')+' · '+tx('çentik ','notch ')+f(g.notch)+' · '+tx('güvenli ','safe ')+f(g.safe)+' · '+tx('pencere ','window ')+f(g.win)+'/'+f(g.real)})()+(NET_ON&&G.net.uid&&!G.net.off?' · <button type="button" class="lnk" data-m="uidcopy">'+tx('Oyuncu kimliğini kopyala','Copy player ID')+'</button>':'')+'</p></div></div><button class="btn primary wide" type="button" data-m="close"'+tx('>Kapat<','>Close<')+'/button>';
 }
 function showSettings(){if(G&&ready&&!tutActive()){openModal(settingsHTML,true,false,'wide');if(NET_ON&&!NET.admin&&G.net.uid&&!G.net.off){NET.adminChk=false;netCycle('poll')}}}
 function helpHTML(){
@@ -5573,9 +5573,17 @@ let needSize=true,lastFit='';
    çentik / damla / kamera deliği ve sistem çubuğu payının büyüğü alınır (bazı WebView sürümleri env değerini 0 verir) */
 const EDGE_PX=[0,8,16,28];
 let fitInfo={vw:0,vh:0,ins:{t:0,r:0,b:0,l:0},s:1,lw:0,lh:0};
+/* Android uygulamasının ham ölçüleri (çentiğin gerçek derinliği, güvenli alan, pencere) */
+function hostDiag(){const H=window.CorbaciHost;if(!H||typeof H.diag!=='function')return null;try{const o=JSON.parse(String(H.diag()));return o&&typeof o==='object'?o:null}catch(e){return null}}
 function hostInsets(){
   const H=window.CorbaciHost;if(!H||typeof H.ins!=='function')return null;
-  try{const a=String(H.ins()).split(',').map(Number),d=window.devicePixelRatio||1;if(a.length!==4||!a.every(x=>isFinite(x)&&x>=0))return null;return {l:a[0]/d,t:a[1]/d,r:a[2]/d,b:a[3]/d}}catch(e){return null}
+  try{
+    const a=String(H.ins()).split(',').map(Number),d=window.devicePixelRatio||1;if(a.length!==4||!a.every(x=>isFinite(x)&&x>=0))return null;
+    // Çentiğin gerçek derinliği biliniyorsa onu kullan: bazı arayüzler (MIUI) güvenli alanı damladan çok daha geniş bildirir.
+    const g=hostDiag(),n=g&&Array.isArray(g.notch)&&g.notch.length===4?g.notch.map(Number):null;
+    const v=n&&n.every(x=>isFinite(x)&&x>=0)?a.map((x,i)=>n[i]>0?Math.min(x||n[i],n[i]):x):a;
+    return {l:v[0]/d,t:v[1]/d,r:v[2]/d,b:v[3]/d};
+  }catch(e){return null}
 }
 function readInsets(){
   const s=getComputedStyle($('#probe')),o={t:parseFloat(s.paddingTop)||0,r:parseFloat(s.paddingRight)||0,b:parseFloat(s.paddingBottom)||0,l:parseFloat(s.paddingLeft)||0},h=hostInsets();
@@ -5828,7 +5836,7 @@ function bind(){
   document.addEventListener('gesturestart',e=>e.preventDefault());
   document.addEventListener('input',e=>{if(e.target&&e.target.id==='svIn')svUpdate()});
   window.addEventListener('hashchange',()=>{readHash();savePending()});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NET_ON&&Date.now()-NET.last>8000)netCycle('poll')});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(NET_ON&&Date.now()-NET.last>8000)netCycle('poll');setTimeout(nativeCheck,1500)});
   setInterval(()=>{netTick();savePending()},2500);
   document.addEventListener('visibilitychange',()=>bgChange(document.hidden));
   window.addEventListener('pagehide',()=>saveGame(false));
