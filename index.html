@@ -544,6 +544,50 @@ claude-share{--claude-height:28px;--claude-radius:9px;--claude-font-family:var(-
 .btn.wa{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .gotg.sm svg{width:44px;height:44px}
 #tabdead{position:fixed;inset:0;z-index:999;background:rgba(6,7,9,.92);display:flex;align-items:center;justify-content:center;padding:20px}#tabdead>div{max-width:420px;background:var(--panel);border:1px solid var(--gold-line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--text,#eee)}#tabdead b{font-size:17px}
+/* oyun içi bildirim şeridi */
+#notifs{position:absolute;left:50%;top:calc(8px + var(--st,0px));transform:translateX(-50%);width:min(440px,70%);display:flex;flex-direction:column;gap:5px;z-index:40;pointer-events:none}
+.ntf{pointer-events:auto;display:flex;align-items:center;gap:8px;width:100%;padding:7px 11px;border-radius:12px;background:rgba(28,30,36,.97);border:1px solid var(--gold-line);box-shadow:0 8px 24px rgba(0,0,0,.55);color:var(--text);font-weight:700;font-size:11px;text-align:left;animation:ntin .22s ease-out}
+.ntf i{flex:none;width:22px;height:22px;border-radius:11px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center}
+.ntf i svg{width:13px;height:13px}
+.ntf span{flex:1;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.3}
+.ntf.warn{border-color:rgba(242,166,90,.55)}.ntf.warn i{background:var(--warn-bg);color:var(--warn)}
+.ntf.out{opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}
+@keyframes ntin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ntf{animation:none}.ntf.out{transition:none}}
+/* vergi denetimi */
+.sheet.tax{max-width:720px;height:100%;max-height:390px}
+.txh{display:flex;align-items:center;gap:10px;flex:none}
+.txh h2{margin:0}
+.txa{width:34px;height:34px;border-radius:17px;background:#e9e2c8;display:grid;place-items:center;flex:none}
+.txa svg{width:22px;height:22px}
+.txb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+.txl{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
+.txc{overflow-y:auto;-webkit-mask-image:none;mask-image:none;justify-content:flex-start}
+.txl .replies{flex:none}
+.txl .rp{height:auto;min-height:24px;padding:4px 9px;line-height:1.3}
+.txr{display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.txk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:10.5px;align-items:baseline}
+.txk span{color:var(--muted);font-weight:700}
+.txk b{text-align:right;font-variant-numeric:tabular-nums}
+/* Z raporları arşivi */
+.zar{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px}
+.zcol{display:flex;flex-direction:column;gap:5px;padding:7px 8px;min-height:0;min-width:0}
+.zlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:none;overscroll-behavior:contain}
+.zlist::-webkit-scrollbar{display:none}
+.zi{flex:none;display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:4px 8px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);text-align:left}
+button.zi:active{background:var(--panel3)}
+.zd{flex:none;width:50px;display:flex;flex-direction:column;gap:1px}
+.zd b{font-size:11px;font-weight:800}.zd em{font-style:normal;font-size:9px;color:var(--muted);font-weight:700}
+.zm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:9.5px;color:var(--soft)}
+.zm span{white-space:normal;overflow-wrap:break-word}
+.zm i{font-style:normal}
+.zn{flex:none;font-weight:800;font-size:11px;font-variant-numeric:tabular-nums}
+.zt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:10px;padding:2px 2px 4px}
+.zt span{color:var(--muted);font-weight:700}.zt b{text-align:right}
+/* özelleştir */
+.cosr .xl span em{font-style:normal;color:var(--gold)}
+.cosr .btn{flex:none}
+.lq{display:flex;align-items:center;gap:4px}.lq .sub2{flex:1;min-width:0}.lq .btn{flex:none;min-height:24px;padding:2px 9px;font-size:11px}.lq .btn.on{border-color:var(--gold-line);color:var(--gold);background:var(--gold-soft)}
 .upbar{height:12px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}.upbar i{display:block;height:100%;background:var(--gold);transition:width .3s}.upct{text-align:center;font-weight:800;color:var(--gold);margin:0 0 6px}
 .adr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.adbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.adbox span{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);width:100%}.adbox b{flex:1;font-size:16px;letter-spacing:.06em;color:var(--gold)}.adl{font-size:10.5px;color:var(--muted);align-self:center}.adq .btn.on{border-color:var(--gold-line);color:var(--gold)}
 .adf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adf label,.adf1{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted)}.adf .cdt,.adf1 .cdt{margin:0}
@@ -804,6 +848,7 @@ claude-share{--claude-height:28px;--claude-radius:9px;--claude-font-family:var(-
   </nav>
   <div id="tut" hidden></div>
   <div id="toasts"></div>
+  <div id="notifs" aria-live="polite"></div>
   <div id="modal" hidden><div class="sheet" id="sheet"></div></div>
   <div id="naming" hidden>
     <div class="nm-h">
@@ -852,9 +897,21 @@ const $=s=>document.querySelector(s), $$=s=>Array.prototype.slice.call(document.
 let LANG='tr';
 const tx=(a,b)=>LANG==='en'?b:a;
 const DS=()=>LANG==='en'?'.':',';
-const fmt=n=>{n=Math.round(n);const neg=n<0;const s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='en'?',':'.');return (neg?'-':'')+s};
+const fmt=n=>{n=Math.round(n);if(!isFinite(n))n=0;const neg=n<0,a=Math.abs(n);const s=(a<1e21?String(a):BigInt(a).toString()).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='en'?',':'.');return (neg?'-':'')+s};
 const money=n=>fmt(n)+' ₺';
-const kmoney=n=>{const a=Math.abs(n),en=LANG==='en';if(a<10000)return fmt(n)+' ₺';if(a<1e6)return (Math.round(n/100)/10).toFixed(a<1e5?1:0).replace('.',DS())+(en?'K ₺':' B ₺');return (Math.round(n/1e4)/100).toFixed(2).replace('.',DS())+(en?'M ₺':' Mn ₺')};
+/* Kısaltmalı para: Bin, Milyon, Milyar, Trilyon, Katrilyon, Kentilyon */
+const KUNIT_TR=['','B','Mn','Mr','Tn','Ktn','Knt'],KUNIT_EN=['','K','M','B','T','Qa','Qi'];
+const kmoney=n=>{
+  n=num(n,0);const a=Math.abs(n),en=LANG==='en',U=en?KUNIT_EN:KUNIT_TR;
+  if(a<10000)return fmt(n)+' ₺';
+  let k=Math.min(U.length-1,Math.floor(Math.log10(a)/3)),v=a/Math.pow(1000,k);
+  let d=v<10?2:v<100?1:0,r=Number(v.toFixed(d));
+  if(r>=1000&&k<U.length-1){k++;v=a/Math.pow(1000,k);d=2;r=Number(v.toFixed(2))}
+  if(k===1&&a<1e5)d=1;else if(k===1)d=0;   // binlerde eski görünüm: 12,5 B · 125 B
+  return (n<0?'-':'')+r.toFixed(d).replace('.',DS())+(en?U[k]:' '+U[k])+' ₺';
+};
+/* ana ekran, sıralama ve özetler: 1 milyondan büyük tutarlar kısaltılır */
+const moneyS=n=>Math.abs(num(n,0))>=1e6?kmoney(n):money(n);
 const kshort=n=>{const a=Math.abs(n),en=LANG==='en';if(a<1000)return fmt(n)+' ₺';if(a<1e6)return (Math.round(n/100)/10).toFixed(1).replace('.',DS()).replace(DS()+'0','')+(en?'K ₺':' B ₺');return (Math.round(n/1e4)/100).toFixed(1).replace('.',DS())+(en?'M ₺':' Mn ₺')};
 const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const chance=p=>Math.random()<p, pickA=a=>a[Math.floor(Math.random()*a.length)];
@@ -1027,7 +1084,7 @@ const PLATFORM=IS_NATIVE&&typeof CAPN.getPlatform==='function'?CAPN.getPlatform(
 const plug=n=>(IS_NATIVE&&CAPN.Plugins&&CAPN.Plugins[n])||null;
 const pcall=(p,f,a)=>{try{if(p&&typeof p[f]==='function'){const r=p[f](a);if(r&&typeof r.catch==='function')r.catch(()=>{});return r}}catch(e){}return null};
 const STORE_URL={android:'',ios:''};   // mağaza bağlantıları yayından sonra buraya yazılır
-const APP_VERSION='5.6.2';               // mağaza sürüm numarasıyla aynı tutulur
+const APP_VERSION='5.7.0';               // mağaza sürüm numarasıyla aynı tutulur
 const SUPPORT_EMAIL='';                  // destek e-postası mağaza paketinde yazılır
 const POLICY_DATE={tr:'16 Aralık 2026',en:'December 16, 2026'};
 const CAN_VIB=IS_NATIVE||(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function');
@@ -1288,7 +1345,7 @@ function newGame(){
   SOUPS.forEach(s=>{if(s.base)stock[s.id]=8});
   stock.cay=30;stock.ayran=10;stock.sutlac=5;stock.irmik=5;
   return rivalsInit({v:3,name:'Usta Çorba',named:false,day:1,cash:6000,rep:50,phase:'prep',stock,
-    lv:{seats:0,pot:0,sign:0,train:0,night:0,fridge:0},ext:{facade:0,awning:0,sign:0,window:0,lights:0,plants:0,outdoor:0},menu:{},closeIdx:0,
+    lv:{seats:0,pot:0,sign:0,train:0,night:0,fridge:0},ext:{facade:0,awning:0,sign:0,window:0,lights:0,plants:0,outdoor:0},cos:{},zarch:[],tax:{last:0,recs:[]},ntf:true,ntfAsked:0,menu:{},closeIdx:0,
     staff:[],nid:1,apps:[],appsOpen:true,payToCashier:true,mgrAuto:true,
     hist:[],ikram:0,refused:0,lastIkram:-99,lastRefuse:-99,lastExt:null,seen:false,
     weather:{temp:10,rain:false},event:'',prices,market:{price:mp,cost:mc},rent:1500,cpi:1,
@@ -1337,6 +1394,13 @@ const ratingStars=()=>1+G.rep/25;
 function sf(s){const p=PERS[s.pers];return clamp(p.sp*(1+(60-s.morale)/200)*(1-0.06*(s.stars-3)),0.6,1.8)}
 /* sipariş karıştırma oranı: 1★ %6 · 2★ %4 · 3★ %2,5 · 4★ %1,2 · 5★ %0,5; kişilik, moral ve eğitim değiştirir */
 const ERR_STAR=[0.06,0.06,0.04,0.025,0.012,0.005];
+/* Kasiyerin yanlış hesap alma oranı: 1 yıldızda belirgin, yıldız arttıkça azalır, 5 yıldızda hiç yok. */
+const CASH_ERR=[0.12,0.12,0.07,0.035,0.012,0];
+function cashErrP(s){
+  const st=clamp(Math.round(num(s.stars,1)),1,5);if(st>=5)return 0;
+  const p=PERS[s.pers]||{err:1};
+  return clamp(CASH_ERR[st]*num(p.err,1)*(s.morale<35?1.4:1)*Math.pow(0.85,G.lv.train||0),0,0.2);
+}
 function ef(s){const p=PERS[s.pers];return ERR_STAR[clamp(Math.round(s.stars),1,5)]*p.err*(s.morale<35?1.4:1)}
 function rollWeather(){
   const dd=((G.day-1)%60)+1;const season=dd<=15?[-4,12]:dd<=30?[6,20]:dd<=45?[16,32]:[6,20];
@@ -1377,6 +1441,7 @@ function normG(o){
   g.phase=['prep','open','summary'].indexOf(o.phase)>=0?o.phase:'prep';
   if(o.lv&&typeof o.lv==='object')Object.keys(UPG).forEach(k=>g.lv[k]=clamp(Math.floor(num(o.lv[k],0)),0,UPG[k].max));
   if(o.ext&&typeof o.ext==='object')EXT_KEYS.forEach(k=>g.ext[k]=clamp(Math.floor(num(o.ext[k],0)),0,EXT[k].tiers.length-1));
+  g.cos=normCos(o.cos);g.ntf=o.ntf!==false;g.ntfAsked=o.ntfAsked?1:0;
   if(o.menu&&typeof o.menu==='object')NEW_SOUPS.forEach(k=>{if(o.menu[k])g.menu[k]=true});
   g.closeIdx=clamp(Math.floor(num(o.closeIdx,0)),0,g.lv.night);
   if(o.stock&&typeof o.stock==='object')ITEMS.forEach(it=>{if(typeof o.stock[it.id]==='number')g.stock[it.id]=Math.max(0,Math.floor(o.stock[it.id]))});
@@ -1394,6 +1459,11 @@ function normG(o){
   if(o.payToCashier!==undefined)g.payToCashier=!!o.payToCashier;
   if(o.mgrAuto!==undefined)g.mgrAuto=!!o.mgrAuto;
   if(Array.isArray(o.hist))g.hist=o.hist.filter(h=>h&&typeof h==='object'&&typeof h.day==='number').slice(-30);
+  // Z raporu arşivi ve vergi denetimi (eski kayıtlarda yoksa son günler arşive alınır, ilk denetim bir ay sonra)
+  if(o.tax&&typeof o.tax==='object'){g.tax.last=clamp(Math.floor(num(o.tax.last,g.day)),0,g.day);g.tax.recs=Array.isArray(o.tax.recs)?o.tax.recs.filter(x=>x&&typeof x==='object'&&num(x.day,0)>0).slice(-36):[]}
+  else g.tax.last=g.day;
+  const zsrc=Array.isArray(o.zarch)?o.zarch:(o.tax?[]:(Array.isArray(g.hist)?g.hist:[]));
+  g.zarch=zsrc.filter(r=>r&&typeof r==='object'&&num(r.day,0)>0&&num(r.day,0)<=g.day).slice(-400).map(r=>Object.assign({},r));
   g.ikram=num(o.ikram,0);g.refused=num(o.refused,0);g.lastIkram=num(o.lastIkram,-99);g.lastRefuse=num(o.lastRefuse,-99);
   if(o.lastExt&&EXT[o.lastExt.k])g.lastExt={k:o.lastExt.k,day:num(o.lastExt.day,0)};
   g.seen=!!o.seen;
@@ -1479,8 +1549,8 @@ function normC(c){
 }
 function SM_(id){return IM[id]&&IM[id].kind==='soup'}
 function blankRun(){
-  const r={t:OPEN-30,customers:[],seatMap:[],cid:1,acc:0,run:true,speed:(R&&R.speed)||1,serve:null,log:[],logV:0,insp:0,banked:false,closing:false,zr:false,dashQ:null,
-    st:{served:0,lost:0,came:0,revenue:0,purchases:0,other:0,ikram:0,rep:0,tips:0,online:0,phone:0,comm:0,chg:0,perfect:0,greet:0,ss:0,regs:0,card:0,pos:0,app:0,hl:0,dash:0,dashL:0,ads:0,disc:0,sold:{}}};
+  const r={t:OPEN-30,customers:[],seatMap:[],cid:1,acc:0,run:true,speed:(R&&R.speed)||1,serve:null,log:[],logV:0,insp:0,banked:false,closing:false,zr:false,dashQ:null,taxAt:0,
+    st:{served:0,lost:0,came:0,revenue:0,purchases:0,other:0,ikram:0,rep:0,tips:0,online:0,phone:0,comm:0,chg:0,perfect:0,greet:0,ss:0,regs:0,card:0,pos:0,app:0,hl:0,dash:0,dashL:0,ads:0,disc:0,kfA:0,kfF:0,kfN:0,sold:{}}};
   for(let i=0;i<seatCount();i++)r.seatMap.push(null);
   return r;
 }
@@ -2280,6 +2350,8 @@ function stepMinute(){
   staffStep();
   if(G.appsOpen&&G.apps.length<6&&Math.random()<1/200)newApplication();
   if(R.insp&&t===R.insp){R.insp=0;runInspection()}
+  // vergi müfettişi: denetim zamanı geldiyse gün içinde bir saatte uğrar
+  if(!R.closing&&!(G.tut&&!G.tut.done)&&taxDue()){if(!R.taxAt)R.taxAt=Math.max(t+15,OPEN+ri(120,360));if(R.taxAt>0&&t>=R.taxAt){R.taxAt=-1;taxStart()}}
   if(t===ca)beginClosing();
   if(t>=ca){
     if(t>=ca+CLOSE_MAX&&R.customers.length){addLog(tx('Sen','You'),tx('Saat çok ilerledi, kalan müşterileri nazikçe uğurladım.','It got very late, so I politely saw off the last customers.'),'me');clearShop()}
@@ -2418,14 +2490,15 @@ function mgrSetHTML(){
 /* ---- hesabı ödemeden kaçan müşteri ----
    Ödemesini beklerken (kasada sıra beklerken ya da ödeme ekranı açık değilken) dakikada küçük bir ihtimalle sıvışmaya çalışır.
    Kasiyer, garson ve müdürün yıldızlarına göre %5–%20 ihtimalle fark edilir; fark edilirse karar senindir. */
-const DASH_P=0.004;
+const DASH_P=0.006;
 function canDash(c){
   return c&&c.ch==='walk'&&c.reg<0&&!c.poor&&!c.homeless&&!c.drunk&&c.bill>0&&R.serve!==c.id&&!(G.tut&&!G.tut.done)&&
     (c.state==='paying'||(c.state==='queue'&&c.step==='pay'))&&!G.staff.some(s=>s.cid===c.id);
 }
 function dashSeeP(){
   let w=0;G.staff.forEach(s=>{if(s.role==='kasiyer'||s.role==='garson'||s.role==='mudur')w+=s.stars*(s.morale<35?0.6:1)});
-  return clamp(0.05+0.15*Math.min(1,w/15),0.05,0.2);
+  // Kaçak çoğu zaman fark edilir ve yakalama seçenekleri çıkar; dikkatli ekip bunu daha da artırır.
+  return clamp(0.5+0.35*Math.min(1,w/15),0.5,0.85);
 }
 function dashAttempt(c,forceSeen){
   const bill=Math.round(num(c.bill,0)),who=custWho(c);R.st.dash++;
@@ -2532,7 +2605,13 @@ function cashierFinish(c,s){
   if(c.poor){c.state='queue';c.call=true;c.pat=c.patMax;c.poorX=Math.max(10,Math.floor(c.bill*0.5/10)*10);c.step='poor';c.chat.push({w:'c',t:fill(c.card?pick('pk',L.poorCard):pick('pc',L.poorCash),{X:money(c.poorX)})});addLog(tx('Kasiyer ','Cashier ')+s.name,tx(custWho(c)+' için seni çağırıyor: parası yetmiyor.','Calling you about '+custWho(c)+': they\'re short of money.'),'staff');toast(tx('Kasiyer seni çağırıyor.','The cashier is calling you.'));return}
   if(c.askV){c.state='queue';c.call=true;c.pat=c.patMax;c.step='veresiye';c.chat.push({w:'c',t:pick('ra',L.regAsk)});addLog(tx('Kasiyer ','Cashier ')+s.name,tx(REGS[c.reg].name+' veresiye istiyor, seni çağırıyor.',REGS[c.reg].name+' wants to put it on the tab, calling you.'),'staff');return}
   let net=c.bill;
-  if(Math.random()<errP(s)*0.7){if(chance(.5)){const loss=pickA([10,20,50]);net-=loss;s.act=tx('Para üstünü fazla verdi','Gave too much change')+' (−'+money(loss)+')'}else{addRep(-0.8);s.act=tx('Para üstünü eksik verdi, müşteri söylendi','Gave short change, the customer complained')}s.actUntil=R.t+20}
+  if(Math.random()<cashErrP(s)){   // yanlış hesap: kasa farkı olarak Z raporuna yazılır
+    const d=Math.max(10,Math.round(c.bill*(0.05+Math.random()*0.15)/10)*10);R.st.kfN++;
+    if(chance(.55)){net=Math.max(0,net-d);R.st.kfA+=d;s.act=tx('Hesabı yanlış aldı, para üstünü fazla verdi','Got the bill wrong and gave too much change')+' (−'+money(d)+')';
+      addLog(tx('Kasiyer ','Cashier ')+s.name,tx(custWho(c)+' için hesabı yanlış hesapladı, '+money(d)+' fazla para üstü verdi. Kasa açık verdi.','Miscalculated '+custWho(c)+'\'s bill and gave '+money(d)+' too much change. The till is short.'),'staff')}
+    else{net+=d;R.st.kfF+=d;addRep(-0.8,tx('Kasiyer fazla para aldı','The cashier overcharged'));s.act=tx('Hesabı yanlış aldı, müşteriden fazla para aldı','Got the bill wrong and overcharged')+' (+'+money(d)+')';
+      addLog(custWho(c),tx('Bu hesap yanlış, '+money(d)+' fazla almışsınız! Bir daha dikkat edin.','This bill is wrong, you charged me '+money(d)+' too much! Be careful next time.'))}
+    s.actUntil=R.t+20}
   if(c.greeted&&chance(0.3+(PERS[s.pers].tip||0))){const tip=pickA([10,20]);G.cash+=tip;R.st.revenue+=tip;R.st.tips+=tip}
   regGood(c,5);
   receive(c,net,c.card);
@@ -2626,17 +2705,23 @@ function hireApp(id){
 }
 
 /* ================= BANKA ================= */
+/* Kredi limiti kasadaki parayla ve kredi puanıyla birlikte büyür: kasası dolu ve puanı yüksek esnafa banka çok daha fazla borç verir. */
 function creditLimit(){
-  const h=G.hist.slice(-5);const avg=h.length?h.reduce((a,x)=>a+x.revenue,0)/h.length:8000*G.cpi;
-  return clamp(r500(Math.max(avg,8000*G.cpi)*4*Math.pow(G.bank.score/1100,2)),5000,500000);
+  const h=G.hist.slice(-5),avg=h.length?h.reduce((a,x)=>a+num(x.revenue,0),0)/h.length:8000*G.cpi;
+  const base=Math.max(avg,8000*G.cpi)*4+Math.max(0,G.cash)*1.5+G.branches.length*20000*G.cpi;
+  const sf=clamp(Math.pow(G.bank.score/1100,2),0.08,3);
+  return Math.max(5000,niceRound(base*sf));
 }
+/* okunaklı yuvarlama ve tutar adımı: 1-2-5 × 10^n */
+function niceRound(v){if(!(v>0))return 0;const p=Math.pow(10,Math.max(3,Math.floor(Math.log10(v))-1));return Math.floor(v/p)*p}
+function loanStep(){const lim=creditLimit(),raw=lim/20,p=Math.pow(10,Math.floor(Math.log10(Math.max(5000,raw)))),m=raw/p;return Math.max(5000,(m>=5?5:m>=2?2:1)*p)}
 function scoreLabel(s){return s<700?[tx('Düşük','Low'),'r']:s<1100?[tx('Orta','Fair'),'y']:s<1500?[tx('İyi','Good'),'g']:[tx('Çok iyi','Very good'),'g']}
 function takeLoan(){
   const b=BANKS.find(x=>x.id===ui.bank.b),term=TERMS[ui.bank.t],amt=ui.bank.amt;
   if(!b)return;
   if(G.bank.score<b.min){toast(tx('Kredi puanın bu banka için yetmiyor.','Your credit score is too low for this bank.'),'bad');return}
   if(G.bank.loans.length>=2){toast(tx('Aynı anda en fazla 2 kredi kullanabilirsin.','You can have at most 2 loans at a time.'),'bad');return}
-  if(amt>creditLimit()){toast(tx('Kredi limitin ','Your credit limit is ')+money(creditLimit()),'bad');return}
+  if(amt>creditLimit()){toast(tx('Kredi limitin ','Your credit limit is ')+moneyS(creditLimit()),'bad');return}
   const rate=b.rates[ui.bank.t],total=amt+amt*rate/100*term,inst=r10(total/term);
   G.bank.loans.push({id:G.bank.lid++,bank:b.id,principal:amt,rate,term,inst,left:term,next:G.day+MONTH_DAYS});
   G.cash+=amt;G.bank.score=clamp(G.bank.score-20,0,1900);
@@ -2718,6 +2803,185 @@ function runInspection(){
   openModal(()=>h,true);
 }
 
+/* ================= Z RAPORLARI ARŞİVİ VE VERGİ DENETİMİ =================
+   Her günün Z raporu (sen oynarken, müdür işletirken ve yarım kalan günler dahil) G.zarch'ta saklanır.
+   Vergi müfettişi her ay (oyun ayı: MONTH_DAYS gün) gelir, raporları inceler ve alıp götürür.
+   Sen dükkandayken etkileşimli bir konuşma olur; sen yokken müdür raporları teslim eder. */
+const TAX_EVERY=MONTH_DAYS;
+const TAX_MEN=['Selim Ateş','Nermin Kaya','Haluk Demir','Sevgi Arslan','Orhan Yıldız'];
+function zPush(rec){
+  if(!rec||!G)return;
+  const z=Object.assign({},rec,{cash:Math.round(G.cash)});
+  G.zarch.push(z);if(G.zarch.length>400)G.zarch.splice(0,G.zarch.length-400);
+}
+function taxDue(){return !!G&&G.zarch.length>0&&G.day-G.tax.last>=TAX_EVERY}
+function taxNext(){return G.tax.last+TAX_EVERY}
+function taxSum(){
+  let rev=0,net=0,kfA=0,kfF=0,kfN=0,d0=Infinity,d1=0,mgr=0;
+  G.zarch.forEach(r=>{rev+=num(r.revenue,0);net+=num(r.net,0);kfA+=num(r.kfA,0);kfF+=num(r.kfF,0);kfN+=num(r.kfN,0);d0=Math.min(d0,num(r.day,G.day));d1=Math.max(d1,num(r.day,0));if(r.away)mgr++});
+  return {n:G.zarch.length,rev,net,kfA,kfF,kfN,d0:isFinite(d0)?d0:G.day,d1:d1||G.day,mgr};
+}
+/* ceza: müşteriden fazla alınan para tamamen, kasa açığının dörtte biri; tavır cezayı değiştirir */
+function taxFine(sm,mood){
+  const kf=sm.kfA+sm.kfF;if(kf<=0)return 0;
+  const f=[1.5,1.25,1,0.7,0.5][clamp(mood,-2,2)+2];
+  if(mood>=2&&kf/Math.max(1,sm.rev)<0.004)return 0;   // çok küçük farklar, iyi bir konuşmayla uyarıyla geçer
+  return Math.round((sm.kfF+sm.kfA*0.25)*f/10)*10;
+}
+function taxFinish(by,mood){
+  const sm=taxSum(),fine=taxFine(sm,mood),clean=sm.kfA+sm.kfF<=0;
+  G.cash-=fine;if(fine&&G.phase==='open'&&R)R.st.other+=fine;
+  if(clean)addRep(1,tx('Vergi denetiminden temiz çıktın','Clean tax audit'));else if(mood<0)addRep(-0.5);
+  G.tax.recs.push({day:G.day,d0:sm.d0,d1:sm.d1,n:sm.n,rev:Math.round(sm.rev),net:Math.round(sm.net),kf:Math.round(sm.kfA+sm.kfF),kfN:sm.kfN,fine,by,mood:clamp(mood,-2,2)});
+  if(G.tax.recs.length>36)G.tax.recs.splice(0,G.tax.recs.length-36);
+  G.tax.last=G.day;G.zarch=[];
+  addNews(tx('Vergi denetimi: '+sm.n+' Z raporu teslim edildi'+(fine?', '+money(fine)+' ceza ödendi.':', eksik bulunmadı.'),'Tax audit: '+sm.n+' Z reports handed over'+(fine?', a '+money(fine)+' fine was paid.':', nothing was missing.')));
+  return {fine,clean,sm};
+}
+/* müdürün günlerinde: konuşma olmadan, nötr tavırla */
+function taxAuto(o){const r=taxFinish('mgr',0);o.tax=(o.tax||0)+1;o.taxFine=(o.taxFine||0)+r.fine;return r}
+let taxS=null;
+function taxStart(){
+  if(!G||G.phase!=='open'||!R||!taxDue())return;
+  const sm=taxSum();
+  taxS={step:0,mood:0,nm:TAX_MEN[(G.tax.recs.length+G.day)%TAX_MEN.length],sm,chat:[],res:null};
+  taxS.chat.push({w:'c',t:tx('İyi günler! Vergi dairesinden geliyorum, adım '+taxS.nm+'. Aylık Z raporu denetimi için buradayım. Gün '+sm.d0+' ile '+sm.d1+' arasındaki '+sm.n+' raporunuzu görebilir miyim?',
+    'Good day! I\'m from the tax office, my name is '+taxS.nm+'. I\'m here for the monthly Z report audit. May I see your '+sm.n+' reports from day '+sm.d0+' to day '+sm.d1+'?')});
+  addLog(tx('Vergi müfettişi','Tax inspector'),tx(taxS.nm+' Z raporlarını kontrole geldi.',taxS.nm+' came to check the Z reports.'),'news');
+  notify(tx('Patron, vergi müfettişi geldi! Z raporlarını görmek istiyor.','Boss, the tax inspector is here! They want to see the Z reports.'),'warn');
+  buzz('warn');
+  openModal(taxHTML,true,true,'tax');
+}
+function taxOpts(){
+  const s=taxS,kf=s.sm.kfA+s.sm.kfF;
+  if(s.step===0)return [['cay',tx('Hoş geldiniz, buyurun oturun. Size taze bir çay söyleyeyim.','Welcome, please have a seat. Let me get you a fresh tea.')],
+    ['dosya',tx('Tabii, hepsi bu klasörde. Buyurun.','Of course, they\'re all in this folder. Here you go.')],
+    ['acele',tx('Şu an çok yoğunuz, kısa sürerse sevinirim.','We\'re really busy right now, I\'d appreciate it if this was quick.')]];
+  if(s.step===1)return kf>0?[['durust',tx('Haklısınız, kasiyerimiz bazen yanlış hesaplıyor. Eğitim veriyoruz, düzelecek.','You\'re right, our cashier sometimes gets bills wrong. We\'re training them, it will get better.')],
+    ['kabul',tx('Tutanağı tutun, gereken neyse öderiz.','Write it up, we\'ll pay whatever is due.')],
+    ['itiraz',tx('Bu kadar küçük farklar için ceza mı olur?','A fine for such small differences?')]]
+    :[['tesekkur',tx('Teşekkürler, kayıtlarımıza özen gösteriyoruz.','Thank you, we take care with our records.')]];
+  return [];
+}
+function taxHTML(){
+  const s=taxS;if(!s)return '';
+  const sm=s.sm,kf=sm.kfA+sm.kfF;
+  const ava='<span class="txa" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="#5a4a32"/><rect x="8" y="4" width="8" height="4" rx="1.5" fill="none" stroke="#5a4a32" stroke-width="1.8"/><rect x="3" y="12" width="18" height="1.6" fill="#3a2f20"/><rect x="10.5" y="11" width="3" height="4" rx=".6" fill="#e9d96f"/></svg></span>';
+  let h='<div class="txh">'+ava+'<div><h2>'+tx('Vergi denetimi','Tax audit')+'</h2><span class="sub2">'+esc(s.nm)+tx(' · Vergi Müfettişi',' · Tax inspector')+'</span></div></div>';
+  h+='<div class="txb"><div class="txl"><div class="chat txc">'+s.chat.map(c=>'<div class="bub'+(c.w==='me'?' me':'')+'">'+esc(c.t)+'</div>').join('')+'</div>';
+  const op=taxOpts();
+  if(op.length)h+='<div class="replies">'+op.map(o=>'<button type="button" class="rp" data-m="tax:'+o[0]+'">'+esc(o[1])+'</button>').join('')+'</div>';
+  else h+='<button class="btn primary wide" type="button" data-m="taxok">'+tx('Raporları teslim et','Hand over the reports')+'</button>';
+  h+='</div><div class="txr"><div class="aw-h">'+tx('İNCELENEN RAPORLAR','REPORTS UNDER REVIEW')+'</div><div class="txk">'+
+    '<span>'+tx('Z raporu','Z reports')+'</span><b>'+sm.n+'</b>'+
+    '<span>'+tx('Günler','Days')+'</span><b>'+sm.d0+'–'+sm.d1+'</b>'+
+    '<span>'+tx('Toplam ciro','Total revenue')+'</span><b>'+moneyS(sm.rev)+'</b>'+
+    (sm.mgr?'<span>'+tx('Müdürün günleri','Manager\'s days')+'</span><b>'+sm.mgr+'</b>':'')+
+    (s.step>=1?'<span>'+tx('Kasa farkı','Till differences')+'</span><b class="'+(kf?'nv':'pv')+'">'+(kf?sm.kfN+tx(' kez',' times'):tx('Yok','None'))+'</b>'+
+      (kf?'<span>'+tx('Açık / fazla','Short / over')+'</span><b>'+money(sm.kfA)+' / '+money(sm.kfF)+'</b>':''):'')+
+    (s.res?'<span>'+tx('Sonuç','Result')+'</span><b class="'+(s.res.fine?'nv':'pv')+'">'+(s.res.fine?tx('Ceza ','Fine ')+money(s.res.fine):s.res.clean?tx('Temiz','Clean'):tx('Uyarı','Warning'))+'</b>':'')+
+    '</div><p class="sub2">'+tx('Kasa farkı, kasiyerin yanlış hesap aldığı ödemelerden çıkar. 5 yıldızlı kasiyer hiç hata yapmaz.','Till differences come from bills your cashier got wrong. A 5-star cashier never makes mistakes.')+'</p></div></div>';
+  return h;
+}
+function taxChoose(k){
+  const s=taxS;if(!s)return;
+  const o=taxOpts().find(x=>x[0]===k);if(!o)return;
+  s.chat.push({w:'me',t:o[1]});
+  const sm=s.sm,kf=sm.kfA+sm.kfF;
+  if(s.step===0){
+    s.mood+=k==='cay'?1:k==='acele'?-1:0;
+    const pre=k==='cay'?tx('Çok naziksiniz, bir çay iyi olur. ','That\'s very kind, a tea would be nice. '):k==='acele'?tx('Görevimi yapmam gerekiyor, acele ettiremezsiniz. ','I have a job to do, you can\'t rush me. '):tx('Teşekkürler. ','Thank you. ');
+    if(k==='cay'&&G.stock.cay>0)G.stock.cay--;
+    s.chat.push({w:'c',t:pre+(kf>0?tx('Raporları kasa kayıtlarıyla karşılaştırdım. '+sm.kfN+' ödemede fark var: kasada toplam '+money(sm.kfA)+' açık ve müşterilerden '+money(sm.kfF)+' fazla alınmış görünüyor.','I compared the reports with the till records. There are differences in '+sm.kfN+' payments: the till is '+money(sm.kfA)+' short and customers were overcharged by '+money(sm.kfF)+'.')
+      :tx('Raporlarınızı kasa kayıtlarıyla karşılaştırdım; her şey kuruşu kuruşuna tutuyor.','I compared your reports with the till records; everything matches to the last kuruş.'))});
+    s.step=1;
+  }else if(s.step===1){
+    s.mood+=k==='durust'?1:k==='itiraz'?-1:0;
+    const fine=taxFine(sm,s.mood);
+    let t;
+    if(kf<=0)t=tx('Böyle düzenli esnaf görmek güzel. Teşekkür ederim, raporları teslim alıyorum. Kolay gelsin!','It\'s nice to see such tidy records. Thank you, I\'ll take the reports. Good luck!');
+    else if(!fine)t=tx('Dürüstlüğünüz için teşekkürler. Farklar çok küçük, bu sefer sözlü uyarıyla geçiyorum. Raporları teslim alıyorum.','Thank you for your honesty. The differences are tiny, so this time it\'s just a verbal warning. I\'ll take the reports.');
+    else t=(k==='itiraz'?tx('Kural kuraldır. ','Rules are rules. '):k==='durust'?tx('Dürüstlüğünüzü takdir ediyorum, cezayı hafiflettim. ','I appreciate your honesty, so I\'ve reduced the fine. '):'')+
+      tx('Kasa farkları için '+money(fine)+' idari para cezası yazıyorum. Raporları teslim alıyorum. İyi çalışmalar.','I\'m issuing a '+money(fine)+' administrative fine for the till differences. I\'ll take the reports. Have a good day.');
+    s.chat.push({w:'c',t});s.step=2;s.res={fine,clean:kf<=0};
+  }
+  const sh=$('#sheet');if(sh&&sh.classList.contains('tax'))sh.innerHTML=taxHTML();
+  const c=$('#sheet .txc');if(c)c.scrollTop=c.scrollHeight;
+}
+function taxOk(){
+  const s=taxS;if(!s)return;
+  const r=taxFinish('me',s.mood);taxS=null;
+  hideModal();
+  sfxPrint();
+  if(r.fine)toast(tx('Vergi cezası ödendi: −','Tax fine paid: −')+money(r.fine),'bad');else toast(r.clean?tx('Vergi denetiminden temiz çıktın!','Clean tax audit!'):tx('Vergi müfettişi uyarıyla geçti.','The inspector let it go with a warning.'),'good');
+  addLog(tx('Vergi müfettişi','Tax inspector'),tx(r.sm.n+' Z raporunu teslim aldı'+(r.fine?', '+money(r.fine)+' ceza kesti.':'.'),'took '+r.sm.n+' Z reports'+(r.fine?' and issued a '+money(r.fine)+' fine.':'.')),'news');
+  refreshTop();if(view==='rapor')renderView();saveGame(false);
+}
+/* Rapor › Z raporları */
+function zArchHTML(){
+  const L=G.zarch.slice().reverse(),T=G.tax.recs.slice().reverse(),sg=v=>(v>=0?'+':'−')+money(Math.abs(Math.round(v)));
+  let h='<div class="zar"><div class="card zcol"><div class="aw-h">'+tx('BU AYIN Z RAPORLARI','THIS MONTH\'S Z REPORTS')+' · '+L.length+'</div><div class="zlist" data-scroll="1">';
+  if(!L.length)h+='<div class="qempty">'+tx('Henüz rapor yok. Her gün kapanışta ve müdür dükkanı işlettiğinde buraya bir Z raporu eklenir.','No reports yet. A Z report is added here at every closing and whenever your manager runs the shop.')+'</div>';
+  L.forEach(r=>{
+    const kf=num(r.kfA,0)+num(r.kfF,0),cs=zCust(r);
+    h+='<button type="button" class="zi" data-zv="'+num(r.day,0)+'"><span class="zd"><b>'+tx('Gün ','Day ')+r.day+'</b><em>'+String(DAYS[((num(r.day,1)-1)%7+7)%7]||'').slice(0,3)+'</em></span>'+
+      '<span class="zm"><span>'+tx('Ciro ','Revenue ')+'<b>'+moneyS(num(r.revenue,0))+'</b> · '+cs.c+tx(' müşteri',' customers')+'</span><span>'+
+      (r.away?'<i class="pill b">'+tx('Müdür','Manager')+'</i>':r.part?'<i class="pill">'+tx('Yarım gün','Half day')+'</i>':'<i class="pill y">'+tx('Sen','You')+'</i>')+
+      (kf?' <i class="pill r">'+tx('Kasa farkı ','Till diff. ')+money(kf)+'</i>':'')+'</span></span>'+
+      '<span class="zn '+(num(r.net,0)>=0?'pv':'nv')+'">'+sg(num(r.net,0))+'</span></button>';
+  });
+  h+='</div></div><div class="card zcol"><div class="aw-h">'+tx('VERGİ DENETİMLERİ','TAX AUDITS')+'</div>'+
+    '<div class="zt"><span>'+tx('Sonraki denetim','Next audit')+'</span><b>'+tx('Gün ','Day ')+Math.max(G.day,taxNext())+'</b><span>'+tx('Sıklık','How often')+'</span><b>'+tx('Ayda bir ('+TAX_EVERY+' gün)','Monthly ('+TAX_EVERY+' days)')+'</b></div>'+
+    '<div class="zlist" data-scroll="1">';
+  if(!T.length)h+='<div class="qempty">'+tx('Henüz denetim olmadı. Müfettiş gelince raporları inceleyip alıp götürür; teslim makbuzu burada kalır.','No audits yet. When the inspector comes, they review the reports and take them away; the receipt stays here.')+'</div>';
+  T.forEach(t=>{h+='<div class="zi zt2"><span class="zd"><b>'+tx('Gün ','Day ')+t.day+'</b><em>'+(t.by==='mgr'?tx('Müdür','Manager'):tx('Sen','You'))+'</em></span>'+
+    '<span class="zm"><span>'+tx('Gün '+t.d0+'–'+t.d1+' · '+t.n+' rapor','Days '+t.d0+'–'+t.d1+' · '+t.n+' reports')+'</span><span>'+tx('Ciro ','Revenue ')+moneyS(t.rev)+(t.kf?' · '+tx('fark ','diff. ')+money(t.kf):'')+'</span></span>'+
+    '<span class="zn '+(t.fine?'nv':'pv')+'">'+(t.fine?'−'+money(t.fine):t.kf?tx('Uyarı','Warning'):tx('Temiz','Clean'))+'</span></div>'});
+  return h+'</div></div></div>';
+}
+let zView=false;
+function zOpen(day){
+  const r=G.zarch.find(x=>num(x.day,0)===day&&!x.part)||G.zarch.find(x=>num(x.day,0)===day);if(!r)return;
+  zAll=false;zRec=r;zView=true;openModal(()=>summaryHTML(zRec),false,false,'zr');
+}
+
+/* ================= BİLDİRİMLER =================
+   Oyun içinde: ekranın üstünde kısa bildirim şeridi (arkadaşlık isteği, hediye, vergi müfettişi...).
+   Android uygulamasında (1.4+): oyun kapalıyken de arkadaşlık isteği/hediye bildirimi ve 5 saat girilmezse hatırlatma.
+   Uygulama bunun için arkadaş kutusunu 15 dakikada bir kendisi kontrol eder; ayarlar burada ona iletilir. */
+const NBELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zm0 19a3 3 0 0 0 2.8-2H9.2A3 3 0 0 0 12 22z" fill="currentColor"/></svg>';
+function notify(text,kind,act){
+  try{
+    const box=$('#notifs');if(!box||!text)return;
+    const el=document.createElement('button');el.type='button';el.className='ntf'+(kind?' '+kind:'');
+    el.innerHTML='<i>'+NBELL+'</i><span>'+esc(text)+'</span>';
+    el.addEventListener('click',e=>{e.stopPropagation();el.remove();if(act)try{act()}catch(_){}});
+    box.appendChild(el);while(box.children.length>3)box.firstChild.remove();
+    setTimeout(()=>{el.classList.add('out');setTimeout(()=>{if(el.parentNode)el.remove()},320)},5600);
+    try{appChime()}catch(_){}buzz('tap');
+  }catch(e){}
+}
+const ntfHost=()=>{const H=window.CorbaciHost;return IS_NATIVE&&H&&typeof H.nset==='function'?H:null};
+function ntfState(){const H=ntfHost();if(!H)return 'na';try{return String(H.nstate())}catch(e){return 'na'}}
+/* uygulamaya güncel ayarları ver: kim olduğumuz (arkadaş kutusunu okuyabilmesi için) ve en son ne zaman oynandığı */
+function nativeNotifSync(){
+  const H=ntfHost();if(!H||!G)return;
+  try{
+    const seen=[].concat(NET.reqs.map(x=>x.id),NET.gifts.map(x=>x.id),Object.keys(NET.nseen)).slice(-150);
+    H.nset(JSON.stringify({on:G.ntf!==false,uid:NET_ON&&G.net&&!G.net.off?G.net.uid||'':'',rt:NET_ON&&G.net&&!G.net.off?G.net.rt||'':'',key:FB.apiKey,proj:FB.project,
+      last:Date.now(),name:String(G.name||'').slice(0,40),lang:LANG,seen}));
+  }catch(e){}
+}
+/* bir kez sorulur: önce oyunun kendi penceresi, kabul edilirse Android'in izin penceresi */
+function ntfAsk(){
+  if(!ntfHost()||G.ntfAsked||!canPop())return;
+  const st=ntfState();if(st==='granted'||st==='na'){G.ntfAsked=1;return}
+  G.ntfAsked=1;saveGame(false);
+  openModal(()=>'<h2>'+tx('Bildirimleri açalım mı?','Turn on notifications?')+'</h2><p>'+tx('Oyun kapalıyken de haber verelim: arkadaşlık isteği ya da hediye geldiğinde ve uzun süre uğramadığında personelin seni merak ettiğinde. Ayarlar\'dan istediğin zaman kapatabilirsin.','We\'ll let you know even when the game is closed: when a friend request or a gift arrives, and when your staff miss you after a long time away. You can turn this off in Settings any time.')+'</p>'+
+    '<div class="srow"><button class="btn" type="button" data-m="close">'+tx('Şimdi değil','Not now')+'</button><button class="btn primary" type="button" data-m="ntfyes" style="flex:1">'+tx('Bildirimleri aç','Turn on notifications')+'</button></div>',true);
+}
+function ntfYes(){G.ntf=true;saveGame(false);const H=ntfHost();if(H)try{H.nperm()}catch(e){}nativeNotifSync()}
+
 /* ================= GÜN AKIŞI ================= */
 /* vadesi gelen kredi taksitleri (gün sonu ve müdür günleri) */
 function payLoans(){
@@ -2751,9 +3015,10 @@ function endDay(silent){
   let hd=4+R.st.served*0.07;G.staff.forEach(s=>{if(PERS[s.pers].hyg)hd-=PERS[s.pers].hyg});G.hyg=clamp(G.hyg-hd,0,100);
   staffDaily(net);
   G.regs.forEach((r,i)=>{if(r.debt>0&&G.day-r.debtDay>20&&chance(0.03)){addNews(tx(REGS[i].name+' taşındı, defterdeki '+money(r.debt)+' borcu yandı.',REGS[i].name+' moved away, and the '+money(r.debt)+' tab is lost.'));r.debt=0}});
-  const rec={day:G.day,cpi:G.cpi,brs,task:taskCash,served:R.st.served,lost:R.st.lost,came:Math.max(R.st.came,R.st.served+R.st.lost),online:R.st.online,phone:R.st.phone,revenue:Math.round(R.st.revenue),comm:Math.round(R.st.comm),purchases:Math.round(R.st.purchases),other:Math.round(R.st.other),rent:G.rent,wages,loan:loanPaid,branch:brNet,net:Math.round(net),rep:Math.round(G.rep),ikram:R.st.ikram,repD:Math.round(R.st.rep*10)/10,tips:Math.round(R.st.tips),share:Math.round(shares().our*100),hyg:Math.round(G.hyg),ev:G.event,card:Math.round(R.st.card),pos:Math.round(R.st.pos),app:Math.round(R.st.app),close:R.t,ads:Math.round(num(R.st.ads,0)),disc:Math.round(num(R.st.disc,0)),dash:R.st.dash,dashL:Math.round(R.st.dashL),sold:Object.assign({},R.st.sold)};
-  G.hist.push(rec);if(G.hist.length>30)G.hist.shift();
+  const rec={day:G.day,cpi:G.cpi,brs,task:taskCash,served:R.st.served,lost:R.st.lost,came:Math.max(R.st.came,R.st.served+R.st.lost),online:R.st.online,phone:R.st.phone,revenue:Math.round(R.st.revenue),comm:Math.round(R.st.comm),purchases:Math.round(R.st.purchases),other:Math.round(R.st.other),rent:G.rent,wages,loan:loanPaid,branch:brNet,net:Math.round(net),rep:Math.round(G.rep),ikram:R.st.ikram,repD:Math.round(R.st.rep*10)/10,tips:Math.round(R.st.tips),share:Math.round(shares().our*100),hyg:Math.round(G.hyg),ev:G.event,card:Math.round(R.st.card),pos:Math.round(R.st.pos),app:Math.round(R.st.app),close:R.t,ads:Math.round(num(R.st.ads,0)),disc:Math.round(num(R.st.disc,0)),dash:R.st.dash,dashL:Math.round(R.st.dashL),kfA:Math.round(num(R.st.kfA,0)),kfF:Math.round(num(R.st.kfF,0)),kfN:num(R.st.kfN,0),sold:Object.assign({},R.st.sold)};
   if(silent)rec.part=1;
+  G.hist.push(rec);if(G.hist.length>30)G.hist.shift();
+  zPush(rec);
   bankLife();
   G.phase='summary';
   if(silent)return rec;
@@ -2776,7 +3041,7 @@ function zAllReceipt(r,row,hr,mn,U){
   else rc+='<div class="rc-c sm">'+U(tx('Henüz şuben yok','No branches yet'))+'</div>';
   rc+='<div class="rh2"></div>'+row(tx('Şubeler toplamı','Branches total'),sg(num(r.branch,0)))+row(tx('Tüm dükkanların kârı','All shops\' profit'),sg(num(r.net,0)),'t')+hr+
     row(tx('Toplam gelen müşteri','Total customers in'),cs.c)+row(tx('Toplam kaçan müşteri','Total customers lost'),cs.l+(cs.c?' · %'+Math.round(cs.l/cs.c*100):''))+hr+
-    row(tx('Kasa','Cash on hand'),mn(G.cash),'b')+hr+'<div class="rc-c">'+U(tx('Teşekkür ederiz · İyi geceler','Thank you · Good night'))+'</div><div class="rc-bar" aria-hidden="true"></div>';
+    row(tx('Kasa','Cash on hand'),mn(zView&&r.cash!=null?r.cash:G.cash),'b')+hr+'<div class="rc-c">'+U(tx('Teşekkür ederiz · İyi geceler','Thank you · Good night'))+'</div><div class="rc-bar" aria-hidden="true"></div>';
   return rc;
 }
 /* Z raporu müşteri sayıları: merkez ve (kaydı olan) şubeler */
@@ -2813,19 +3078,20 @@ function summaryHTML(r){
     (num(r.loan,0)>0?row(tx('Kredi taksidi','Loan installment'),ng(r.loan)):'')+
     (G.branches.length||num(r.branch,0)?row(tx('Şubelerden','From branches'),(num(r.branch,0)>=0?'+':'')+mn(r.branch)):'')+
     '<div class="rh2"></div>'+row(tx('Günün kârı','Day\'s profit'),(r.net>=0?'+':'')+mn(r.net),'t')+
-    (r.task?row(tx('Görev ödülleri','Task rewards'),'+'+mn(r.task)):'')+row(tx('Kasa','Cash on hand'),mn(G.cash),'b')+hr+
-    row(tx('Gelen müşteri','Customers in'),zCust(r).mc)+row(tx('Servis edilen','Served'),r.served)+row(tx('Kaçan müşteri','Customers lost'),r.lost)+(num(r.dash,0)>0?row(tx('Hesabı ödemeden giden','Left without paying'),num(r.dash,0)+(num(r.dashL,0)>0?' · '+money(r.dashL):'')):'')+
+    (r.task?row(tx('Görev ödülleri','Task rewards'),'+'+mn(r.task)):'')+row(tx('Kasa','Cash on hand'),mn(zView&&r.cash!=null?r.cash:G.cash),'b')+hr+
+    row(tx('Gelen müşteri','Customers in'),zCust(r).mc)+row(tx('Servis edilen','Served'),r.served)+row(tx('Kaçan müşteri','Customers lost'),r.lost)+(num(r.dash,0)>0?row(tx('Hesabı ödemeden giden','Left without paying'),num(r.dash,0)+(num(r.dashL,0)>0?' · '+money(r.dashL):'')):'')+(num(r.kfN,0)>0?row(tx('Kasa farkı ('+num(r.kfN,0)+' kez)','Till differences ('+num(r.kfN,0)+'x)'),'−'+mn(r.kfA)+' / +'+mn(r.kfF)):'')+
     row(tx('Paket (uygulama / telefon)','Delivery (app / phone)'),num(r.online,0)+' / '+num(r.phone,0))+row(tx('İkram','Given away'),r.ikram)+
     row(tx('Tercih oranı','Popularity'),(d>0?'+':'')+dec1(d)+' → '+pct(r.rep))+row(tx('Pazar payı','Market share'),pct(num(r.share,0)))+row(tx('Temizlik','Cleanliness'),pct(num(r.hyg,0)))+hr+
     '<div class="rc-c">'+U(tx('Teşekkür ederiz · İyi geceler','Thank you · Good night'))+'</div><div class="rc-bar" aria-hidden="true"></div><div class="rc-c sm">'+U(tx('Mali değeri yoktur · Oyun içi rapor','No fiscal value · In-game report'))+'</div>';
   if(zAll)rc=zAllReceipt(r,row,hr,mn,U);
   let h='<div class="zr-p"><div class="zr-slot" aria-hidden="true"></div><div class="zr-w" tabindex="0" aria-label="'+tx('Z raporu','Z report')+'"><div class="rc">'+rc+'</div></div></div>'+
     '<div class="zr-r"><div class="aw-k">'+tx('Z RAPORU','Z REPORT')+(r.ev?' <span class="pill y">'+EVN[r.ev]+'</span>':'')+'</div>'+
-    '<div class="seg zseg" role="tablist"><button type="button" role="tab" data-m="zall:0" class="'+(zAll?'':'on')+'" aria-selected="'+!zAll+'">'+tx('Bu dükkan','This shop')+'</button><button type="button" role="tab" data-m="zall:1" class="'+(zAll?'on':'')+'" aria-selected="'+zAll+'">'+tx('Tüm dükkanlar','All shops')+'</button></div>'+'<h2>'+tx('Gün '+r.day+' bitti','Day '+r.day+' is over')+'</h2>'+
-    '<div class="aw-box"><span class="k">'+tx('GÜNÜN KÂRI','DAY\'S PROFIT')+'</span><span class="v '+(r.net>=0?'pv':'nv')+'">'+(r.net>=0?'+':'')+mn(r.net)+'</span><span class="s">'+tx('Kasa ','Cash ')+mn(G.cash)+'</span></div>'+
+    '<div class="seg zseg" role="tablist"><button type="button" role="tab" data-m="zall:0" class="'+(zAll?'':'on')+'" aria-selected="'+!zAll+'">'+tx('Bu dükkan','This shop')+'</button><button type="button" role="tab" data-m="zall:1" class="'+(zAll?'on':'')+'" aria-selected="'+zAll+'">'+tx('Tüm dükkanlar','All shops')+'</button></div>'+'<h2>'+(zView?tx('Gün '+r.day+' Z raporu','Day '+r.day+' Z report'):tx('Gün '+r.day+' bitti','Day '+r.day+' is over'))+'</h2>'+
+    '<div class="aw-box"><span class="k">'+tx('GÜNÜN KÂRI','DAY\'S PROFIT')+'</span><span class="v '+(r.net>=0?'pv':'nv')+'">'+(r.net>=0?'+':'')+mn(r.net)+'</span><span class="s">'+tx('Kasa ','Cash ')+mn(zView&&r.cash!=null?r.cash:G.cash)+'</span></div>'+
     (()=>{const cs=zCust(r);return zAll?'<div class="zr-st"><span>'+tx('Gelen (tümü)','In (all)')+'<b>'+cs.c+'</b></span><span>'+tx('Kaçan (tümü)','Lost (all)')+'<b>'+cs.l+'</b></span><span>'+tx('Dükkan','Shops')+'<b>'+(1+(Array.isArray(r.brs)?r.brs.length:0))+'</b></span></div>'
       :'<div class="zr-st"><span>'+tx('Gelen','Came in')+'<b>'+cs.mc+'</b></span><span>'+tx('Kaçan','Lost')+'<b>'+cs.ml+'</b></span><span>'+tx('Tercih','Popularity')+'<b class="'+(d>=0?'pv':'nv')+'">'+(d>0?'+':'')+dec1(d)+'</b></span></div>'})();
-  if(over)h+=tx('<p>Kasa çok eksiye düştü, dükkanı kapatmak zorunda kaldın. Yeni bir dükkanla baştan başlayabilirsin.</p>','<p>Your cash fell too far below zero and you had to close the shop. You can start over with a new shop.</p>')+'<span class="sp"></span><button class="btn primary wide zbtn" data-m="restart" type="button">'+tx('Yeniden başla','Start over')+'</button>';
+  if(zView)h+='<p>'+(r.away?tx('Bu günü müdürün işletti.','Your manager ran the shop this day.'):r.part?tx('Bu gün yarım kaldı, kapanışı müdür yaptı.','This day was cut short and your manager closed up.'):tx('Bu günü sen işlettin.','You ran the shop this day.'))+' '+tx('Rapor, vergi müfettişi gelene kadar burada saklanır.','The report is kept here until the tax inspector comes.')+'</p><span class="sp"></span><button class="btn primary wide zbtn" data-m="zclose" type="button">'+tx('Kapat','Close')+'</button>';
+  else if(over)h+=tx('<p>Kasa çok eksiye düştü, dükkanı kapatmak zorunda kaldın. Yeni bir dükkanla baştan başlayabilirsin.</p>','<p>Your cash fell too far below zero and you had to close the shop. You can start over with a new shop.</p>')+'<span class="sp"></span><button class="btn primary wide zbtn" data-m="restart" type="button">'+tx('Yeniden başla','Start over')+'</button>';
   else h+=tx('<p>Kazanlardaki çorbanın yarısı, ayranın yarısı ve tatlıların bir kısmı gece bozulur.','<p>Half the soup in the pots, half the ayran and some of the desserts spoil overnight.')+(G.day+1>=G.nextMarket?tx(' <b>Yarın piyasa fiyatları güncellenecek.</b>',' <b>Market prices update tomorrow.</b>'):'')+'</p><span class="sp"></span><button class="btn primary wide zbtn" data-m="next" type="button">'+tx('Günü bitir','End the day')+'</button>';
   h+='</div>';
   return h;
@@ -3149,7 +3415,7 @@ function refreshTop(){
   setT('bSub',tx('Gün ','Day ')+G.day+' · '+dns+' · '+G.staff.length+tx(' eleman',G.staff.length===1?' staff':' staff')+(G.branches.length?' · '+(G.branches.length+1)+tx(' şube',' shops'):''));
   setT('wT',G.weather.temp+'° '+wLabel(G.weather));
   setT('tClock',G.phase==='prep'?tx('Hazırlık','Prep'):(G.phase==='open'?fmtT(R.t):tx('Kapandı','Closed')));
-  setT('cCash',money(G.cash));$('#cCash').style.color=G.cash<0?'var(--bad)':'';
+  setT('cCash',moneyS(G.cash));$('#cCash').style.color=G.cash<0?'var(--bad)':'';
   setT('cStar',dec1(ratingStars()));
   setT('cShare',pct(Math.round(shares().our*100)));
   const ps=R.run?'p':'r';
@@ -3292,23 +3558,25 @@ function renderHire(){
     h+='<div class="card sc hc'+(hr>1?' c2':'')+'"><div class="sc-h"><b>'+esc(a.name)+'</b><span class="pill y">'+ROLES[a.role].name+'</span></div><div class="hst">'+starsHTML(a.stars)+'<span>'+left+'</span></div>'+
       '<div class="sc-d hd"><b style="color:var(--gold)">'+PERS[a.pers].name+':</b> '+PERS[a.pers].desc+'</div>'+
       '<div class="sc-m"><span>'+tx('İstediği maaş','Asking wage')+'</span><b>'+money(a.wage)+tx('/gün','/day')+'</b></div>'+
+      (a.role==='kasiyer'?'<div class="sc-m"><span>'+tx('Yanlış hesap oranı','Billing mistakes')+'</span><b class="'+(a.stars>=5?'pv':a.stars<=2?'nv':'')+'">'+(a.stars>=5?tx('Yok','None'):pct(String(Math.round(cashErrP(a)*1000)/10).replace('.',DS())))+'</b></div>':'')+
       '<div class="sc-b"><button class="btn sm primary" type="button" data-hire="'+a.id+'"'+(full?' disabled':'')+'>'+(full?tx('Kadro dolu','Team full'):tx('İşe al · ','Hire · ')+money(a.wage))+'</button><button class="btn sm" type="button" data-rej="'+a.id+'"'+tx('>Reddet<','>Decline<')+'/button></div></div>';
   });
   $('#v-personel').innerHTML=h+'</div></div>';
 }
 function pips(l,max){let s='<span class="pips">';for(let i=0;i<max;i++)s+='<i'+(i<l?' class="on"':'')+'></i>';return s+'</span>'}
-const DK_SUBS=()=>[['gorunum',tx('Dış görünüş','Exterior')],['gelistir',tx('Geliştir','Upgrades')],['reklam',tx('Reklam','Ads')],['tarif',tx('Yeni çorbalar','New soups')],['sube',tx('Şubeler','Branches')]];
+const DK_SUBS=()=>[['gorunum',tx('Dış görünüş','Exterior')],['gelistir',tx('Geliştir','Upgrades')],['reklam',tx('Reklam','Ads')],['ozel',tx('Özelleştir','Customize')],['tarif',tx('Yeni çorbalar','New soups')],['sube',tx('Şubeler','Branches')]];
 function renderDukkan(){
   const sub=DK_SUBS().some(x=>x[0]===ui.sub.dukkan)?ui.sub.dukkan:(ui.sub.dukkan='gorunum');
   const tot=G.branches.reduce((a,b)=>a+b.last,0);
-  const d=LANG==='en'?{gorunum:'Spruce up your exterior to draw in more passersby.',gelistir:'Tables, pots, advertising, training, late opening and fridge.',reklam:'Flyers, billboards, social media and discount campaigns.',tarif:'New recipes widen the menu; each new soup adds +3% customer interest.',
-    sube:'Open new branches in Istanbul. Each has its own manager and team, and its profit is added to your cash at the end of the day.'+(G.branches.length?' Yesterday\'s branch profit: '+money(tot)+'.':'')}[sub]:{gorunum:'Dükkanının dışını güzelleştir, yoldan geçenlerin ilgisi artsın.',gelistir:'Masa, kazan, reklam, eğitim, gece açık kalma ve buzdolabı.',reklam:'El ilanı, pano, sosyal medya reklamı ve indirim kampanyaları.',tarif:'Yeni tarifler menüyü genişletir, her yeni çorba müşteri ilgisini +%3 artırır.',
+  const d=LANG==='en'?{gorunum:'Spruce up your exterior to draw in more passersby.',ozel:'Decor unique to the district each of your shops is in, bought with game money.',gelistir:'Tables, pots, advertising, training, late opening and fridge.',reklam:'Flyers, billboards, social media and discount campaigns.',tarif:'New recipes widen the menu; each new soup adds +3% customer interest.',
+    sube:'Open new branches in Istanbul. Each has its own manager and team, and its profit is added to your cash at the end of the day.'+(G.branches.length?' Yesterday\'s branch profit: '+money(tot)+'.':'')}[sub]:{gorunum:'Dükkanının dışını güzelleştir, yoldan geçenlerin ilgisi artsın.',ozel:'Her dükkanına bulunduğu semte özel süslemeler; oyun parasıyla alınır.',gelistir:'Masa, kazan, reklam, eğitim, gece açık kalma ve buzdolabı.',reklam:'El ilanı, pano, sosyal medya reklamı ve indirim kampanyaları.',tarif:'Yeni tarifler menüyü genişletir, her yeni çorba müşteri ilgisini +%3 artırır.',
     sube:'İstanbul\'da yeni şubeler aç. Her şubenin kendi müdürü ve ekibi vardır, gün sonunda kârı kasana eklenir.'+(G.branches.length?' Dünkü şube kârı: '+money(tot)+'.':'')}[sub];
   const B=curShopB();if(ui.shop&&ui.shop!=='main'&&!B)ui.shop='main';
-  const dd=B?(sub==='sube'||sub==='reklam'?d:sub==='tarif'?tx('Tarifler tüm şubelerinde geçerlidir.','Recipes apply to all your shops.'):tx(BRM[B.id].name+' şubesi · seviye '+B.lvl+' · dünkü kâr '+money(B.last),BRM[B.id].name+' branch · level '+B.lvl+' · yesterday '+money(B.last))):d;
+  const dd=B?(sub==='sube'||sub==='reklam'||sub==='ozel'?d:sub==='tarif'?tx('Tarifler tüm şubelerinde geçerlidir.','Recipes apply to all your shops.'):tx(BRM[B.id].name+' şubesi · seviye '+B.lvl+' · dünkü kâr '+money(B.last),BRM[B.id].name+' branch · level '+B.lvl+' · yesterday '+money(B.last))):d;
   $('#dkHead').innerHTML=(G.branches.length?'<button type="button" class="shopsw" data-shopsw="1"><i></i><b>'+(B?BRM[B.id].name:tx('Merkez','Main shop'))+'</b><em>▾</em></button>':'')+segHTML('dukkan',DK_SUBS())+'<span class="d">'+dd+'</span>';
-  $('#dkGor').hidden=sub!=='gorunum';$('#dkPane').hidden=sub==='gorunum';
-  if(sub==='gorunum')renderGorunum();
+  const gl=sub==='gorunum'||sub==='ozel';
+  $('#dkGor').hidden=!gl;$('#dkPane').hidden=gl;
+  if(sub==='gorunum')renderGorunum();else if(sub==='ozel')renderOzel();
   else $('#dkPane').innerHTML=sub==='sube'?branchesHTML():sub==='reklam'?adsHTML():upgHTML(sub);
   needSize=true;
 }
@@ -3539,7 +3807,7 @@ function renderBank(){
   ui.bank.amt=clamp(ui.bank.amt,5000,Math.max(5000,lim));
   let h='<div class="vhead">'+tx('<b>Banka</b>','<b>Bank</b>')+'<span class="d">'+tx('Oyunda 1 ay = 10 gün. Taksitler her 10 günde bir gün sonunda kasadan çekilir. Ödenmeyen taksit gecikme faizi ve kredi puanı kaybı getirir.','In the game 1 month = 10 days. Installments are taken from your cash at the end of every 10th day. A missed installment adds late interest and lowers your credit score.')+'</span></div>';
   h+='<div style="display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:6px;flex:1;min-height:0"><div class="vcol" style="min-height:0">';
-  h+='<div class="card sc" style="flex:none;gap:4px"><div class="sc-h"><b'+tx('>Kredi puanın<','>Your credit score<')+'/b><span class="pill '+lab[1]+'">'+lab[0]+'</span></div><div class="big">'+Math.round(sc)+'<span style="font-size:12px;color:var(--muted)"> / 1900</span></div><span class="bar"><i style="width:'+(sc/1900*100)+'%"></i></span><div class="sc-d">'+tx('Zamanında ödenen taksit, kârlı günler ve kapanan kredi puanı yükseltir. Geciken taksit ve eksi kasa düşürür.','On-time installments, profitable days and paid-off loans raise your score. Late installments and negative cash lower it.')+'</div><div class="sc-m"><span'+tx('>Kredi limitin<','>Your credit limit<')+'/span><b>'+money(lim)+'</b></div></div>';
+  h+='<div class="card sc" style="flex:none;gap:4px"><div class="sc-h"><b'+tx('>Kredi puanın<','>Your credit score<')+'/b><span class="pill '+lab[1]+'">'+lab[0]+'</span></div><div class="big">'+Math.round(sc)+'<span style="font-size:12px;color:var(--muted)"> / 1900</span></div><span class="bar"><i style="width:'+(sc/1900*100)+'%"></i></span><div class="sc-d">'+tx('Zamanında ödenen taksit, kârlı günler ve kapanan kredi puanı yükseltir. Geciken taksit ve eksi kasa düşürür.','On-time installments, profitable days and paid-off loans raise your score. Late installments and negative cash lower it.')+'</div><div class="sc-m"><span'+tx('>Kredi limitin<','>Your credit limit<')+'/span><b style="color:var(--gold)">'+moneyS(lim)+'</b></div><div class="sc-d">'+tx('Limit kasandaki parayla ve kredi puanınla birlikte büyür.','The limit grows with your cash and your credit score.')+'</div></div>';
   h+='<div class="card sc" style="flex:1;justify-content:flex-start;gap:4px"><b style="font-size:12px"'+tx('>Kredilerin (','>Your loans (')+G.bank.loans.length+'/2)</b>';
   if(!G.bank.loans.length)h+='<div class="sc-d">'+tx('Aktif kredin yok.','No active loans.')+'</div>';
   G.bank.loans.forEach(l=>{const b=BANKS.find(x=>x.id===l.bank);h+='<div class="card" style="padding:5px 7px;background:var(--panel2)"><div class="sc-h"><b style="font-size:11px">'+b.name+'</b><span class="sub2">'+l.term+tx(' ay · ',' mo · ')+pct(dec1(l.rate))+'</span></div><div class="sc-m"><span>'+tx('Taksit ','Installment ')+money(l.inst)+' × '+l.left+'</span><b>'+(l.next<=G.day?tx('bugün','today'):tx('Gün ','Day ')+l.next)+'</b></div><button class="btn sm wide" type="button" data-payoff="'+l.id+'">'+tx('Erken kapat · ','Pay off early · ')+money(r10(l.inst*l.left*0.95))+'</button></div>'});
@@ -3547,8 +3815,8 @@ function renderBank(){
   const b=BANKS.find(x=>x.id===ui.bank.b)||BANKS[0],t=ui.bank.t,rate=b.rates[t],term=TERMS[t],amt=ui.bank.amt,total=amt+amt*rate/100*term,inst=r10(total/term);
   h+='<div class="card sc" style="justify-content:flex-start;gap:5px"><div class="bk"><span class="sub2">'+tx('Banka · en düşük puan','Bank · minimum score')+'</span><span class="sub2" style="text-align:center"'+tx('>3 ay<','>3 mo<')+'/span><span class="sub2" style="text-align:center"'+tx('>6 ay<','>6 mo<')+'/span><span class="sub2" style="text-align:center"'+tx('>12 ay<','>12 mo<')+'/span></div>'+
     BANKS.map(x=>'<div class="bk"><div style="min-width:0"><div class="bn">'+x.name+'</div><div class="sub2">'+(sc>=x.min?tx('Puan uygun','Eligible'):tx('En az '+x.min+' puan','Needs '+x.min))+'</div></div>'+x.rates.map((rt,j)=>'<button type="button" class="rate'+(ui.bank.b===x.id&&ui.bank.t===j?' on':'')+'" data-rate="'+x.id+':'+j+'"'+(sc>=x.min?'':' disabled')+'>'+pct(dec1(rt))+'</button>').join('')+'</div>').join('')+
-    '<div class="sub2">'+tx('Aylık faiz oranları','Monthly interest rates')+'</div><div class="row2" style="align-items:center"><div class="step"><button type="button" data-amt="-5000" '+tx('aria-label="Azalt"','aria-label="Decrease"')+'>−</button><span style="min-width:90px;font-size:13px">'+money(amt)+'</span><button type="button" data-amt="5000" '+tx('aria-label="Artır"','aria-label="Increase"')+'>+</button></div><div class="sc-d" style="flex:2">'+b.name+' · '+term+tx(' ay: taksit ',' months: installment ')+'<b>'+money(inst)+'</b> × '+term+' = <b>'+money(inst*term)+'</b></div></div>'+
-    '<button class="btn primary" type="button" data-loan="1"'+(sc>=b.min&&G.bank.loans.length<2&&amt<=lim?'':' disabled')+'>'+tx('Krediyi çek · +','Take the loan · +')+money(amt)+'</button></div></div>';
+    '<div class="lq"><span class="sub2">'+tx('Aylık faiz oranları','Monthly interest rates')+'</span>'+[25,50,75,100].map(p=>'<button class="btn sm'+(amt===(p>=100?lim:clamp(niceRound(lim*p/100),5000,lim))?' on':'')+'" type="button" data-amtp="'+p+'">'+(p<100?pct(p):tx('Tamamı','All'))+'</button>').join('')+'</div><div class="row2" style="align-items:center"><div class="step"><button type="button" data-amt="-1" '+tx('aria-label="Azalt"','aria-label="Decrease"')+'>−</button><span style="min-width:90px;font-size:13px">'+moneyS(amt)+'</span><button type="button" data-amt="1" '+tx('aria-label="Artır"','aria-label="Increase"')+'>+</button></div><div class="sc-d" style="flex:2">'+b.name+' · '+term+tx(' ay: taksit ',' months: installment ')+'<b>'+money(inst)+'</b> × '+term+' = <b>'+money(inst*term)+'</b></div></div>'+
+    '<button class="btn primary" type="button" data-loan="1"'+(sc>=b.min&&G.bank.loans.length<2&&amt<=lim?'':' disabled')+'>'+tx('Krediyi çek · +','Take the loan · +')+moneyS(amt)+'</button></div></div>';
   $('#v-banka').innerHTML=h;
 }
 function mapSVG(){
@@ -3577,12 +3845,14 @@ function branchesHTML(){
 }
 function renderReport(){
   const sub=ui.sub.rapor;
-  if(sub==='sira'){$('#v-rapor').innerHTML='<div class="vhead">'+segHTML('rapor',[['ozet',tx('Özet','Overview')],['mudavim',tx('Müdavimler','Regulars')],['sira',tx('Sıralama','Leaderboard')]])+'<span class="d">'+tx('Servete göre sıralama: kasa, şubeler ve borçlar birlikte hesaplanır.','Ranked by net worth: cash and branches minus debts.')+'</span></div>'+boardHTML();return}
-  let h='<div class="vhead">'+segHTML('rapor',[['ozet',tx('Özet','Overview')],['mudavim',tx('Müdavimler','Regulars')],['sira',tx('Sıralama','Leaderboard')]])+'<span class="d">'+(sub==='ozet'?tx('İşletmenin genel durumu ve son günler.','How the business is doing and the last few days.'):tx('Düzenli gelen müşterilerin, sadakatleri ve veresiye defteri.','Your regular customers, their loyalty and the tab book.'))+'</span></div>';
+  const RS=[['ozet',tx('Özet','Overview')],['mudavim',tx('Müdavimler','Regulars')],['sira',tx('Sıralama','Leaderboard')],['zrap',tx('Z raporları','Z reports')]];
+  if(sub==='zrap'){$('#v-rapor').innerHTML='<div class="vhead">'+segHTML('rapor',RS)+'<span class="d">'+tx('Her günün Z raporu, sen yokken müdürün işlettiği günler dahil. Vergi müfettişi ayda bir gelip raporları alır.','Every day\'s Z report, including the days your manager ran the shop. The tax inspector collects them once a month.')+'</span></div>'+zArchHTML();return}
+  if(sub==='sira'){$('#v-rapor').innerHTML='<div class="vhead">'+segHTML('rapor',RS)+'<span class="d">'+tx('Servete göre sıralama: kasa, şubeler ve borçlar birlikte hesaplanır.','Ranked by net worth: cash and branches minus debts.')+'</span></div>'+boardHTML();return}
+  let h='<div class="vhead">'+segHTML('rapor',RS)+'<span class="d">'+(sub==='ozet'?tx('İşletmenin genel durumu ve son günler.','How the business is doing and the last few days.'):tx('Düzenli gelen müşterilerin, sadakatleri ve veresiye defteri.','Your regular customers, their loyalty and the tab book.'))+'</span></div>';
   if(sub==='ozet'){
     const sh=shares().our,debt=G.regs.reduce((a,r)=>a+r.debt,0),loans=G.bank.loans.reduce((a,l)=>a+l.inst*l.left,0);
     h+='<div style="display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:6px;flex:1;min-height:0"><div class="kv">'+[
-      [tx('Kasa','Cash'),money(G.cash)],[tx('Tercih oranı','Popularity'),pct(Math.round(G.rep))],[tx('Pazar payı','Market share'),pct(Math.round(sh*100))],[tx('Usta kalitesi','Chef quality'),'★ '+ustaQ()],
+      [tx('Kasa','Cash'),moneyS(G.cash)],[tx('Tercih oranı','Popularity'),pct(Math.round(G.rep))],[tx('Pazar payı','Market share'),pct(Math.round(sh*100))],[tx('Usta kalitesi','Chef quality'),'★ '+ustaQ()],
       [tx(tx('Görünüm puanı','Appeal score'),'Appeal score'),appeal()+' / '+MAX_APPEAL],[tx('Temizlik','Cleanliness'),pct(Math.round(G.hyg))],[tx('Kredi puanı','Credit score'),String(Math.round(G.bank.score))],[tx('Kredi borcu','Loan debt'),money(loans)],
       [tx('Veresiye alacağı','Tabs owed'),money(debt)],[tx('Toplam enflasyon','Total inflation'),pct(dec1((G.cpi-1)*100))],[tx('Şube sayısı','Branches'),String(G.branches.length)],[tx('İkram / geri çevirme','Given / turned away'),G.ikram+' / '+G.refused]
     ].map(x=>'<div class="st"><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></div>').join('')+'</div>';
@@ -3636,6 +3906,7 @@ function settingsHTML(){
     '<div class="setr"><span'+tx('>Müzik<','>Music<')+'/span>'+seg('mus',G.mus)+'</div><div class="setr"><span'+tx('>Efektler<','>Effects<')+'/span>'+seg('sfx',G.sfx)+'</div>'+
     '<div class="setr"><span>'+tx('Dil','Language')+'</span><div class="seg"><button type="button" data-m="lang:tr" class="'+(LANG==='tr'?'on':'')+'">Türkçe</button><button type="button" data-m="lang:en" class="'+(LANG==='en'?'on':'')+'">English</button></div></div>'+
     (CAN_VIB?'<div class="setr"><span'+tx('>Titreşim<','>Vibration<')+'/span><button type="button" class="tgl'+(G.vib?' on':'')+'" data-m="vib" aria-pressed="'+G.vib+'"><i></i>'+(G.vib?tx('Açık','On'):tx('Kapalı','Off'))+'</button></div>':'')+
+    (ntfHost()?'<div class="setr" title="'+tx('Oyun kapalıyken arkadaşlık isteği, hediye ve hatırlatma bildirimleri','Friend request, gift and reminder notifications while the game is closed')+'"><span>'+tx('Bildirimler','Notifications')+(G.ntf&&ntfState()==='denied'?' <em class="nv" style="font-style:normal">'+tx('(telefon izni kapalı)','(blocked in phone settings)')+'</em>':'')+'</span><button type="button" class="tgl'+(G.ntf?' on':'')+'" data-m="ntftgl" aria-pressed="'+G.ntf+'"><i></i>'+(G.ntf?tx('Açık','On'):tx('Kapalı','Off'))+'</button></div>':'')+
     '<div class="seth" style="margin-top:6px"'+tx('>KAYIT<','>SAVING<')+'/div><p>'+where+tx(' Otomatik kayıt her 20 saniyede ve gün sonunda yapılır.',' It autosaves every 20 seconds and at the end of each day.')+'</p></div>'+
     '<div class="setc"><div class="seth"'+tx('>OYUN<','>GAME<')+'/div><div class="setb"><button class="btn" type="button" data-m="rename"'+tx('>Dükkan adını değiştir<','>Rename the shop<')+'/button><button class="btn" type="button" data-m="help"'+tx('>Nasıl oynanır<','>How to play<')+'/button>'+
     (NET_ON&&!G.net.off&&G.net.uid?'<button class="btn" type="button" data-m="blklist">'+tx('Engellenenler','Blocked players')+'</button><button class="btn danger" type="button" data-m="ndel">'+tx('Çevrimiçi verilerimi sil','Delete my online data')+'</button>':'')+
@@ -3657,7 +3928,12 @@ function modalAction(m,btn){
   const ix=m.indexOf(':'),arg=ix>=0?m.slice(ix+1):'';if(ix>=0)m=m.slice(0,ix);
   const reSet=()=>{if($('#sheet .setg'))$('#sheet').innerHTML=settingsHTML()};
   switch(m){
-    case 'close':{const sh=$('#sheet');if(sh.classList.contains('wn')){G.seenVer=APP_VERSION;saveGame(false)}if(sh.classList.contains('visit'))drawV=null;hideModal();setTimeout(netNotify,250);break}
+    case 'tax':taxChoose(arg);break;
+    case 'taxok':taxOk();break;
+    case 'ntfyes':hideModal();ntfYes();break;
+    case 'ntftgl':G.ntf=!G.ntf;saveGame(false);if(G.ntf){const H=ntfHost();if(H&&ntfState()!=='granted')try{H.nperm()}catch(e){}}nativeNotifSync();reSet();break;
+    case 'zclose':zView=false;hideModal();break;
+    case 'close':{const sh=$('#sheet');if(sh.classList.contains('zr'))zView=false;if(sh.classList.contains('wn')){G.seenVer=APP_VERSION;saveGame(false)}if(sh.classList.contains('visit'))drawV=null;hideModal();setTimeout(netNotify,250);break}
     case 'gift':giftSend(parseInt(arg,10));break;
     case 'econset':if(ADMIN&&ECON[arg]&&G.econ.ph!==arg){const e=G.econ,E=ECON[arg];e.past.push({ph:e.ph,start:e.start,len:Math.max(1,G.day-e.start)});if(e.past.length>4)e.past.shift();e.ph=arg;e.start=G.day;e.len=ri(E.mo[0],E.mo[1])*MONTH_DAYS;addNews(econMsg(arg));toast(econMsg(arg),'good');saveGame(false);$('#sheet').innerHTML=econHTML();if(view==='piyasa')renderView()}break;
     case 'nacc':hideModal();netAccept(arg);break;
@@ -3964,7 +4240,7 @@ function boardHTML(){
   if(Date.now()-NET.last>15000)setTimeout(()=>netCycle('poll'),0);
   const tab=LB.tab==='all'?'all':'fr',score=netWorth(),N=G.net;
   let h='<div class="lbw"><div class="lbt"><div class="seg">'+[['fr',tx('Arkadaşlar','Friends')+(NET.reqs.length?' <span class="nb">'+NET.reqs.length+'</span>':'')],['all',tx('Herkes','Everyone')]].map(o=>'<button type="button" data-lbt="'+o[0]+'" class="'+(tab===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div>'+
-    '<span class="lbme">'+tx('Servetin ','Your net worth ')+'<b>'+money(score)+'</b></span></div><div class="lbb">';
+    '<span class="lbme">'+tx('Servetin ','Your net worth ')+'<b>'+moneyS(score)+'</b></span></div><div class="lbb">';
   const msg=t=>'<div class="lbmsg">'+t+'</div>';
   let list='';
   if(tab==='fr'){
@@ -4044,13 +4320,15 @@ function normGifts(o){
 function lbVisit(){
   const cnt={};G.hist.slice(-7).forEach(h=>{if(h.sold&&typeof h.sold==='object')Object.keys(h.sold).forEach(k=>{if(IM[k])cnt[k]=(cnt[k]||0)+num(h.sold[k],0)})});
   let k='',best=0;Object.keys(cnt).forEach(id=>{if(cnt[id]>best){best=cnt[id];k=id}});
-  return {e:EXT_KEYS.map(x=>clamp(Math.floor(num(G.ext[x],0)),0,3)).join(''),b:G.branches.length,p:G.staff.length,m:menuSoups().map(s=>s.id).join(','),h:closeAt(),t:Math.round(G.rep),k,x:G.certUntil>=G.day?1:0};
+  const cm=G.cos.main||{},c=Object.keys(cm).filter(id=>cm[id]&&COSM[id]).join(',');
+  return {e:EXT_KEYS.map(x=>clamp(Math.floor(num(G.ext[x],0)),0,3)).join(''),c,b:G.branches.length,p:G.staff.length,m:menuSoups().map(s=>s.id).join(','),h:closeAt(),t:Math.round(G.rep),k,x:G.certUntil>=G.day?1:0};
 }
 function lbV(v){
   if(!v||typeof v!=='object')return null;
   const e=String(v.e||'');if(!/^[0-3]{7}$/.test(e))return null;
   const m=String(v.m||'').split(',').filter(id=>SOUPS.some(s=>s.id===id)).slice(0,12);
-  return {e,b:clamp(Math.floor(num(v.b,0)),0,20),p:clamp(Math.floor(num(v.p,0)),0,60),m:m.join(','),h:clamp(Math.floor(num(v.h,1260)),0,1800),t:clamp(Math.round(num(v.t,50)),0,100),k:IM[v.k]?String(v.k):'',x:v.x?1:0};
+  const c=String(v.c||'').split(',').filter(id=>COSM[id]&&COSM[id].s==='main').slice(0,8).join(',');
+  return {e,c,b:clamp(Math.floor(num(v.b,0)),0,20),p:clamp(Math.floor(num(v.p,0)),0,60),m:m.join(','),h:clamp(Math.floor(num(v.h,1260)),0,1800),t:clamp(Math.round(num(v.t,50)),0,100),k:IM[v.k]?String(v.k):'',x:v.x?1:0};
 }
 function lbG(g){
   if(!Array.isArray(g))return [];
@@ -4082,7 +4360,7 @@ function visitHTML(){
   const r=friendById(visitId);
   if(!r){drawV=null;return '<h2>'+tx('Dükkan bulunamadı','Shop not found')+'</h2><p>'+tx('Bu oyuncu artık arkadaş listende değil.','This player is no longer in your friends.')+'</p><div class="srow"><button class="btn primary" type="button" data-m="close">'+tx('Kapat','Close')+'</button></div>'}
   const v=r.v,nm=r.n;
-  drawV=v?{e:extFrom(v.e),n:nm,x:v.x}:null;
+  drawV=v?{e:extFrom(v.e),n:nm,x:v.x,c:(()=>{const r={};String(v.c||'').split(',').forEach(id=>{const q=COSM[id];if(q&&q.s==='main')r[q.sl]=q.k});return r})()}:null;
   const row=(k,val)=>'<div class="vs-i"><span>'+k+'</span><b>'+val+'</b></div>';
   let st='';
   if(!r.has)st=row(tx('Arkadaş kodu','Friend code'),esc(r.c));
@@ -4115,7 +4393,7 @@ const FB={apiKey:'AIzaSyDbzvFSFAQP5omnpB9nOVj0KDxclZZaYKM',project:'corbaci-simu
 const IN_ARTIFACT=(()=>{try{return !!(window.claude&&typeof window.claude.use==='function')||/claudeusercontent\.com$|claude\.ai$|claude\.site$/.test(location.hostname)}catch(e){return false}})();
 const NET_ON=!IN_ARTIFACT&&FB.apiKey.slice(0,2)!=='__'&&FB.project.slice(0,2)!=='__'&&typeof fetch==='function';
 const SITE_OK=SITE_URL.slice(0,2)!=='__';
-const NET={st:NET_ON?'idle':'off',idt:'',exp:0,reqs:[],gifts:[],agifts:[],players:{},board:null,boardAt:0,fetchAt:0,last:0,busy:false,lastPub:0,pubKey:'',shown:{},gbusy:false,open:false,admin:false,adminChk:false,banned:false,bans:{},reports:null,alog:[]};
+const NET={st:NET_ON?'idle':'off',idt:'',exp:0,reqs:[],gifts:[],agifts:[],players:{},board:null,boardAt:0,fetchAt:0,last:0,busy:false,lastPub:0,pubKey:'',shown:{},nseen:{},gbusy:false,open:false,admin:false,adminChk:false,banned:false,bans:{},reports:null,alog:[]};
 const UID_RE=/^[A-Za-z0-9]{6,64}$/;
 const netName=(n,c)=>{const x=cleanName(n);return x.length>=2&&!nameBad(x)?x:tx('Dükkan ','Shop ')+(c||'')};
 function normNet(o){
@@ -4164,7 +4442,7 @@ async function netToken(){
 function fsEnc(v){
   if(v===null||v===undefined)return {nullValue:null};
   if(typeof v==='boolean')return {booleanValue:v};
-  if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+  if(typeof v==='number')return Number.isSafeInteger(v)?{integerValue:String(v)}:{doubleValue:v};
   if(typeof v==='string')return {stringValue:v};
   if(Array.isArray(v))return {arrayValue:{values:v.map(fsEnc)}};
   return {mapValue:{fields:fsFields(v)}};
@@ -4206,7 +4484,7 @@ async function netEnsureCode(){
   }
   throw new Error('code');
 }
-function netPlayerDoc(){return {code:G.net.code,name:cleanName(G.name),day:G.day,worth:netWorth(),rating:Math.round(ratingStars()*10)/10,v:JSON.stringify(lbVisit()),pub:G.net.pub,t:Date.now()}}
+function netPlayerDoc(){return {code:G.net.code,name:cleanName(G.name),day:G.day,worth:Math.max(0,Math.round(num(netWorth(),0))),rating:Math.round(ratingStars()*10)/10,v:JSON.stringify(lbVisit()),pub:G.net.pub,t:Date.now()}}
 async function netPublish(force){
   const d=netPlayerDoc(),key=[d.name,d.day,d.worth,d.rating,d.v,d.pub].join('|');
   if(!force&&(key===NET.pubKey||Date.now()-NET.lastPub<180000))return;
@@ -4260,6 +4538,12 @@ async function netPoll(){
     }
   }
   NET.reqs=reqs;NET.gifts=gifts;NET.agifts=NET.agifts.concat(ag);
+  // oyun içi bildirim şeridi: her yeni istek ve hediye için bir kez
+  const nn=(id,t)=>{if(NET.nseen[id])return;NET.nseen[id]=1;notify(t,'friend',()=>{if(canPop())netNotify()})};
+  reqs.forEach(q=>nn(q.id,tx('Patron, yeni arkadaşlık isteğin var: '+netName(q.name,q.code),'Boss, you have a new friend request: '+netName(q.name,q.code))));
+  gifts.forEach(q=>nn(q.id,tx('Patron, '+netName(q.name,q.code)+' sana hediye gönderdi!','Boss, '+netName(q.name,q.code)+' sent you a gift!')));
+  ag.forEach(a=>nn(a.id,tx('Patron, oyun yönetiminden hediye geldi: +'+moneyS(a.amt),'Boss, a gift from the game team arrived: +'+moneyS(a.amt))));
+  nativeNotifSync();
   if(ch||paid)saveGame(false);
   if(paid){refreshTop();for(const a of ag)await netDel(a.id)}   // önce kayıt, sonra sunucudan silme
 }
@@ -4292,7 +4576,14 @@ async function netCycle(force){
   }catch(e){NET.st='err'}
   finally{NET.busy=false;lbRender();netDot();netNotify();if($('#sheet .vis'))refreshVisit()}
 }
-function refreshVisit(){const sh=$('#sheet');if(sh&&sh.classList.contains('visit')&&$('#sheet .vis')){sh.innerHTML=visitHTML()}}
+function refreshVisit(){
+  const sh=$('#sheet');if(!(sh&&sh.classList.contains('visit')&&$('#sheet .vis')))return;
+  // Tuval yerinde kalır (yeniden yaratmak sahnede takılma yapıyordu); yalnız bilgiler ve hediye bölümü güncellenir.
+  const had=!!$('#scv'),tmp=document.createElement('div');tmp.innerHTML=visitHTML();
+  const nr=tmp.querySelector('.vis-r'),or=$('#sheet .vis-r'),hasNow=!!tmp.querySelector('#scv');
+  if(had===hasNow&&nr&&or){or.innerHTML=nr.innerHTML;const nm=tmp.querySelector('.vis-m'),om=$('#sheet .vis-m');if(nm&&om&&om.innerHTML!==nm.innerHTML)om.innerHTML=nm.innerHTML}
+  else sh.innerHTML=tmp.innerHTML;
+}
 function netDot(){const d=$('#rapDot');if(d)d.hidden=!(NET.reqs.length||NET.gifts.length||NET.agifts.length)}
 function netTick(){
   if(!NET_ON||!G||!G.named||!ready||G.net.off||tabDead)return;
@@ -4666,7 +4957,7 @@ function copyPlain(t,okMsg){
   fb();
 }
 /* Android uygulaması: kabuğun yeni sürümü varsa (Google Play dışından kurulduysa) haber ver */
-const NATIVE_LATEST=4,APK_URL='https://github.com/lincolnn616161/corbaci/releases/latest/download/corbaci.apk';
+const NATIVE_LATEST=5,APK_URL='https://github.com/lincolnn616161/corbaci/releases/latest/download/corbaci.apk';
 /* Android uygulamasının güncellemesi. 1.3 ve sonrası kendini içeriden günceller (CorbaciHost.upd/updGo);
    daha eski kabuklar için son bir kez "İndir" yolu gösterilir. Play'den kurulanlara hiç sorulmaz. */
 let updShown='',updTries=0,updSetK='';
@@ -5235,13 +5526,19 @@ function awayDay(b,m,o){
   const loan=payLoans();
   let br=0;const brs=[];G.branches.forEach(x=>{const e=branchEst(x.id,x.lvl,weatherF()*rnd(0.85,1.15),x);x.last=Math.round(e.net);br+=x.last;brs.push([x.id,x.last].concat(branchCust(e.rev,x)));o.brs[x.id]=(o.brs[x.id]||0)+x.last});
   G.cash+=br;
-  const net=rev-buy-wages-rent-loan+br,served=Math.max(0,Math.round(b.served*q)),lostA=Math.round(served*awayLostRate(m)/(1-awayLostRate(m)));
+  let net=rev-buy-wages-rent-loan+br;const served=Math.max(0,Math.round(b.served*q)),lostA=Math.round(served*awayLostRate(m)/(1-awayLostRate(m)));
+  // kasiyerin yanlış hesapları müdür günlerinde de olur (yıldızına göre)
+  let kfA=0,kfF=0,kfN=0;const cs=G.staff.filter(s=>s.role==='kasiyer');
+  if(cs.length&&served>0){const p=cs.reduce((a,s)=>a+cashErrP(s),0)/cs.length;kfN=Math.round(served*0.8*p*rnd(0.6,1.4));
+    if(kfN){const avg=rev/served;kfA=Math.round(kfN*0.55*avg*0.125/10)*10;kfF=Math.round(kfN*0.45*avg*0.125/10)*10;G.cash+=kfF-kfA;net+=kfF-kfA}}
   G.bank.score=clamp(G.bank.score+(net>0?1:0)-(G.cash<0?15:0),0,1900);
   // zam istekleri sen dönünce konuşulur; müdür ekibi bir arada tutar
   G.staff.forEach(s=>{if(!s.wantsRaise&&G.day>=s.nextRaise){s.wantsRaise=true;s.raiseAsk=G.day}});
   G.life.served+=served;
-  G.hist.push({day:G.day,away:1,cpi:G.cpi,task:0,brs,served,lost:lostA,came:served+lostA,online:0,phone:0,revenue:Math.round(rev),comm:Math.round(comm),purchases:Math.round(buy),other:0,rent,wages,loan,branch:Math.round(br),net:Math.round(net),rep:Math.round(G.rep),ikram:0,repD:0,tips:0,share:Math.round(shares().our*100),hyg:Math.round(G.hyg),ev:G.event});
+  G.hist.push({day:G.day,away:1,cpi:G.cpi,task:0,brs,served,lost:lostA,came:served+lostA,online:0,phone:0,revenue:Math.round(rev),comm:Math.round(comm),purchases:Math.round(buy),other:0,rent,wages,loan,branch:Math.round(br),net:Math.round(net),rep:Math.round(G.rep),ikram:0,repD:0,tips:0,share:Math.round(shares().our*100),hyg:Math.round(G.hyg),ev:G.event,kfA,kfF,kfN});
   if(G.hist.length>30)G.hist.shift();
+  zPush(G.hist[G.hist.length-1]);
+  if(taxDue())taxAuto(o);
   o.ran++;o.gross+=rev+comm;o.comm+=comm;o.buy+=buy;o.wage+=wages;o.rent+=rent;o.loan+=loan;o.br+=br;o.net+=net;
 }
 function awayAdvance(o){
@@ -5283,6 +5580,7 @@ function awayScreen(since,defer){
   L+=it('i',tx('Müdür','Manager'),m?esc(m.name)+' · '+m.stars+'★':tx('Yok','None'));
   L+=it('i',tx('Takvim','Calendar'),o.days?tx('Gün '+o.d0+' → '+G.day,'Day '+o.d0+' → '+G.day):tx('Gün ','Day ')+G.day+' · '+(G.phase==='open'?tx('duraklatıldı','paused'):G.phase==='prep'?tx('açılışa hazır','ready to open'):tx('özet bekliyor','summary waiting')));
   L+=it('i',o.ec.length?tx('Ekonomi değişti','Economy changed'):tx('Ekonomi','Economy'),econName(G.econ.ph));
+  if(o.tax)L+=it('i',tx('Vergi denetimi','Tax audit'),tx('Müdür '+o.tax+' kez Z raporlarını teslim etti'+(o.taxFine?' · ceza '+money(o.taxFine):' · eksik yok'),'Your manager handed over the Z reports '+o.tax+(o.tax===1?' time':' times')+(o.taxFine?' · fine '+money(o.taxFine):' · all clear')));
   L+=it('i',tx('Piyasa','Market'),o.mk?tx(o.mk+' güncelleme · %'+dec1((o.inf-1)*100),o.mk+(o.mk===1?' update · ':' updates · ')+dec1((o.inf-1)*100)+'%'):G.priceWindow&&G.phase==='prep'?tx('Bugün fiyat günü','Price day today'):tx('Güncellemeye '+Math.max(1,G.nextMarket-G.day)+' gün',Math.max(1,G.nextMarket-G.day)+' days to update'));
   L+=it('i',tx('İş başvurusu','Job applications'),G.apps.length?tx(G.apps.length+' başvuru bekliyor',G.apps.length+' waiting'):(G.appsOpen?tx('Yeni başvuru yok','None new'):tx('Başvurular kapalı','Closed')));
   L+=it('i',tx('Günlük ödül','Daily reward'),canClaim()?tx(G.login.streak+'. gün hediyen hazır','Day '+G.login.streak+' gift ready'):tx('Bugün alındı','Claimed today'));
@@ -5300,7 +5598,7 @@ function awayScreen(since,defer){
   const sub=o.days?tx(fmtAway(ms)+' uzaktaydın · en fazla '+capT+' ('+capD+') işlenir','Away for '+fmtAway(ms).toLowerCase()+' · up to '+capT+' ('+capD+') is processed'):tx('uzaktaydın · müdür en fazla '+capT+' ('+capD+') işletir','away · your manager covers up to '+capT+' ('+capD+')');
   const html='<div class="aw-l"><div class="aw-k">'+tx('SEN YOKKEN ','WHILE YOU WERE AWAY ')+(o.days?'<span class="pill g">'+tx('✓ işlendi','✓ processed')+'</span>':'<span class="pill">'+tx('gün ilerlemedi','no days passed')+'</span>')+'</div>'+
     '<div class="aw-big">'+big+'</div><div class="aw-sub">'+sub+'</div>'+
-    '<div class="aw-box"><span class="k">'+tx('KASA','CASH')+'</span><span class="v'+(gain>0?' pv':gain<0?' nv':'')+'">'+(gain>0?'+':gain<0?'−':'')+money(Math.abs(gain))+'</span><span class="s">'+tx('Şu an kasada ','Cash on hand ')+money(G.cash)+'</span></div>'+note+
+    '<div class="aw-box"><span class="k">'+tx('KASA','CASH')+'</span><span class="v'+(gain>0?' pv':gain<0?' nv':'')+'">'+(gain>0?'+':gain<0?'−':'')+money(Math.abs(gain))+'</span><span class="s">'+tx('Şu an kasada ','Cash on hand ')+moneyS(G.cash)+'</span></div>'+note+
     '<span style="flex:1"></span><button class="btn primary wide" type="button" data-m="close" style="height:34px;font-size:13px;flex:none">'+tx('Tamam','OK')+'</button></div><div class="aw-r">'+L+'</div>';
   refreshTop();saveGame(false);if(o.days)lbSubmit(false);
   const fn=()=>html;if(defer)return fn;
@@ -5523,6 +5821,7 @@ function drawDeco(ctx,night){
 function drawShop(ctx,E,lit,open,night,k){
   const F=FAC[E.facade],fx=62,fw=196,top=14,base=SIDEW_Y;
   ctx.fillStyle=F.up;ctx.fillRect(fx,top,fw,48-top);
+  cosDuvar(ctx,CSX.duvar,fx,fw,top);
   ctx.fillStyle=F.trim;ctx.fillRect(fx-3,top-4,fw+6,5);
   for(let i=0;i<3;i++){const wx=fx+24+i*56;ctx.fillStyle=F.trim;ctx.fillRect(wx-1.5,top+6,27,21);ctx.fillStyle='#3a4660';ctx.fillRect(wx,top+7.5,24,18);ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(wx+2,top+9,5,14);ctx.fillStyle=F.trim;ctx.fillRect(wx-3,top+26,30,2.5)}
   ctx.fillStyle=F.wall;ctx.fillRect(fx,48,fw,base-48);
@@ -5544,6 +5843,7 @@ function drawShop(ctx,E,lit,open,night,k){
   if(E.plants>=1){pot(ctx,66,base);pot(ctx,236+(G&&G.certUntil>=G.day?6:0),base)}
   if(E.plants>=2){ctx.fillStyle='#6b4a2b';ctx.fillRect(r.x-2,r.y+r.h+4,r.w+4,3.5);for(let x=r.x;x<r.x+r.w;x+=4){ctx.fillStyle='#3f8a4a';circ(ctx,x+2,r.y+r.h+4,1.8);ctx.fillStyle=['#ff7aa2','#ffd166','#f4f1de','#e76f51'][(x/4|0)%4];circ(ctx,x+2,r.y+r.h+3,.9)}}
   drawDeco(ctx,night);
+  cosUst(ctx,CSX.ust,night);
 }
 function pot(ctx,x,base){ctx.fillStyle='#a5603c';ctx.beginPath();ctx.moveTo(x-4,base-7);ctx.lineTo(x+4,base-7);ctx.lineTo(x+3,base);ctx.lineTo(x-3,base);ctx.closePath();ctx.fill();ctx.fillStyle='#3f8a4a';circ(ctx,x-2,base-10,3);circ(ctx,x+2,base-11,3.2);circ(ctx,x,base-13,3);ctx.fillStyle='#ff7aa2';circ(ctx,x-2,base-12,.9);circ(ctx,x+2.5,base-10,.9);ctx.fillStyle='#ffd166';circ(ctx,x,base-14.5,.9)}
 function drawNeighbors(ctx,night){
@@ -5623,6 +5923,7 @@ function headlight(ctx,c,night){
 function drawScene(cv){DV=cv&&cv.id==='scv'?drawV:null;try{drawScene0(cv)}finally{DV=null}}
 function drawScene0(cv){
   const ctx=cv.getContext('2d');if(!cv.width||!G)return;
+  CSX=DV?(DV.c||{}):(cv.id==='sc1'||cv.id==='sc2')?cosSet(cv.id==='sc2'&&curShopB()?curShopB().id:'main'):{};
   const k=cv.width/SW;ctx.setTransform(k,0,0,cv.height/SH,0,0);
   const t=sceneTime(),night=nightAt(t),open=sceneTO!=null||(G.phase==='open'&&!(R&&R.closing)),lit=sceneTO!=null||G.phase!=='summary',E=DV?DV.e:(cv&&cv.id==='sc2'&&curShopB())?curShopB().ext:G.ext;
   const s=seg(SKY,t),c1=lerpC(SKY[s[0]][1],SKY[s[0]+1][1],s[1]),c2=lerpC(SKY[s[0]][2],SKY[s[0]+1][2],s[1]);
@@ -5630,6 +5931,7 @@ function drawScene0(cv){
   if(night>0.3){ctx.fillStyle='rgba(255,255,255,'+(0.75*night)+')';STARS.forEach(p=>ctx.fillRect(p[0],p[1],p[2],p[2]));ctx.fillStyle='rgba(243,240,224,'+night+')';circ(ctx,292,20,5.5);ctx.fillStyle=c1;circ(ctx,294.5,18.5,4.6)}
   if(night<0.9&&t>=470&&t<=1150){const f=(t-470)/680,sx=10+f*300,sy=48-Math.sin(f*Math.PI)*36;ctx.fillStyle='rgba(255,226,140,'+(1-night)+')';circ(ctx,sx,sy,6)}
   ctx.fillStyle=lerpC('#9fb3c8','#151b36',night);[[0,40,52],[36,26,64],[58,30,46],[250,30,60],[272,26,50],[296,28,70]].forEach(b=>ctx.fillRect(b[0],SIDEW_Y-b[2]-30,b[1],b[2]+30));
+  cosArka(ctx,CSX.arka,night);
   drawNeighbors(ctx,night);
   drawShop(ctx,E,lit,open,night,k);
   ctx.fillStyle='#55555c';ctx.fillRect(0,SIDEW_Y,SW,ROAD_Y-SIDEW_Y);
@@ -5641,6 +5943,7 @@ function drawScene0(cv){
   if(E.plants>=2){ctx.fillStyle='#5a3a24';ctx.fillRect(42.8,112,2.4,30);ctx.fillStyle='#3f8a4a';circ(ctx,44,104,8);circ(ctx,38,108,6);circ(ctx,50,108,6);ctx.fillStyle='#4f9d58';circ(ctx,44,100,5)}
   ctx.fillStyle='#2e3036';ctx.fillRect(13,84,1.8,58);ctx.fillRect(13,84,9,1.5);ctx.fillStyle='#4a4d55';rr(ctx,19,84,6,3.5,1);ctx.fill();
   drawOutdoor(ctx,E);
+  cosObje(ctx,CSX.obje,night);
   world.actors.slice().sort((a,b)=>a.y-b.y).forEach(a=>drawPerson(ctx,a));
   world.cars.filter(c=>!c.lane).forEach(c=>drawCar(ctx,c));
   world.cars.filter(c=>c.lane).forEach(c=>drawCar(ctx,c));
@@ -5653,10 +5956,240 @@ function drawScene0(cv){
     if(E.lights>=2){const cols=['#ffd36b','#ff8a65','#8fd3ff','#b5f58c'];for(let x=66,i=0;x<=254;x+=9,i++){const y=45.5+3*Math.abs(Math.sin((x-64)/32*Math.PI))+1.2;const tw=0.6+0.4*Math.sin(world.t*3+i);ctx.fillStyle=cols[i%4];ctx.globalAlpha=night*tw;circ(ctx,x,y,1.3);ctx.globalAlpha=night*0.25*tw;circ(ctx,x,y,3.2);ctx.globalAlpha=1}}
     const lg=ctx.createRadialGradient(22,88,0,22,110,40);lg.addColorStop(0,'rgba(255,220,150,'+(0.5*night)+')');lg.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=lg;ctx.fillRect(-20,84,84,64);ctx.fillStyle='rgba(255,236,190,'+night+')';circ(ctx,22,88,1.6);
     world.cars.forEach(c=>headlight(ctx,c,night));
+    cosGlow(ctx,CSX,night);
     if(G.event==='ramazan'&&night>0.5){ctx.fillStyle='rgba(255,236,190,'+night+')';ctx.font='800 5px Inter, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tx('HOŞ GELDİN YA ŞEHR-İ RAMAZAN','WELCOME, MONTH OF RAMADAN'),160,8)}
   }else if(E.sign===2){drawSign(ctx,2,0,k,true)}
   if(world.parts.length){const snow=G.weather.temp<=0;ctx.strokeStyle='rgba(200,220,255,.45)';ctx.fillStyle='rgba(255,255,255,.85)';ctx.lineWidth=.6;
     world.parts.forEach(p=>{if(snow)circ(ctx,p.x,p.y,p.r);else{ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+1.5,p.y-4.5);ctx.stroke()}})}
+}
+
+/* ================= SEMTE ÖZEL DIŞ GÖRÜNÜŞ (kozmetik) =================
+   Geliştirmelerden ayrı, yalnızca görünüşü değiştirir. Her dükkanın semtine özel dört parça vardır:
+   cephe dokusu (duvar), üst kat süsü (ust), kaldırım süsü (obje) ve semt manzarası (arka).
+   Merkez dükkan Fatih'tedir; şubeler kendi semtlerinin parçalarını alır. Arkadaşlar merkezini ziyaret edince görür. */
+const COS_SLOTS=['duvar','ust','obje','arka'];
+const COS_SLOT_N={duvar:['Cephe dokusu','Facade finish'],ust:['Üst kat süsü','Upper floor'],obje:['Kaldırım süsü','Sidewalk piece'],arka:['Semt manzarası','Skyline']};
+const COSD={
+  main:{n:['Fatih','Fatih'],t:['Tarihi Yarımada','The Historic Peninsula']},
+  beyoglu:{n:['Beyoğlu','Beyoğlu'],t:['İstiklal\'in ruhu','The spirit of İstiklal']},
+  besiktas:{n:['Beşiktaş','Beşiktaş'],t:['Çarşı ve iskele','The market and the pier']},
+  sisli:{n:['Şişli','Şişli'],t:['Moda ve iş merkezleri','Fashion and business']},
+  sariyer:{n:['Sarıyer','Sarıyer'],t:['Boğaz köyü','A Bosphorus village']},
+  bakirkoy:{n:['Bakırköy','Bakırköy'],t:['Sahil ve çarşı','Seaside and bazaar']},
+  uskudar:{n:['Üsküdar','Üsküdar'],t:['Tarih ve Boğaz','History and the Bosphorus']},
+  kadikoy:{n:['Kadıköy','Kadıköy'],t:['Sanat ve sokak','Art and the street']},
+  atasehir:{n:['Ataşehir','Ataşehir'],t:['Finans merkezi','The finance district']},
+  tuzla:{n:['Tuzla','Tuzla'],t:['Tersane ve sahil','Shipyard and shore']}
+};
+const COS=[
+  {id:'fa_cini',s:'main',sl:'duvar',k:'cini',n:['İznik çini pano','Iznik tile panel'],d:['Üst kata mavi beyaz çini şerit','A blue and white tile band upstairs'],p:22000},
+  {id:'fa_hat',s:'main',sl:'ust',k:'hat',n:['Hat levhası ve fenerler','Calligraphy plaque and lanterns'],d:['Pencereler arasında yaldızlı levha, bakır fenerler','A gilded plaque between the windows, copper lanterns'],p:26000},
+  {id:'fa_sebil',s:'main',sl:'obje',k:'sebil',n:['Mermer sebil','Marble fountain'],d:['Kaldırımda Osmanlı tarzı küçük bir sebil','A small Ottoman-style fountain on the pavement'],p:32000},
+  {id:'fa_cami',s:'main',sl:'arka',k:'cami',n:['Cami silueti','Mosque skyline'],d:['Arkada kubbeler ve minareler','Domes and minarets in the background'],p:40000},
+  {id:'by_tugla',s:'beyoglu',sl:'duvar',k:'tugla',n:['Eski tuğla duvar','Old brick wall'],d:['Üst katta yüz yıllık kırmızı tuğla','Century-old red brick upstairs'],p:22000},
+  {id:'by_balkon',s:'beyoglu',sl:'ust',k:'balkon',n:['Ferforje balkon','Wrought-iron balcony'],d:['Pencerelerin altında işlemeli demir balkon','Ornate iron railings under the windows'],p:27000},
+  {id:'by_kedi',s:'beyoglu',sl:'obje',k:'kedi',n:['Mahallenin kedileri','The neighbourhood cats'],d:['Kapının önünde güneşlenen kediler','Cats sunbathing by the door'],p:30000},
+  {id:'by_kule',s:'beyoglu',sl:'arka',k:'kule',n:['Galata Kulesi silueti','Galata Tower skyline'],d:['Arkada yükselen taş kule','A stone tower rising behind'],p:42000},
+  {id:'bj_cizgi',s:'besiktas',sl:'duvar',k:'cizgi',n:['Siyah beyaz şerit','Black and white stripes'],d:['Üst kata çizgili boya','Striped paint upstairs'],p:22000},
+  {id:'bj_flama',s:'besiktas',sl:'ust',k:'flama',n:['Çarşı flamaları','Market pennants'],d:['Çatıdan sarkan flama dizisi','A string of pennants from the roof'],p:24000},
+  {id:'bj_simit',s:'besiktas',sl:'obje',k:'simit',n:['Simit tezgahı','Simit cart'],d:['Kaldırımda simitçi arabası','A simit cart on the pavement'],p:30000},
+  {id:'bj_kopru',s:'besiktas',sl:'arka',k:'kopru',n:['Boğaz Köprüsü silueti','Bosphorus Bridge skyline'],d:['Arkada asma köprünün kuleleri','The towers of the suspension bridge behind'],p:42000},
+  {id:'si_cam',s:'sisli',sl:'duvar',k:'cam',n:['Cam cephe','Glass facade'],d:['Üst kata mavi cam kaplama','Blue glass cladding upstairs'],p:26000},
+  {id:'si_led',s:'sisli',sl:'ust',k:'led',n:['LED ekran','LED screen'],d:['Kayan yazılı ışıklı ekran','A glowing screen with scrolling text'],p:30000},
+  {id:'si_heykel',s:'sisli',sl:'obje',k:'heykel',n:['Modern heykel','Modern sculpture'],d:['Kaldırımda metal bir sanat eseri','A metal art piece on the pavement'],p:30000},
+  {id:'si_kule',s:'sisli',sl:'arka',k:'gokdelen',n:['Gökdelenler','Skyscrapers'],d:['Arkada cam kuleler','Glass towers in the background'],p:40000},
+  {id:'sa_ahsap',s:'sariyer',sl:'duvar',k:'ahsap',n:['Ahşap yalı kaplaması','Wooden waterside cladding'],d:['Üst kata eski yalı ahşabı','Old wooden panelling upstairs'],p:22000},
+  {id:'sa_ag',s:'sariyer',sl:'ust',k:'ag',n:['Balıkçı ağı','Fishing net'],d:['Duvarda şamandıralı ağ','A net with floats on the wall'],p:22000},
+  {id:'sa_kayik',s:'sariyer',sl:'obje',k:'kayik',n:['Kayık saksı','Rowboat planter'],d:['Çiçek dolu eski bir kayık','An old rowboat full of flowers'],p:30000},
+  {id:'sa_tepe',s:'sariyer',sl:'arka',k:'tepe',n:['Yeşil tepeler','Green hills'],d:['Arkada ormanlık tepeler','Wooded hills behind'],p:36000},
+  {id:'bk_mermer',s:'bakirkoy',sl:'duvar',k:'mermer',n:['Mermer kaplama','Marble cladding'],d:['Üst kata damarlı beyaz mermer','Veined white marble upstairs'],p:24000},
+  {id:'bk_saat',s:'bakirkoy',sl:'ust',k:'saat',n:['Meydan saati','Square clock'],d:['Duvarda çalışan büyük saat','A big working clock on the wall'],p:26000},
+  {id:'bk_cicek',s:'bakirkoy',sl:'obje',k:'cicekci',n:['Çiçekçi tezgahı','Flower stall'],d:['Kaldırımda rengarenk çiçekler','Colourful flowers on the pavement'],p:28000},
+  {id:'bk_marti',s:'bakirkoy',sl:'arka',k:'marti',n:['Martılar','Seagulls'],d:['Gökyüzünde süzülen martılar','Gulls gliding across the sky'],p:34000},
+  {id:'us_cini',s:'uskudar',sl:'duvar',k:'cini2',n:['Turkuaz çini','Turquoise tiles'],d:['Üst kata turkuaz çini şerit','A turquoise tile band upstairs'],p:22000},
+  {id:'us_cumba',s:'uskudar',sl:'ust',k:'cumba',n:['Ahşap cumba','Wooden bay window'],d:['Orta pencerede çıkma cumba','A projecting bay at the middle window'],p:30000},
+  {id:'us_fener',s:'uskudar',sl:'obje',k:'fener',n:['Eski sokak feneri','Old street lamp'],d:['Kaldırımda gaz lambası','A gas lamp on the pavement'],p:28000},
+  {id:'us_kiz',s:'uskudar',sl:'arka',k:'kizkulesi',n:['Kız Kulesi silueti','Maiden\'s Tower skyline'],d:['Arkada denizde küçük kule','A small tower out at sea behind'],p:42000},
+  {id:'ka_grafiti',s:'kadikoy',sl:'duvar',k:'grafiti',n:['Sokak sanatı','Street art'],d:['Üst kata rengarenk duvar resmi','A colourful mural upstairs'],p:24000},
+  {id:'ka_plak',s:'kadikoy',sl:'ust',k:'plak',n:['Plak duvarı','Record wall'],d:['Pencerelerin arasında asılı plaklar','Records hung between the windows'],p:24000},
+  {id:'ka_boga',s:'kadikoy',sl:'obje',k:'boga',n:['Boğa heykeli','Bull statue'],d:['Kaldırımda bronz boğa','A bronze bull on the pavement'],p:34000},
+  {id:'ka_vapur',s:'kadikoy',sl:'arka',k:'vapur',n:['Vapur','Ferry'],d:['Arkada geçen dumanlı vapur','A smoking ferry passing behind'],p:40000},
+  {id:'at_panel',s:'atasehir',sl:'duvar',k:'panel',n:['Kompozit panel','Composite panels'],d:['Üst kata gümüş metal paneller','Silver metal panels upstairs'],p:24000},
+  {id:'at_teras',s:'atasehir',sl:'ust',k:'teras',n:['Teras bahçesi','Roof garden'],d:['Çatıda yeşillik ve korkuluk','Greenery and a railing on the roof'],p:26000},
+  {id:'at_scooter',s:'atasehir',sl:'obje',k:'scooter',n:['Scooter durağı','Scooter dock'],d:['Kaldırımda elektrikli scooterlar','Electric scooters on the pavement'],p:28000},
+  {id:'at_rez',s:'atasehir',sl:'arka',k:'rezidans',n:['Rezidans kuleleri','Residential towers'],d:['Arkada gece ışıklanan kuleler','Towers that light up at night'],p:42000},
+  {id:'tz_halat',s:'tuzla',sl:'duvar',k:'halat',n:['Halatlı ahşap','Rope-trimmed wood'],d:['Üst kata gemi tahtası ve halat','Ship planks and rope upstairs'],p:22000},
+  {id:'tz_dumen',s:'tuzla',sl:'ust',k:'dumen',n:['Gemi dümeni','Ship\'s wheel'],d:['Duvarda ahşap dümen ve can simidi','A wooden wheel and a life ring'],p:26000},
+  {id:'tz_capa',s:'tuzla',sl:'obje',k:'capa',n:['Gemi çapası','Ship\'s anchor'],d:['Kaldırımda dev bir çapa','A huge anchor on the pavement'],p:30000},
+  {id:'tz_fener',s:'tuzla',sl:'arka',k:'deniz',n:['Deniz feneri','Lighthouse'],d:['Arkada gece dönen ışıklı fener','A lighthouse whose beam turns at night'],p:40000}
+];
+const COSM={};COS.forEach(c=>COSM[c.id]=c);
+const cosName=c=>LANG==='en'?c.n[1]:c.n[0],cosDesc=c=>LANG==='en'?c.d[1]:c.d[0];
+const cosShopN=s=>COSD[s]?(LANG==='en'?COSD[s].n[1]:COSD[s].n[0]):'';
+const cosTheme=s=>COSD[s]?(LANG==='en'?COSD[s].t[1]:COSD[s].t[0]):'';
+const cosCost=c=>Math.round(c.p*G.cpi/100)*100;
+function normCos(o){
+  const r={};if(!o||typeof o!=='object')return r;
+  Object.keys(o).forEach(sh=>{if(!COSD[sh]||!o[sh]||typeof o[sh]!=='object')return;
+    Object.keys(o[sh]).forEach(id=>{const c=COSM[id];if(c&&c.s===sh){(r[sh]=r[sh]||{})[id]=!!o[sh][id]}})});
+  return r;
+}
+/* bir dükkanda görünen parçalar: {duvar:'cini', ...} */
+function cosSet(sh){const o=G&&G.cos&&G.cos[sh],r={};if(o)Object.keys(o).forEach(id=>{if(o[id]&&COSM[id])r[COSM[id].sl]=COSM[id].k});return r}
+const cosShopId=()=>{const B=curShopB();return B?B.id:'main'};
+function cosBuy(id){
+  const c=COSM[id];if(!c||(c.s!=='main'&&!G.branches.some(b=>b.id===c.s)))return;
+  if(G.cos[c.s]&&id in G.cos[c.s])return;
+  const p=cosCost(c);if(G.cash<p){toast(tx('Yeterli paran yok.','Not enough money.'),'bad');return}
+  G.cash-=p;(G.cos[c.s]=G.cos[c.s]||{})[id]=true;cosOnly(c);
+  sfxCoin();toast(tx(cosName(c)+' dükkanına eklendi.',cosName(c)+' added to your shop.'),'good');
+  addLog(tx('Sen','You'),tx(cosShopN(c.s)+' dükkanına '+cosName(c).toLocaleLowerCase('tr-TR')+' ekledik.','We added '+cosName(c).toLowerCase()+' to the '+cosShopN(c.s)+' shop.'),'me');
+  renderDukkan();refreshTop();saveGame(false);
+  if(c.s==='main'&&NET_ON){NET.lastPub=0;NET.pubKey=''}
+}
+/* aynı yuvada (cephe, tabela üstü, kapı önü, arka plan) aynı anda tek parça takılı olur */
+function cosOnly(c){const o=G.cos[c.s];Object.keys(o).forEach(k=>{if(k!==c.id&&COSM[k]&&COSM[k].sl===c.sl)o[k]=false})}
+function cosToggle(id){
+  const c=COSM[id];if(!c||!G.cos[c.s]||!(id in G.cos[c.s]))return;
+  G.cos[c.s][id]=!G.cos[c.s][id];if(G.cos[c.s][id])cosOnly(c);renderDukkan();saveGame(false);
+  if(c.s==='main'&&NET_ON){NET.lastPub=0;NET.pubKey=''}
+}
+function renderOzel(){
+  const sh=cosShopId(),own=G.cos[sh]||{},items=COS.filter(c=>c.s===sh),have=items.filter(c=>c.id in own).length;
+  $('#dkInfo').innerHTML='<div class="sc-h"><b style="font-size:12.5px">'+esc(cosShopN(sh))+(sh==='main'?tx(' · merkez',' · main shop'):tx(' şubesi',' branch'))+'</b><span class="pill y">'+have+' / '+items.length+'</span></div>'+
+    '<div class="sc-d"><b style="color:var(--gold)">'+esc(cosTheme(sh))+'.</b> '+tx('Bu parçalar yalnızca bu semtteki dükkanına özel. Görünüm puanını ve geliştirmeleri etkilemez, dükkanına semtin havasını katar.','These pieces are unique to your shop in this district. They don\'t change appeal or upgrades; they give your shop the feel of the neighbourhood.')+
+    (sh==='main'&&NET_ON?' '+tx('Arkadaşların dükkanını ziyaret edince görür.','Your friends see them when they visit.'):'')+'</div>'+
+    (G.branches.length?'<div class="sc-d">'+tx('Başka bir şubenin parçaları için üstten dükkan seç.','Pick another shop at the top to see its pieces.')+'</div>':'<div class="sc-d">'+tx('Şube açtığın her semtte o semte özel yeni parçalar çıkar.','Every district you open a branch in has its own pieces.')+'</div>');
+  let h='';
+  items.forEach(c=>{
+    const has=c.id in own,on=has&&own[c.id];
+    h+='<div class="xr cosr"><div class="xl"><b>'+esc(cosName(c))+'</b><span><em>'+(LANG==='en'?COS_SLOT_N[c.sl][1]:COS_SLOT_N[c.sl][0])+'</em> · '+esc(cosDesc(c))+'</span></div>'+
+      (has?'<button class="btn sm'+(on?' good':'')+'" type="button" data-cos="t:'+c.id+'">'+(on?tx('Takılı · kaldır','On · remove'):tx('Tak','Put on'))+'</button>'
+        :'<button class="btn sm primary" type="button" data-cos="b:'+c.id+'">'+money(cosCost(c))+'</button>')+'</div>';
+  });
+  $('#dkList').innerHTML=h;
+}
+/* ---- çizimler (sahne koordinatları 320×180; dükkan cephesi x 62–258, üst kat y 14–48) ---- */
+let CSX={};
+function cosArka(ctx,k,night){
+  if(!k)return;
+  const sil=lerpC('#8a9bb0','#10162e',night),sil2=lerpC('#9fb0c4','#141a34',night);
+  ctx.save();
+  if(k==='cami'){ctx.fillStyle=sil;const bx=268;ctx.beginPath();ctx.arc(bx+24,58,16,Math.PI,0);ctx.fill();ctx.fillRect(bx+6,58,36,40);
+    ctx.beginPath();ctx.arc(bx+10,64,7,Math.PI,0);ctx.arc(bx+38,64,7,Math.PI,0);ctx.fill();
+    [bx+2,bx+46].forEach(x=>{ctx.fillRect(x-1.6,14,3.2,84);ctx.beginPath();ctx.moveTo(x-1.6,14);ctx.lineTo(x,6);ctx.lineTo(x+1.6,14);ctx.fill();ctx.fillRect(x-2.6,34,5.2,1.6)});
+    ctx.fillRect(bx+23.4,36,1.2,6)}
+  else if(k==='kule'){ctx.fillStyle=sil;const x=22;ctx.fillRect(x-7,30,14,70);ctx.fillRect(x-8.5,28,17,3);ctx.beginPath();ctx.moveTo(x-8,28);ctx.lineTo(x,8);ctx.lineTo(x+8,28);ctx.fill();
+    ctx.fillStyle=lerpC('#4b5568','#0a0e20',night);for(let i=0;i<4;i++)ctx.fillRect(x-5+i*3,33,1.6,4)}
+  else if(k==='kopru'){ctx.strokeStyle=sil;ctx.fillStyle=sil;ctx.lineWidth=1;[262,312].forEach(x=>ctx.fillRect(x-1.5,22,3,76));
+    ctx.beginPath();ctx.moveTo(240,40);ctx.quadraticCurveTo(287,78,320,30);ctx.stroke();ctx.fillRect(240,70,80,2);
+    for(let x=266;x<310;x+=5){const y=22+((x-287)*(x-287))/48;ctx.beginPath();ctx.moveTo(x,Math.max(24,Math.min(70,y+20)));ctx.lineTo(x,70);ctx.stroke()}}
+  else if(k==='gokdelen'){[[262,18,14],[278,6,12],[292,24,16],[306,12,12],[4,22,14],[20,10,12]].forEach((b,i)=>{ctx.fillStyle=i%2?sil:sil2;ctx.fillRect(b[0],b[1],b[2],100);
+    if(night>0.3){ctx.fillStyle='rgba(255,220,140,'+(0.7*night)+')';for(let y=b[1]+4;y<96;y+=6)for(let x=b[0]+2;x<b[0]+b[2]-2;x+=4)if(((x*7+y*3+i)%5)<2)ctx.fillRect(x,y,1.6,2)}})}
+  else if(k==='tepe'){ctx.fillStyle=lerpC('#5f8a5a','#0d1a16',night);ctx.beginPath();ctx.moveTo(0,80);ctx.quadraticCurveTo(60,30,130,64);ctx.quadraticCurveTo(200,28,320,70);ctx.lineTo(320,100);ctx.lineTo(0,100);ctx.fill();
+    ctx.fillStyle=lerpC('#4a7448','#0a1512',night);for(let x=6;x<320;x+=11){const y=62+18*Math.sin(x/37);circ(ctx,x,y,4.2)}}
+  else if(k==='marti'){ctx.strokeStyle=lerpC('#ffffff','#9aa4c0',night);ctx.lineWidth=.9;ctx.lineCap='round';
+    for(let i=0;i<4;i++){const x=((world.t*(9+i*3)+i*83)%380)-30,y=14+i*7+Math.sin(world.t*1.6+i)*3,w=Math.sin(world.t*6+i*2)*1.6;
+      ctx.beginPath();ctx.moveTo(x-4,y-w);ctx.quadraticCurveTo(x-2,y-2,x,y);ctx.quadraticCurveTo(x+2,y-2,x+4,y-w);ctx.stroke()}}
+  else if(k==='kizkulesi'){ctx.fillStyle=lerpC('#6f93b6','#0f1a36',night);ctx.fillRect(250,86,70,14);ctx.fillStyle=sil;
+    ctx.fillRect(286,66,10,22);ctx.fillRect(282,82,18,6);ctx.beginPath();ctx.moveTo(285,66);ctx.lineTo(291,52);ctx.lineTo(297,66);ctx.fill();ctx.fillRect(290.4,46,1.2,6)}
+  else if(k==='vapur'){const x=((world.t*7)%420)-50;ctx.fillStyle=lerpC('#6f93b6','#0f1a36',night);ctx.fillRect(0,88,320,12);
+    ctx.fillStyle=lerpC('#f4f1e8','#3a3f55',night);ctx.fillRect(x-16,80,32,7);ctx.fillStyle=lerpC('#2b2d34','#090b14',night);ctx.fillRect(x-18,86,36,3);
+    ctx.fillStyle=lerpC('#e9d96f','#5a5228',night);ctx.fillRect(x-2,72,4,8);ctx.fillStyle='rgba(200,200,205,'+(0.5*(1-night*0.6))+')';
+    for(let i=0;i<3;i++)circ(ctx,x+i*4-Math.sin(world.t+i),66-i*5,2.4+i)}
+  else if(k==='rezidans'){[[264,10,18],[284,0,16],[302,16,18],[2,14,16],[20,4,14]].forEach((b,i)=>{ctx.fillStyle=i%2?sil2:sil;ctx.fillRect(b[0],b[1],b[2],100);
+    for(let y=b[1]+5;y<96;y+=5)for(let x=b[0]+2;x<b[0]+b[2]-1;x+=3){if(((x*5+y*11+i)%7)<3){ctx.fillStyle=night>0.3?'rgba(255,226,150,'+(0.85*night)+')':'rgba(220,235,250,.35)';ctx.fillRect(x,y,1.4,2)}}})}
+  else if(k==='deniz'){ctx.fillStyle=lerpC('#6f93b6','#0f1a36',night);ctx.fillRect(250,90,70,10);const x=292;
+    ctx.fillStyle=lerpC('#f4f1e8','#3c4058',night);ctx.beginPath();ctx.moveTo(x-5,92);ctx.lineTo(x-3,40);ctx.lineTo(x+3,40);ctx.lineTo(x+5,92);ctx.fill();
+    ctx.fillStyle=lerpC('#c0392b','#3a1416',night);[52,68,84].forEach(y=>ctx.fillRect(x-4.4+(y-40)*0.02,y,8.8-(y-40)*0.04,5));
+    ctx.fillStyle='#2b2d34';ctx.fillRect(x-4,34,8,6);ctx.fillStyle=night>0.3?'#fff2b0':'#e9d96f';ctx.fillRect(x-2.5,35.5,5,3)}
+  ctx.restore();
+}
+function cosDuvar(ctx,k,fx,fw,top){
+  if(!k)return;const h=48-top;ctx.save();ctx.beginPath();ctx.rect(fx,top,fw,h);ctx.clip();
+  if(k==='cini'||k==='cini2'){const b=k==='cini'?'#1f4e9a':'#159a9c',a=k==='cini'?'#f4f1e8':'#e9f7f6';ctx.fillStyle=a;ctx.fillRect(fx,40,fw,8);
+    for(let x=fx;x<fx+fw;x+=8){ctx.fillStyle=b;ctx.fillRect(x+.5,40.5,7,7);ctx.fillStyle=a;circ(ctx,x+4,44,1.6);ctx.fillStyle=k==='cini'?'#c0392b':'#1f4e9a';circ(ctx,x+4,44,.7)}
+    ctx.fillStyle=b;ctx.fillRect(fx,top,fw,1.6)}
+  else if(k==='tugla'){ctx.fillStyle='#9b4a32';ctx.fillRect(fx,top,fw,h);ctx.strokeStyle='rgba(235,210,190,.45)';ctx.lineWidth=.4;
+    for(let y=top;y<48;y+=4){ctx.beginPath();ctx.moveTo(fx,y);ctx.lineTo(fx+fw,y);ctx.stroke();const o=((y-top)/4)%2?5:0;for(let x=fx+o;x<fx+fw;x+=10){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+4);ctx.stroke()}}}
+  else if(k==='cizgi'){for(let x=fx,i=0;x<fx+fw;x+=7,i++){ctx.fillStyle=i%2?'#f2f2f0':'#1d1d20';ctx.fillRect(x,top,7,h)}}
+  else if(k==='cam'){const g=ctx.createLinearGradient(fx,top,fx+fw,48);g.addColorStop(0,'#4f7ea8');g.addColorStop(.5,'#8fb9da');g.addColorStop(1,'#3f6890');ctx.fillStyle=g;ctx.fillRect(fx,top,fw,h);
+    ctx.strokeStyle='rgba(20,40,60,.55)';ctx.lineWidth=.6;for(let x=fx;x<fx+fw;x+=14){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,48);ctx.stroke()}ctx.beginPath();ctx.moveTo(fx,31);ctx.lineTo(fx+fw,31);ctx.stroke()}
+  else if(k==='ahsap'){ctx.fillStyle='#8a5a34';ctx.fillRect(fx,top,fw,h);ctx.strokeStyle='rgba(50,28,12,.45)';ctx.lineWidth=.5;for(let y=top+3;y<48;y+=3.5){ctx.beginPath();ctx.moveTo(fx,y);ctx.lineTo(fx+fw,y);ctx.stroke()}
+    ctx.fillStyle='#f1ead8';ctx.fillRect(fx,top,fw,1.4);ctx.fillRect(fx,46.6,fw,1.4)}
+  else if(k==='mermer'){ctx.fillStyle='#ece7dd';ctx.fillRect(fx,top,fw,h);ctx.strokeStyle='rgba(120,110,100,.35)';ctx.lineWidth=.5;
+    for(let i=0;i<9;i++){const x=fx+i*24+5;ctx.beginPath();ctx.moveTo(x,top);ctx.quadraticCurveTo(x+8,top+12,x+3,48);ctx.stroke()}}
+  else if(k==='grafiti'){const C=['#ff5d8f','#ffd166','#06d6a0','#4cc9f0','#9b5de5'];ctx.fillStyle='#2b2d42';ctx.fillRect(fx,top,fw,h);
+    for(let i=0;i<14;i++){ctx.fillStyle=C[i%5];ctx.beginPath();ctx.ellipse(fx+8+i*14,top+8+((i*37)%22),7,4+(i%3),i*.6,0,Math.PI*2);ctx.fill()}
+    ctx.strokeStyle='#fff';ctx.lineWidth=.8;ctx.beginPath();for(let x=fx;x<fx+fw;x+=6)ctx.lineTo(x,top+28+Math.sin(x/7)*3);ctx.stroke()}
+  else if(k==='panel'){for(let x=fx,i=0;x<fx+fw;x+=12,i++){ctx.fillStyle=i%2?'#a9b0b8':'#c3c9cf';ctx.fillRect(x,top,12,h)}ctx.fillStyle='rgba(0,0,0,.18)';for(let x=fx;x<fx+fw;x+=12)ctx.fillRect(x,top,.6,h)}
+  else if(k==='halat'){ctx.fillStyle='#6d4a2e';ctx.fillRect(fx,top,fw,h);ctx.strokeStyle='rgba(30,18,8,.5)';ctx.lineWidth=.5;for(let y=top+4;y<48;y+=4.5){ctx.beginPath();ctx.moveTo(fx,y);ctx.lineTo(fx+fw,y);ctx.stroke()}
+    ctx.strokeStyle='#d9c08a';ctx.lineWidth=1.4;ctx.setLineDash([2,1.2]);ctx.beginPath();ctx.moveTo(fx,top+1.5);ctx.lineTo(fx+fw,top+1.5);ctx.moveTo(fx,46.5);ctx.lineTo(fx+fw,46.5);ctx.stroke();ctx.setLineDash([])}
+  ctx.restore();
+}
+function cosUst(ctx,k,night){
+  if(!k)return;ctx.save();
+  if(k==='hat'){ctx.fillStyle='#0f3d2e';rr(ctx,113,22,26,14,2);ctx.fill();ctx.strokeStyle='#d4af5a';ctx.lineWidth=.9;ctx.stroke();
+    ctx.strokeStyle='#e9d08a';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(117,31);ctx.quadraticCurveTo(122,24,126,31);ctx.quadraticCurveTo(130,26,135,30);ctx.stroke();
+    [170,194].forEach(x=>{ctx.fillStyle='#2a2a2a';ctx.fillRect(x-.5,22,1,4);ctx.fillStyle='#b87333';ctx.beginPath();ctx.moveTo(x-3,26);ctx.lineTo(x+3,26);ctx.lineTo(x+2,34);ctx.lineTo(x-2,34);ctx.fill();ctx.fillStyle=night>0.3?'#ffd36b':'#f3d9a0';ctx.fillRect(x-1.3,27.5,2.6,4.5)})}
+  else if(k==='balkon'){[86,142,198].forEach(x=>{ctx.fillStyle='#1c1c20';ctx.fillRect(x-3,40,30,1.4);ctx.fillRect(x-3,46,30,1);ctx.strokeStyle='#1c1c20';ctx.lineWidth=.6;
+    for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(x-3+i*3,41);ctx.lineTo(x-3+i*3,46);ctx.stroke()}ctx.beginPath();for(let i=0;i<5;i++){ctx.arc(x+3+i*6,43.5,1.6,0,Math.PI*2)}ctx.stroke()})}
+  else if(k==='flama'){ctx.strokeStyle='#333';ctx.lineWidth=.4;ctx.beginPath();ctx.moveTo(60,9);ctx.quadraticCurveTo(160,15,260,9);ctx.stroke();
+    for(let x=64,i=0;x<=256;x+=8,i++){const y=9+6*(1-Math.pow((x-160)/100,2))*0.5+Math.sin(world.t*3+i)*.4;ctx.fillStyle=i%2?'#f4f4f2':'#18181b';ctx.beginPath();ctx.moveTo(x-2.6,y);ctx.lineTo(x+2.6,y);ctx.lineTo(x,y+5);ctx.fill()}}
+  else if(k==='led'){ctx.fillStyle='#0b0d12';rr(ctx,112,19,28,18,1.5);ctx.fill();ctx.strokeStyle='#3a3f4a';ctx.lineWidth=.6;ctx.stroke();
+    ctx.save();ctx.beginPath();ctx.rect(113.5,21,25,14);ctx.clip();const t=tx('SICAK ÇORBA · ','HOT SOUP · ');ctx.font='800 6px Inter, system-ui, sans-serif';ctx.textBaseline='middle';
+    const w=ctx.measureText(t).width,x=139-((world.t*14)%(w+26));ctx.fillStyle='#ff9f43';ctx.fillText(t+t,x,28.4);ctx.restore()}
+  else if(k==='ag'){ctx.strokeStyle='rgba(60,60,55,.85)';ctx.lineWidth=.45;for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(226+i*5,16);ctx.quadraticCurveTo(229+i*5,32,228+i*4,46);ctx.stroke()}
+    for(let y=20;y<46;y+=5){ctx.beginPath();ctx.moveTo(226,y);ctx.quadraticCurveTo(240,y+3,256,y);ctx.stroke()}['#ff6b35','#ffd166','#ff6b35'].forEach((c,i)=>{ctx.fillStyle=c;circ(ctx,232+i*9,44-i*2,2)})}
+  else if(k==='saat'){ctx.fillStyle='#2b2b30';circ(ctx,126,30,9);ctx.fillStyle='#f4efe2';circ(ctx,126,30,7.4);ctx.strokeStyle='#2b2b30';ctx.lineWidth=.9;
+    const tm=sceneTime(),hh=(tm/60)%12,mm=tm%60;ctx.beginPath();ctx.moveTo(126,30);ctx.lineTo(126+3.6*Math.sin(hh/12*Math.PI*2),30-3.6*Math.cos(hh/12*Math.PI*2));ctx.moveTo(126,30);ctx.lineTo(126+5.6*Math.sin(mm/60*Math.PI*2),30-5.6*Math.cos(mm/60*Math.PI*2));ctx.stroke()}
+  else if(k==='cumba'){ctx.fillStyle='#7a4e2c';ctx.fillRect(136,16,40,30);ctx.fillStyle='#5e3a1f';ctx.fillRect(134,14,44,3);ctx.fillRect(136,45,40,3);
+    ctx.fillStyle='#3a4660';[140,154,166].forEach(x=>ctx.fillRect(x,21,8,18));ctx.fillStyle=night>0.4?'rgba(243,199,122,'+(0.8*night)+')':'rgba(255,255,255,.12)';[140,154,166].forEach(x=>ctx.fillRect(x+1,22,2,16));
+    ctx.fillStyle='#5e3a1f';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(138+i*11,48);ctx.lineTo(141+i*11,54);ctx.lineTo(144+i*11,48);ctx.fill()}}
+  else if(k==='plak'){[[119,24],[131,31],[175,24],[187,31]].forEach((p,i)=>{ctx.fillStyle='#111';circ(ctx,p[0],p[1],5.2);ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=.3;ctx.beginPath();ctx.arc(p[0],p[1],3.6,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=['#e63946','#ffd166','#06d6a0','#4cc9f0'][i];circ(ctx,p[0],p[1],1.6)})}
+  else if(k==='teras'){ctx.strokeStyle='#3a3d45';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(60,8);ctx.lineTo(260,8);ctx.stroke();for(let x=62;x<=258;x+=6){ctx.beginPath();ctx.moveTo(x,8);ctx.lineTo(x,12);ctx.stroke()}
+    for(let x=66;x<256;x+=10){ctx.fillStyle='#3f8a4a';circ(ctx,x,9,3.4);ctx.fillStyle='#57a35f';circ(ctx,x+3,8,2.4)}}
+  else if(k==='dumen'){const cx=240,cy=30,a=world.t*.2;ctx.strokeStyle='#7a4e2c';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(cx,cy,8,0,Math.PI*2);ctx.stroke();ctx.lineWidth=1;
+    for(let i=0;i<8;i++){const q=a+i*Math.PI/4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+11*Math.cos(q),cy+11*Math.sin(q));ctx.stroke()}ctx.fillStyle='#5e3a1f';circ(ctx,cx,cy,2.2);
+    ctx.strokeStyle='#e85d3a';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(126,30,6,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#fff';ctx.setLineDash([2.4,2.4]);ctx.beginPath();ctx.arc(126,30,6,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+  ctx.restore();
+}
+function cosObje(ctx,k,night){
+  if(!k)return;const b=SIDEW_Y+16,x=282;ctx.save();
+  if(k==='sebil'){ctx.fillStyle='#e6e0d2';ctx.fillRect(x-10,b-16,20,16);ctx.beginPath();ctx.arc(x,b-16,10,Math.PI,0);ctx.fill();ctx.fillStyle='#bdb4a0';ctx.fillRect(x-11,b-2,22,2);ctx.fillRect(x-11,b-17,22,1.6);
+    ctx.fillStyle='#8aa9c8';ctx.fillRect(x-4,b-12,8,7);ctx.fillStyle='#c9a24a';ctx.fillRect(x-.6,b-12,1.2,3);ctx.fillStyle='rgba(140,190,230,.9)';ctx.fillRect(x-.3,b-9,.6,3+Math.sin(world.t*8))}
+  else if(k==='kedi'){[[x-8,0,'#e08a3c'],[x+6,1,'#2d2d30']].forEach((c,i)=>{const cx=c[0],y=b-2;ctx.fillStyle=c[2];ctx.beginPath();ctx.ellipse(cx,y-2.4,4.2,2.6,0,0,Math.PI*2);ctx.fill();circ(ctx,cx+(i?-3.6:3.6),y-5,2.1);
+    ctx.beginPath();const ex=cx+(i?-3.6:3.6);ctx.moveTo(ex-1.8,y-6.2);ctx.lineTo(ex-1.2,y-8.4);ctx.lineTo(ex-.2,y-6.8);ctx.moveTo(ex+1.8,y-6.2);ctx.lineTo(ex+1.2,y-8.4);ctx.lineTo(ex+.2,y-6.8);ctx.fill();
+    ctx.strokeStyle=c[2];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx+(i?3.6:-3.6),y-2);ctx.quadraticCurveTo(cx+(i?7:-7),y-4-Math.sin(world.t*2+i)*2,cx+(i?6:-6),y-8);ctx.stroke()})}
+  else if(k==='simit'){ctx.fillStyle='#c0392b';ctx.fillRect(x-11,b-14,22,9);ctx.fillStyle='#f4efe2';ctx.fillRect(x-11,b-16,22,2);ctx.fillStyle='#9aa4b0';ctx.fillRect(x-12,b-22,24,1.2);ctx.fillRect(x-11,b-22,1,8);ctx.fillRect(x+10,b-22,1,8);
+    ctx.strokeStyle='#c98a3a';ctx.lineWidth=1.3;[-6,0,6].forEach(o=>{ctx.beginPath();ctx.arc(x+o,b-18.5,2,0,Math.PI*2);ctx.stroke()});ctx.fillStyle='#222';circ(ctx,x-7,b-3,2.2);circ(ctx,x+7,b-3,2.2)}
+  else if(k==='heykel'){ctx.fillStyle='#55585f';ctx.fillRect(x-6,b-4,12,4);const g=ctx.createLinearGradient(x-8,b-26,x+8,b-4);g.addColorStop(0,'#e6e9ee');g.addColorStop(1,'#7d838d');ctx.fillStyle=g;
+    ctx.beginPath();ctx.moveTo(x-2,b-4);ctx.bezierCurveTo(x-10,b-14,x+10,b-18,x-1,b-27);ctx.bezierCurveTo(x+8,b-20,x-4,b-12,x+3,b-4);ctx.fill()}
+  else if(k==='kayik'){ctx.fillStyle='#2c6e9b';ctx.beginPath();ctx.moveTo(x-14,b-8);ctx.lineTo(x+14,b-8);ctx.lineTo(x+10,b-1);ctx.lineTo(x-10,b-1);ctx.fill();ctx.fillStyle='#f4efe2';ctx.fillRect(x-14,b-9,28,1.4);
+    ['#ff7aa2','#ffd166','#f4f1de','#e76f51','#9b5de5'].forEach((c,i)=>{ctx.fillStyle='#3f8a4a';circ(ctx,x-9+i*4.5,b-11,2.4);ctx.fillStyle=c;circ(ctx,x-9+i*4.5,b-12,1.2)})}
+  else if(k==='cicekci'){ctx.fillStyle='#6b4a2b';ctx.fillRect(x-13,b-8,26,8);ctx.fillStyle='#4e341d';ctx.fillRect(x-13,b-9,26,1.4);
+    for(let i=0;i<6;i++){ctx.fillStyle='#3f8a4a';ctx.fillRect(x-11+i*4.4,b-15,.8,6);ctx.fillStyle=['#ff7aa2','#ffd166','#f4f1de','#e76f51','#9b5de5','#ff5d8f'][i];circ(ctx,x-10.6+i*4.4,b-15.5,2)}}
+  else if(k==='fener'){ctx.fillStyle='#2a2b30';ctx.fillRect(x-1,b-30,2,30);ctx.fillRect(x-4,b-2,8,2);ctx.beginPath();ctx.moveTo(x-4,b-30);ctx.lineTo(x+4,b-30);ctx.lineTo(x+3,b-37);ctx.lineTo(x-3,b-37);ctx.fill();
+    ctx.fillStyle=night>0.3?'#ffd36b':'#e9e2c8';ctx.fillRect(x-2.4,b-36,4.8,5)}
+  else if(k==='boga'){ctx.fillStyle='#6b5a3f';ctx.fillRect(x-12,b-3,24,3);const g=ctx.createLinearGradient(x-12,b-20,x+12,b-3);g.addColorStop(0,'#a67c46');g.addColorStop(1,'#5e4426');ctx.fillStyle=g;
+    ctx.beginPath();ctx.ellipse(x,b-11,10,5,-.12,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(x-10,b-14,3.6,3,-.4,0,Math.PI*2);ctx.fill();
+    ctx.fillRect(x-8,b-8,2,5);ctx.fillRect(x-3,b-8,2,5);ctx.fillRect(x+3,b-8,2,5);ctx.fillRect(x+7,b-8,2,5);ctx.strokeStyle='#e9d08a';ctx.lineWidth=.9;
+    ctx.beginPath();ctx.moveTo(x-11,b-16);ctx.quadraticCurveTo(x-13,b-21,x-9,b-21);ctx.moveTo(x-9.5,b-16.5);ctx.quadraticCurveTo(x-7,b-20,x-5,b-19);ctx.stroke()}
+  else if(k==='scooter'){[[x-9,'#2bb673'],[x+5,'#2bb673'],[x+18,'#4cc9f0']].forEach(s=>{const sx=s[0];ctx.strokeStyle='#2a2b30';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx-4,b-2);ctx.lineTo(sx+4,b-2);ctx.lineTo(sx+4,b-14);ctx.lineTo(sx+1,b-14);ctx.stroke();
+    ctx.fillStyle=s[1];ctx.fillRect(sx-3,b-4,7,1.6);ctx.fillStyle='#111';circ(ctx,sx-4,b-1.4,1.4);circ(ctx,sx+4,b-1.4,1.4)})}
+  else if(k==='capa'){ctx.strokeStyle='#2f3a45';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,b-26);ctx.lineTo(x,b-3);ctx.moveTo(x-6,b-21);ctx.lineTo(x+6,b-21);ctx.stroke();
+    ctx.beginPath();ctx.arc(x,b-12,9,0.15*Math.PI,0.85*Math.PI);ctx.stroke();ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,b-28,2.4,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#2f3a45';[[x+8.6,b-9.4],[x-8.6,b-9.4]].forEach(p=>{ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]+(p[0]>x?2:-2),p[1]-4);ctx.lineTo(p[0]+(p[0]>x?-1:1),p[1]-2);ctx.fill()})}
+  ctx.restore();
+}
+/* gece ışıkları (karanlık katmanının üstüne) */
+function cosGlow(ctx,cs,night){
+  if(night<0.05)return;
+  if(cs.ust==='led'){ctx.fillStyle='rgba(255,159,67,'+(0.18*night)+')';ctx.fillRect(108,15,36,26)}
+  if(cs.obje==='fener'){const g=ctx.createRadialGradient(282,SIDEW_Y-18,0,282,SIDEW_Y-16,26);g.addColorStop(0,'rgba(255,214,140,'+(0.6*night)+')');g.addColorStop(1,'rgba(255,214,140,0)');ctx.fillStyle=g;ctx.fillRect(256,SIDEW_Y-44,52,52)}
+  if(cs.ust==='hat')[170,194].forEach(x=>{const g=ctx.createRadialGradient(x,30,0,x,30,10);g.addColorStop(0,'rgba(255,214,140,'+(0.55*night)+')');g.addColorStop(1,'rgba(255,214,140,0)');ctx.fillStyle=g;ctx.fillRect(x-10,20,20,20)});
+  if(cs.arka==='deniz'){const a=world.t*1.2,x=292,y=37;ctx.save();ctx.globalAlpha=0.35*night;ctx.fillStyle='#fff6c8';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+60*Math.cos(a),y+10*Math.sin(a)-6);ctx.lineTo(x+60*Math.cos(a),y+10*Math.sin(a)+6);ctx.fill();ctx.restore()}
 }
 
 /* ================= YERLEŞİM ================= */
@@ -5764,14 +6297,16 @@ function frame(ts){
   if(!G)return;
   sizeTimer+=dt;if(needSize||sizeTimer>1){sizeTimer=0;needSize=false;fit();['#sc0','#sc1','#sc2','#sc3'].forEach(s=>sizeCanvas($(s)))}
   const frozen=ready&&G.phase==='open'&&R&&!R.run&&!R.zr&&$('#naming').hidden;
-  sceneUpdate(frozen?0:dt);
+  // arkadaş ziyareti açıkken onun sokağı her karede canlı çizilir; arkadaki kendi sahnemiz çizilmez
+  const vis=ready&&modalOpen&&drawV?$('#scv'):null;
+  sceneUpdate(frozen&&!vis?0:dt);
   if(!ready){drawScene($('#sc0'));return}
   if(G.tut&&!G.tut.done)tutTick();
   if(!$('#naming').hidden){drawScene($('#sc3'));return}
+  if(vis){if(!vis._sized||sizeTimer===0){sizeCanvas(vis);vis._sized=1}drawScene(vis);return}
   const idle=frozen||(modalOpen&&!(G.tut&&!G.tut.done));
   if(idle&&ts-lastDraw<250)return;lastDraw=ts;
   if(view==='tezgah')drawScene($('#sc1'));else if(view==='dukkan')drawScene($('#sc2'));
-  if(modalOpen&&drawV){const sv=$('#scv');if(sv){sizeCanvas(sv);drawScene(sv)}}
   sayUpdate();
 }
 
@@ -5850,6 +6385,7 @@ function bind(){
     serveAct(b);
   });
   $('#stage').addEventListener('click',e=>{
+    {const zv=e.target.closest('[data-zv]');if(zv&&!modalOpen){zOpen(parseInt(zv.getAttribute('data-zv'),10));return}}
     const g=e.target.closest('[data-go]');if(g){goTo(g.getAttribute('data-go'));return}
     const sg=e.target.closest('[data-seg]');if(sg){ui.sub[sg.getAttribute('data-seg')]=sg.getAttribute('data-val');renderView();return}
   });
@@ -5874,6 +6410,7 @@ function bind(){
   });
   $('#v-dukkan').addEventListener('click',e=>{
     const x=e.target.closest('[data-ext]');if(x&&!x.disabled){buyExt(x.getAttribute('data-ext'));return}
+    const cz=e.target.closest('[data-cos]');if(cz&&!cz.disabled){const v=cz.getAttribute('data-cos');if(v.slice(0,2)==='b:')cosBuy(v.slice(2));else if(v.slice(0,2)==='t:')cosToggle(v.slice(2));return}
     const b=e.target.closest('[data-upg]');if(b&&!b.disabled){upgrade(b.getAttribute('data-upg'));return}
     const rc=e.target.closest('[data-recipe]');if(rc&&!rc.disabled){learnRecipe(rc.getAttribute('data-recipe'));return}
     const ad=e.target.closest('[data-ad]');if(ad&&!ad.disabled){const q=ad.getAttribute('data-ad').split(':');buyAd(q[0],parseInt(q[1],10));return}
@@ -5911,7 +6448,8 @@ function bind(){
   });
   $('#v-banka').addEventListener('click',e=>{
     const r=e.target.closest('[data-rate]');if(r&&!r.disabled){const p=r.getAttribute('data-rate').split(':');ui.bank.b=p[0];ui.bank.t=parseInt(p[1],10);renderBank();return}
-    const a=e.target.closest('[data-amt]');if(a){ui.bank.amt=clamp(ui.bank.amt+parseInt(a.getAttribute('data-amt'),10),5000,Math.max(5000,creditLimit()));renderBank();return}
+    const a=e.target.closest('[data-amt]');if(a){const lim=Math.max(5000,creditLimit()),st=loanStep(),d=parseInt(a.getAttribute('data-amt'),10)||0;ui.bank.amt=clamp(Math.round((ui.bank.amt+d*st)/st)*st,5000,lim);if(d>0&&ui.bank.amt+st>lim&&ui.bank.amt<lim&&ui.bank.amt>=lim-st)ui.bank.amt=lim;renderBank();return}
+    const ap=e.target.closest('[data-amtp]');if(ap){const lim=Math.max(5000,creditLimit()),p=parseInt(ap.getAttribute('data-amtp'),10)||0;ui.bank.amt=p>=100?lim:clamp(niceRound(lim*p/100),5000,lim);renderBank();return}
     const l=e.target.closest('[data-loan]');if(l&&!l.disabled){takeLoan();return}
     const o=e.target.closest('[data-payoff]');if(o)payoffLoan(o.getAttribute('data-payoff'));
   });
@@ -5941,7 +6479,7 @@ function bind(){
   window.addEventListener('hashchange',()=>{readHash();savePending()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(NET_ON&&Date.now()-NET.last>8000)netCycle('poll');setTimeout(nativeCheck,1500);siteVerCheck(true)});
   setInterval(()=>{netTick();savePending()},2500);
-  document.addEventListener('visibilitychange',()=>bgChange(document.hidden));
+  document.addEventListener('visibilitychange',()=>{bgChange(document.hidden);nativeNotifSync()});
   window.addEventListener('pagehide',()=>saveGame(false));
 }
 const AWAY_RETURN=3*60000;
@@ -6025,6 +6563,13 @@ const WN_ICON={
 };
 /* sürüm sürüm notlar: oyuncunun görmediği sürümlerin hepsi birlikte gösterilir (en yenisi üstte) */
 const WN=[
+  {v:'5.7.0',items:()=>[
+    ['screen',tx('Semtine özel dükkan görünümleri','Shop looks for every district'),tx('Dükkanım › Özelleştir sekmesinden her şubeye o semtin ruhunu taşıyan cephe süsleri, tabelalar, kapı önü objeleri ve arka plan manzaraları alabilirsin. Fatih\'te çini ve sebil, Kadıköy\'de boğa heykeli, Tuzla\'da çapa… Arkadaşların dükkanını ziyaret edince görür.','Under My shop › Customize, buy facade decor, signs, doorstep pieces and backdrops that carry each district\'s spirit for every branch. Tiles and a fountain in Fatih, the bull statue in Kadıköy, an anchor in Tuzla… Friends see them when they visit.')],
+    ['econ',tx('Z raporları ve vergi denetimi','Z reports and tax audits'),tx('Rapor › Z raporları sekmesinde her günün raporu, sen yokken müdürün çalıştığı günler dahil saklanır. Ayda bir vergi memuru gelir, raporları inceler ve götürür; onunla konuşup nasıl karşılayacağını sen seçersin.','Every day\'s report is kept under Report › Z reports, including days your manager ran while you were away. Once a month a tax inspector comes, checks the reports and takes them away; you choose how to talk to him.')],
+    ['econ',tx('Büyük paralar kısaltılır','Big amounts are shortened'),tx('Kasan ve sıralamadaki servetler 1,25 Mn, 3,4 Mr, 2 Tn, Ktn, Knt diye okunur.','Your cash and leaderboard worth read as 1.25M, 3.4B, 2T, Qa, Qi.')],
+    ['econ',tx('Kredi limiti kasanla büyür','Credit limit grows with your cash'),tx('Bankanın sana vereceği kredi artık kasandaki para ve kredi puanınla birlikte artar; tutarı yüzde düğmeleriyle hızlıca seçebilirsin.','The loan the bank offers now grows with your cash and credit score; pick the amount quickly with the percent buttons.')],
+    ['away',tx('Kasiyer hataları ve kaçan müşteriler','Cashier mistakes and runaway customers'),tx('Az yıldızlı kasiyerler bazen yanlış hesap yapar; 5 yıldızda hata sıfırlanır. Hesabı ödemeden kaçmaya çalışan müşterileri yine yakalayabilirsin.','Low-star cashiers sometimes get the bill wrong; at 5 stars mistakes stop. You can catch customers who try to leave without paying again.')],
+    ['gift',tx('Bildirimler','Notifications'),IS_NATIVE?tx('Arkadaşlık isteği ya da hediye gelince haber verilir. Uygulama kapalıyken de bildirim gelir; 5 saattir uğramazsan personelin seni merak eder. Ayarlar\'dan kapatabilirsin.','You\'re told when a friend request or gift arrives, even when the app is closed; if you stay away 5 hours your staff start to miss you. Turn it off in Settings.'):tx('Arkadaşlık isteği ya da hediye gelince ekranın üstünde haber verilir. Arkadaş dükkanı ziyareti de artık akıcı.','A banner tells you when a friend request or gift arrives. Visiting a friend\'s shop is smooth now too.')]]},
   {v:'5.6.2',items:()=>IS_ANDROID?[
     ['screen',tx('Oyun tüm ekranı kaplıyor','The game fills the whole screen'),tx('Çentik yanındaki boşluk kalktı; oyun ekranın tamamına yayılıyor. İstersen Ayarlar › Çentik tarafı\'ndan eski haline döndürebilirsin.','The gap beside the notch is gone; the game spreads across the whole screen. You can switch back in Settings › Notch side.')]]:[]},
   {v:'5.6.1',items:()=>(IS_NATIVE?[
@@ -6078,6 +6623,7 @@ function afterLoad(opts){
   const tutOn=G.named&&!G.tut.done;
   tabClaim();
   setTimeout(nativeCheck,4000);   // uygulama güncellemesi: açık pencere/eğitim bitince sorar
+  setTimeout(()=>{nativeNotifSync();if(!natPending())ntfAsk()},9000);
   // önce güncelleme notları (güncellemeden sonraki ilk girişte bir kez), sonra sen yokken ekranı
   const awayFn=G.named&&since>0&&!tutOn&&!(opts&&opts.quiet&&Date.now()-since<60000)?awayScreen(since,true):null;
   if(G.named&&!tutOn&&G.seenVer!==APP_VERSION){if(wnNew().length)openModal(whatsNewHTML,true,false,'wn');else G.seenVer=APP_VERSION}
@@ -6166,7 +6712,7 @@ function start(hot){
   const np=nativeRead();
   Promise.race([cp,new Promise(r=>setTimeout(r,2500))]).then(()=>np).then(n=>{natSv=n;finish()},()=>finish());
 }
-window.__corbaci={get G(){return G},get R(){return R},get ready(){return ready},step:()=>stepMinute(),spawn:()=>spawn(),remote:(k,a)=>spawnRemote(k,a),sync:()=>{syncQueue();refreshTop()},save:()=>saveGame(false),next:()=>nextDay(),fit:()=>{lastFit='';fit()},insp:()=>runInspection(),setDate:f=>{todayFn=f},login:()=>loginCheck(),away:s=>awayScreen(s),name:v=>{nameVal=v;renderName()},type:k=>typeKey(k),ok:()=>confirmName(),ui,bubble:t=>sceneBubble(t),hire:id=>hireApp(id),t:{rivalsDaily:()=>rivalsDaily(),dash:(id,seen)=>{const c=findC(id);if(c)dashAttempt(c,seen)},canDash:id=>canDash(findC(id)),netWorth:()=>netWorth(),nameBad:n=>nameBad(n),branchEst:(id)=>{const b=G.branches.find(x=>x.id===id);return b?branchEst(b.id,b.lvl,1,b):null},LB:()=>LB,errP:st=>errP(st),shares:()=>shares(),awayRun:m=>awayRun(m),econDaily:q=>econDaily(q),econ:()=>econ(),market:a=>marketUpdate(a),lbDoc:()=>lbDoc(),lbV:v=>lbV(v),lbG:g=>lbG(g),giftScan:()=>giftScan(),visit:id=>openVisit(id),drawV:()=>drawV,dayKey:()=>dayKey(),startFresh:n=>startFresh(n),zCust:r=>zCust(r),NET:()=>NET,netCycle:f=>netCycle(f),saveCode:()=>saveCode(),parseSaveCode:t=>parseSaveCode(t),NET_ON:()=>NET_ON,openSettings:()=>{hideModal(true);openModal(settingsHTML,true,false,'wide')},netAddByCode:c=>netAddByCode(c),hide:()=>hideModal(true)},audio:()=>({ctx:snd.ctx?snd.ctx.state:'none',mus:mus.on,pos:mus.pos,loop:mus.loop,bufs:!!mus.bufs})};
+window.__corbaci={get G(){return G},get R(){return R},get ready(){return ready},step:()=>stepMinute(),spawn:()=>spawn(),remote:(k,a)=>spawnRemote(k,a),sync:()=>{syncQueue();refreshTop()},save:()=>saveGame(false),next:()=>nextDay(),fit:()=>{lastFit='';fit()},insp:()=>runInspection(),setDate:f=>{todayFn=f},login:()=>loginCheck(),away:s=>awayScreen(s),name:v=>{nameVal=v;renderName()},type:k=>typeKey(k),ok:()=>confirmName(),ui,bubble:t=>sceneBubble(t),hire:id=>hireApp(id),t:{rivalsDaily:()=>rivalsDaily(),dash:(id,seen)=>{const c=findC(id);if(c)dashAttempt(c,seen)},canDash:id=>canDash(findC(id)),netWorth:()=>netWorth(),nameBad:n=>nameBad(n),branchEst:(id)=>{const b=G.branches.find(x=>x.id===id);return b?branchEst(b.id,b.lvl,1,b):null},LB:()=>LB,errP:st=>errP(st),shares:()=>shares(),awayRun:m=>awayRun(m),econDaily:q=>econDaily(q),econ:()=>econ(),market:a=>marketUpdate(a),lbDoc:()=>lbDoc(),lbV:v=>lbV(v),lbG:g=>lbG(g),giftScan:()=>giftScan(),visit:id=>openVisit(id),drawV:()=>drawV,dayKey:()=>dayKey(),startFresh:n=>startFresh(n),zCust:r=>zCust(r),NET:()=>NET,netCycle:f=>netCycle(f),saveCode:()=>saveCode(),parseSaveCode:t=>parseSaveCode(t),NET_ON:()=>NET_ON,openSettings:()=>{hideModal(true);openModal(settingsHTML,true,false,'wide')},netAddByCode:c=>netAddByCode(c),hide:()=>hideModal(true),kmoney:n=>kmoney(n),moneyS:n=>moneyS(n),cos:()=>COS,cosBuy:id=>cosBuy(id),cosToggle:id=>cosToggle(id),cosSet:id=>cosSet(id),cosCost:c=>cosCost(c),taxDue:()=>taxDue(),taxStart:()=>taxStart(),taxChoose:k=>taxChoose(k),taxOk:()=>taxOk(),taxS:()=>taxS,zOpen:d=>zOpen(d),cashErrP:s=>cashErrP(s),creditLimit:()=>creditLimit(),loanStep:()=>loanStep(),notify:(t,k)=>notify(t,k),dashSeeP:c=>dashSeeP(c),endDay:s=>endDay(s)},audio:()=>({ctx:snd.ctx?snd.ctx.state:'none',mus:mus.on,pos:mus.pos,loop:mus.loop,bufs:!!mus.bufs})};
 try{
   const hot=window.claude&&window.claude.hot;
   if(hot&&typeof hot.ready==='function')hot.ready(start);else start((hot&&hot.data)||{});

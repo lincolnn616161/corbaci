@@ -451,6 +451,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        getSharedPreferences("ntf", MODE_PRIVATE).edit().putBoolean("fg", false).putLong("last", System.currentTimeMillis()).apply();
         js("window.__cbState&&window.__cbState(false)");
         if (web != null) web.onPause();
         super.onPause();
@@ -459,6 +460,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        // oyun açıkken uygulama dışı bildirim gönderilmez; açılınca eski bildirimler kalkar
+        getSharedPreferences("ntf", MODE_PRIVATE).edit().putBoolean("fg", true).putLong("last", System.currentTimeMillis()).putInt("remN", 0).apply();
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) nm.cancelAll();
+        } catch (Exception ignored) {
+        }
         if (web != null) {
             web.onResume();
             js("window.__cbState&&window.__cbState(true)");
@@ -636,6 +644,65 @@ public class MainActivity extends Activity {
     /* ---------- oyundan çağrılan yerel işlevler (window.CorbaciHost) ---------- */
 
     private class Host {
+        /** Bildirim ayarları: açık mı, arkadaş kutusunu okumak için kimlik, son oynanma zamanı, oyunun zaten gösterdikleri. */
+        @JavascriptInterface
+        public void nset(String json) {
+            try {
+                JSONObject o = new JSONObject(json);
+                android.content.SharedPreferences sp = getSharedPreferences("ntf", MODE_PRIVATE);
+                android.content.SharedPreferences.Editor e = sp.edit();
+                boolean on = o.optBoolean("on", true);
+                e.putBoolean("on", on).putString("uid", o.optString("uid", "")).putString("rt", o.optString("rt", ""))
+                        .putString("key", o.optString("key", "")).putString("proj", o.optString("proj", "")).putString("lang", o.optString("lang", "tr"));
+                long last = o.optLong("last", 0);
+                if (last > 0) e.putLong("last", last);
+                org.json.JSONArray seen = o.optJSONArray("seen");
+                if (seen != null) {
+                    org.json.JSONArray old = new org.json.JSONArray(sp.getString("seen", "[]"));
+                    java.util.LinkedHashSet<String> all = new java.util.LinkedHashSet<>();
+                    for (int i = 0; i < old.length(); i++) all.add(old.optString(i));
+                    for (int i = 0; i < seen.length(); i++) all.add(seen.optString(i));
+                    java.util.List<String> l = new java.util.ArrayList<>(all);
+                    while (l.size() > 200) l.remove(0);
+                    e.putString("seen", new org.json.JSONArray(l).toString());
+                }
+                e.apply();
+                if (on) NotifJob.schedule(MainActivity.this);
+                else NotifJob.cancel(MainActivity.this);
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public String nstate() {
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED) return "granted";
+                return getSharedPreferences("ntf", MODE_PRIVATE).getBoolean("asked", false) && !shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS) ? "denied" : "default";
+            }
+            return NotifJob.canPost(MainActivity.this) ? "granted" : "denied";
+        }
+
+        @JavascriptInterface
+        public void nperm() {
+            runOnUiThread(() -> {
+                try {
+                    if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                        android.content.SharedPreferences sp = getSharedPreferences("ntf", MODE_PRIVATE);
+                        if (sp.getBoolean("asked", false) && !shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS)) {
+                            // daha önce reddedildi: Android tekrar sormaz, uygulamanın bildirim ayarlarını aç
+                            Intent i = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName());
+                            startActivity(i);
+                        } else {
+                            sp.edit().putBoolean("asked", true).apply();
+                            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 77);
+                        }
+                    }
+                    NotifJob.channel(MainActivity.this);
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
         @JavascriptInterface
         public void exit() {
             runOnUiThread(MainActivity.this::finish);
