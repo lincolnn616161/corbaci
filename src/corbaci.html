@@ -587,6 +587,7 @@ button.zi:active{background:var(--panel3)}
 /* özelleştir */
 .cosr .xl span em{font-style:normal;color:var(--gold)}
 .cosr .btn{flex:none}
+.dk-r.cosl{overflow-y:auto;overscroll-behavior:contain}.dk-r.cosl .xr{flex:none;min-height:42px;padding:5px 8px}.dk-r.cosl .xl{min-width:0}.dk-r.cosl .aw-h{flex:none;margin:4px 2px 0}
 .lq{display:flex;align-items:center;gap:4px}.lq .sub2{flex:1;min-width:0}.lq .btn{flex:none;min-height:24px;padding:2px 9px;font-size:11px}.lq .btn.on{border-color:var(--gold-line);color:var(--gold);background:var(--gold-soft)}
 .sheet.dlg .txr:empty{display:none}.sheet.dlg .txb:has(.txr:empty){grid-template-columns:1fr}
 .np{display:flex;flex-direction:column;gap:8px;background:#f4efe2;color:#2a2318;border-radius:10px;padding:12px 16px;font-family:Georgia,'Times New Roman',serif}
@@ -627,8 +628,9 @@ button.zi:active{background:var(--panel3)}
 .tcups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tcup{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.tcup svg{width:38px;height:38px}.tcup b{font-size:12px;color:var(--gold)}.tcup span{font-size:9.5px;color:var(--muted);line-height:1.2}.tcup.no svg{filter:grayscale(1);opacity:.35}
 .slp{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted)}
 .sheet.lgres{max-width:460px}.slr{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.slr-a svg{width:84px;height:84px;filter:drop-shadow(0 4px 12px rgba(233,193,90,.35))}.slr h2{margin:0}.slr p{margin:0;font-size:13px}.slr .gs{color:var(--gold)}
+.shb{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}.shb>p{margin:0}.spc.sm .d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .shopg.soon{grid-template-columns:repeat(5,minmax(0,1fr))}.spc.sm{padding:8px;gap:4px}.spc.sm svg{width:40px;height:40px}.spc.sm b{font-size:11.5px}.spc.sm .d{font-size:10px;line-height:1.3}
-.aw-h.cosh{margin-top:6px}.adbox{display:grid;place-items:center;height:120px;border-radius:12px;background:#000;color:#fff;font-size:20px;font-weight:700;margin:6px 0}.btn.adb{border-color:var(--gold-line);color:var(--gold)}
+.aw-h.cosh{margin-top:6px}.adov{position:absolute;inset:0;z-index:200;display:grid;place-items:center;background:rgba(0,0,0,.72)}.adov-b{display:flex;flex-direction:column;gap:8px;width:min(420px,80%);padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--gold-line)}.adbox{display:grid;place-items:center;height:110px;border-radius:12px;background:#000;color:#fff;font-size:34px;font-weight:800}.btn.adb{border-color:var(--gold-line);color:var(--gold)}
 .upbar{height:12px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}.upbar i{display:block;height:100%;background:var(--gold);transition:width .3s}.upct{text-align:center;font-weight:800;color:var(--gold);margin:0 0 6px}
 .adr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.adbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.adbox span{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);width:100%}.adbox b{flex:1;font-size:16px;letter-spacing:.06em;color:var(--gold)}.adl{font-size:10.5px;color:var(--muted);align-self:center}.adq .btn.on{border-color:var(--gold-line);color:var(--gold)}
 .adf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adf label,.adf1{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted)}.adf .cdt,.adf1 .cdt{margin:0}
@@ -1125,7 +1127,7 @@ const PLATFORM=IS_NATIVE&&typeof CAPN.getPlatform==='function'?CAPN.getPlatform(
 const plug=n=>(IS_NATIVE&&CAPN.Plugins&&CAPN.Plugins[n])||null;
 const pcall=(p,f,a)=>{try{if(p&&typeof p[f]==='function'){const r=p[f](a);if(r&&typeof r.catch==='function')r.catch(()=>{});return r}}catch(e){}return null};
 const STORE_URL={android:'',ios:''};   // mağaza bağlantıları yayından sonra buraya yazılır
-const APP_VERSION='5.8.0';               // mağaza sürüm numarasıyla aynı tutulur
+const APP_VERSION='5.8.1';               // mağaza sürüm numarasıyla aynı tutulur
 const SUPPORT_EMAIL='';                  // destek e-postası mağaza paketinde yazılır
 const POLICY_DATE={tr:'16 Aralık 2026',en:'December 16, 2026'};
 const CAN_VIB=IS_NATIVE||(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function');
@@ -3282,7 +3284,22 @@ function kiraStart(){
 const TEAMS=['Hırka Gücü SK','Balat Yıldızspor','Cibali Kartalları','Samatya Demirspor','Zeyrek Gençler','Kocamustafapaşa SK','Aksaray Birlikspor','Ayvansaray Martıları'];
 const TEAM_COL=[['#7a1f2b','#f2c230'],['#1d3557','#f4f1de'],['#111','#e63946'],['#2a9d8f','#fff'],['#e8b13a','#264653'],['#5c4033','#f4f1de'],['#3b7dd8','#fff'],['#495057','#ef8354']];
 const SEASON_ROUNDS=14,ROUND_EVERY=4,SEASON_LEN=SEASON_ROUNDS*ROUND_EVERY+8;
-const spCost=()=>r500(15000*G.cpi*(1+0.15*G.branches.length));
+const spLeft=()=>{const T=G.team;return T?T.fix.filter(f=>f.m.some(x=>(x[0]===0||x[1]===0)&&x[2]<0)).length:0};
+// sezonun kalan maçlarına göre (en az %30) ücret
+const spCost=()=>r500(15000*G.cpi*(1+0.15*G.branches.length)*Math.max(0.3,spLeft()/SEASON_ROUNDS));
+function teamOffer(){
+  const T=G.team;if(!T||T.spons||T.of===T.n||!teamInSeason()||spLeft()<3||G.day<4)return false;
+  T.of=T.n;T.offer=0;const c=spCost();
+  const d={ava:AVA.kaptan,title:tx('Sponsor aranıyor','Looking for a sponsor'),sub:tx('Takım kaptanı Murat · Hırka Gücü SK','Captain Murat · Hırka Gücü SK'),
+    chat:[{w:'c',t:tx('Abi selam! Mahalle liginde '+T.n+'. sezon başladı. Formalarımıza sponsor arıyoruz; göğsümüzde senin dükkanın adı olsa bütün mahalle görür. Ne dersin?','Hi boss! Season '+T.n+' of the neighbourhood league has started. We\'re looking for a shirt sponsor; with your shop\'s name on our chests the whole neighbourhood would see it. What do you say?')}],
+    side:()=>'<div class="aw-h">'+tx('SPONSORLUK','SPONSORSHIP')+'</div><div class="txk"><span>'+tx('Ücret','Cost')+'</span><b>'+money(c)+'</b><span>'+tx('Kalan maç','Matches left')+'</span><b>'+spLeft()+'</b><span>'+tx('Müşteri','Customers')+'</span><b class="pv">+%5'+tx(', maç günü daha fazla',', more on match days')+'</b></div>',
+    opts:()=>[['evet',tx('Olur, formada dükkanımın adı olsun! ('+money(c)+')','Deal, put my shop on the shirts! ('+money(c)+')')],['hayir',tx('Bu sezon olmaz, başarılar.','Not this season, good luck.')]],
+    pick(k){if(k==='evet'){if(G.cash<c){d.chat.push({w:'c',t:tx('Kasa şu an müsait değil galiba abi. İstersen sonra Dükkanım › Mahalle\'den sponsor olabilirsin.','Looks like the till is tight, boss. You can still sponsor us later from My shop › Local.')})}
+      else{teamSponsor(true);d.chat.push({w:'c',t:tx('Helal olsun abi! Formalar yarın hazır. Maç sabahları sana haber veririz.','You\'re a legend, boss! The shirts will be ready tomorrow. We\'ll let you know on match mornings.')})}}
+      else d.chat.push({w:'c',t:tx('Anlıyorum abi. Fikrin değişirse Dükkanım › Mahalle\'den bize ulaşabilirsin.','Got it, boss. If you change your mind, find us under My shop › Local.')});
+      d.done=true}};
+  dlgOpen(d);return true;
+}
 function teamNew(start,n){
   const tm=[0,1,2,3,4,5,6,7],str=tm.map(i=>i?ri(46,70):ri(54,64));
   // çember yöntemiyle 7 tur, rövanşla 14 tur
@@ -3323,14 +3340,14 @@ function teamDaily(away){
   }
   return out;
 }
-function teamSponsor(){
+function teamSponsor(quiet){
   const T=G.team;if(!T||T.spons||!teamInSeason())return;
-  const played=T.fix.filter(f=>f.m.some(x=>x[2]>=0)).length;if(played>3){toast(tx('Sponsorluk için sezonun ilk 3 maçı geçti, yeni sezonu bekle.','The first 3 matches have passed; wait for the new season.'));return}
+  if(!spLeft()){toast(tx('Bu sezonun maçları bitti, yeni sezonu bekle.','This season\'s matches are over; wait for the next season.'));return}
   const c=spCost();if(G.cash<c){toast(tx('Yeterli paran yok.','Not enough money.'),'bad');return}
   G.cash-=c;if(R)R.st.other+=c;T.spons=true;T.offer=0;sfxFanfare();buzz('big');
-  toast(tx('Hırka Gücü SK formalarında artık senin dükkanının adı var!','Your shop\'s name is now on the Hırka Gücü SK shirts!'),'good');
+  if(!quiet)toast(tx('Hırka Gücü SK formalarında artık senin dükkanının adı var!','Your shop\'s name is now on the Hırka Gücü SK shirts!'),'good');
   addLog(tx('Sen','You'),tx('Mahalle takımına sponsor olduk, formalarda '+G.name+' yazıyor!','We sponsored the local team, the shirts now say '+G.name+'!'),'me');
-  renderDukkan();refreshTop();saveGame(false);
+  if(view==='dukkan')renderDukkan();refreshTop();saveGame(false);
 }
 const ikramCost=()=>r10(40*G.cpi*avgSoupCost());
 function avgSoupCost(){const s=menuSoups();return s.length?s.reduce((a,x)=>a+num(G.market.cost[x.id],x.cost),0)/s.length:20}
@@ -3398,7 +3415,7 @@ function hoodHTML(){
       '<span class="tml">'+(T.last||[]).slice(-3).map(x=>'<i class="'+x.res+'">'+x.ug+'–'+x.tg+'</i>').join('')+'</span></div>':'')+
     '<div class="sc-d">'+(T&&T.spons?tx('Sezon boyunca müşteri +%5, maç günü taraftar gelir. Maç sabahı kaptan çorba ikramını sorar.','Customers +5% all season and fans come on match days. On match mornings the captain asks about a soup treat.'):tx('Sponsor ol: formada dükkanının adı, sezon boyunca +%5 müşteri, maç günleri taraftar ve itibar.','Sponsor them: your name on the shirt, +5% customers all season, fans and reputation on match days.'))+
     (num(G.teamCups,0)?' '+tx('Şampiyonluk: ','Titles: ')+G.teamCups:'')+'</div><div class="sc-b">'+
-    (T&&!T.spons&&teamInSeason()?'<button class="btn sm primary" type="button" data-hood="spons">'+tx('Sponsor ol · ','Sponsor · ')+money(spCost())+'</button>':'')+
+    (T&&!T.spons&&teamInSeason()&&spLeft()?'<button class="btn sm primary" type="button" data-hood="spons">'+tx('Sponsor ol · ','Sponsor · ')+money(spCost())+'</button>':T&&!T.spons?'<span class="pill">'+tx('Yeni sezon gün '+(T.start+SEASON_LEN+1)+'\'de','Next season: day '+(T.start+SEASON_LEN+1))+'</span>':'')+
     '<button class="btn sm" type="button" data-hood="fix2">'+tx('Fikstür ve puan durumu','Fixtures and table')+'</button></div></div>';
   // eleştirmen ve esnaf
   const L=cr.revs.slice(-3);
@@ -3427,7 +3444,7 @@ function hoodNorm(g,o){
   if(T&&Array.isArray(T.fix)&&T.fix.length===SEASON_ROUNDS&&Array.isArray(T.str)&&T.str.length===8){
     g.team={n:Math.max(1,Math.floor(num(T.n,1))),start:Math.floor(num(T.start,g.day)),str:T.str.map(x=>clamp(num(x,55),30,90)),
       fix:T.fix.map(f=>({day:Math.floor(num(f.day,0)),m:(Array.isArray(f.m)?f.m:[]).slice(0,4).map(x=>[clamp(Math.floor(num(x[0],0)),0,7),clamp(Math.floor(num(x[1],1)),0,7),Math.floor(num(x[2],-1)),Math.floor(num(x[3],-1))])})),
-      spons:!!T.spons,ik:T.ik&&typeof T.ik==='object'?T.ik:{},done:!!T.done,pos:Math.floor(num(T.pos,0)),winBoost:Math.floor(num(T.winBoost,0)),offer:T.offer?1:0,asked:Math.floor(num(T.asked,0)),
+      spons:!!T.spons,of:Math.floor(num(T.of,0)),ik:T.ik&&typeof T.ik==='object'?T.ik:{},done:!!T.done,pos:Math.floor(num(T.pos,0)),winBoost:Math.floor(num(T.winBoost,0)),offer:T.offer?1:0,asked:Math.floor(num(T.asked,0)),
       last:Array.isArray(T.last)?T.last.slice(-5).filter(x=>x&&typeof x.opp==='string'):[]};
     if(g.team.fix.some(f=>f.m.length!==4))g.team=null;
   }else g.team=null;
@@ -3664,15 +3681,18 @@ function adOffer(kind){return RWA.on()&&!RWA.busy}
 function adWatch(kind,done){
   if(!adOffer(kind))return;
   if(owns('reklamsiz')){done();return}
-  RWA.busy=true;let s=5;
-  const tick=()=>{const b=$('#sheet .adbox');if(b)b.textContent=tx('Reklam · ','Ad · ')+s;};
-  openModal(()=>'<h2>'+tx('Reklam','Advert')+'</h2><div class="adbox">'+tx('Reklam · ','Ad · ')+s+'</div><p class="sub2">'+tx('Tam sürümde burada gerçek bir reklam oynar. Bu bir yönetici önizlemesidir.','In the full release a real ad plays here. This is an admin preview.')+'</p>',true,true,'adv');
-  const iv=setInterval(()=>{s--;tick();if(s<=0){clearInterval(iv);RWA.busy=false;hideModal();done()}},1000);
+  // ayrı bir katman: açık pencereyi kapatmaz, tekrar basılınca ikinci reklam başlamaz
+  RWA.busy=true;let left=5;
+  const ov=document.createElement('div');ov.className='adov';ov.setAttribute('role','dialog');
+  const draw=()=>{ov.innerHTML='<div class="adov-b"><b>'+tx('Reklam','Advert')+'</b><div class="adbox">'+left+'</div><span class="sub2">'+tx('Tam sürümde burada gerçek bir reklam oynar. Bu bir yönetici önizlemesidir.','In the full release a real ad plays here. This is an admin preview.')+'</span></div>'};
+  draw();($('#stage')||document.body).appendChild(ov);
+  const iv=setInterval(()=>{left--;if(left>0){draw();return}clearInterval(iv);ov.remove();RWA.busy=false;try{done()}catch(e){}},1000);
 }
 function adBtn(kind,label){return adOffer(kind)?'<button class="btn sm adb" type="button" data-ad="'+kind+'">▶ '+label+'</button>':''}
 function adClick(kind){
-  if(kind==='zbonus'){const h=G.hist[G.hist.length-1];if(!h||G.adDay===G.day)return;adWatch(kind,()=>{const b=Math.round(Math.max(0,num(h.net,0))*0.25/10)*10;G.cash+=b;G.adDay=G.day;toast(tx('Reklam ödülü: +','Ad reward: +')+money(b),'good');sfxCoin();refreshTop();saveGame(false);renderView()})}
-  else if(kind==='fix'){const k=EQK.find(x=>eqBroken(x)&&!G.eq[x].fixAt);if(!k||!isOpen())return;adWatch(kind,()=>{G.eq[k].fixAt=R.t+10;toast(tx('Tamirci 10 dakikaya burada.','The repairman will be here in 10 minutes.'),'good');renderDukkan()})}
+  if(kind==='zbonus'){const h=G.hist[G.hist.length-1];if(!h||G.adDay===G.day||RWA.busy)return;const d0=G.day;
+    adWatch(kind,()=>{if(G.adDay===d0)return;const b=Math.round(Math.max(0,num(h.net,0))*0.25/10)*10;G.cash+=b;G.adDay=d0;$$('[data-ad="zbonus"]').forEach(x=>x.remove());toast(tx('Reklam ödülü: +','Ad reward: +')+money(b),'good');sfxCoin();refreshTop();saveGame(false)})}
+  else if(kind==='fix'){const k=EQK.find(x=>eqBroken(x)&&!G.eq[x].fixAt);if(!k||!isOpen()||RWA.busy)return;adWatch(kind,()=>{G.eq[k].fixAt=R.t+10;toast(tx('Tamirci 10 dakikaya burada.','The repairman will be here in 10 minutes.'),'good');renderDukkan()})}
 }
 
 /* --- tema çizimleri (sahne 320×180, cephe x 62–258) --- */
@@ -4347,7 +4367,7 @@ function renderDukkan(){
   const dd=B?(sub==='sube'||sub==='reklam'||sub==='ozel'||sub==='mahalle'?d:sub==='tarif'?tx('Tarifler tüm şubelerinde geçerlidir.','Recipes apply to all your shops.'):tx(BRM[B.id].name+' şubesi · seviye '+B.lvl+' · dünkü kâr '+money(B.last),BRM[B.id].name+' branch · level '+B.lvl+' · yesterday '+money(B.last))):d;
   $('#dkHead').innerHTML=(G.branches.length?'<button type="button" class="shopsw" data-shopsw="1"><i></i><b>'+(B?BRM[B.id].name:tx('Merkez','Main shop'))+'</b><em>▾</em></button>':'')+segHTML('dukkan',DK_SUBS())+'<span class="d">'+dd+'</span>';
   const gl=sub==='gorunum'||sub==='ozel';
-  $('#dkGor').hidden=!gl;$('#dkPane').hidden=gl;
+  $('#dkGor').hidden=!gl;$('#dkPane').hidden=gl;$('#dkList').classList.toggle('cosl',sub==='ozel');
   if(sub==='gorunum')renderGorunum();else if(sub==='ozel')renderOzel();
   else $('#dkPane').innerHTML=sub==='mahalle'?hoodHTML():sub==='sube'?branchesHTML():sub==='reklam'?adsHTML():upgHTML(sub);
   needSize=true;
@@ -6112,7 +6132,7 @@ function iapRestore(){
 function shopHTML(){
   const web=!IS_NATIVE,ok=iap.ok&&iap.ready;
   const st=PLATFORM==='ios'?'App Store':'Google Play';
-  let h='<div class="shd"><h2>'+tx('Mağaza','Store')+'</h2>'+(web?'<span class="pill">'+tx('Önizleme','Preview')+'</span>':'')+'</div>';
+  let h='<div class="shd"><h2>'+tx('Mağaza','Store')+'</h2>'+(web?'<span class="pill">'+tx('Önizleme','Preview')+'</span>':'')+'</div><div class="shb">';
   h+=web?'<p>'+tx('Satın almalar oyunun App Store ve Google Play sürümünde yapılır. Burada paketleri inceleyebilirsin.','Purchases happen in the App Store and Google Play versions of the game. You can browse the packs here.')+'</p>'
     :ok?'<p>'+tx('Ödeme '+st+' hesabınla yapılır. Kalıcı paketler başka cihazda da geri yüklenebilir.','Payment goes through your '+st+' account. Permanent packs can be restored on other devices.')+'</p>':'<p>'+tx('Mağazaya bağlanılıyor. Fiyatlar görünmüyorsa internet bağlantını kontrol et.','Connecting to the store. If prices don\'t show, check your internet connection.')+'</p>';
   h+='<div class="shopg">'+IAP.map(p=>{
@@ -6121,11 +6141,11 @@ function shopHTML(){
       :'<button class="btn primary" type="button" data-m="iap:'+p.id+'"'+(web||!ok||iap.busy?' disabled':'')+'>'+(web?tx('Mağaza sürümünde','In the store app'):iap.busy?tx('Bekleniyor…','Waiting…'):pr?esc(pr):tx('Satın al','Buy'))+'</button>';
     return '<div class="spc'+(own?' own':'')+'">'+SHOP_ART[p.art]+'<span class="tag">'+(p.cons?tx('KASA PAKETİ','CASH PACK'):tx('KALICI','PERMANENT'))+'</span><b>'+iapName(p)+'</b><span class="d">'+esc(p.d())+'</span>'+btn+'</div>';
   }).join('')+'</div>';
-  h+=soonHTML();
+  h+=soonHTML()+'</div>';
   return h+'<div class="srow">'+(web?'':'<button class="btn" type="button" data-m="restore"'+(ok?'':' disabled')+'>'+tx('Satın alımları geri yükle','Restore purchases')+'</button>')+'<button class="btn primary" type="button" data-m="close">'+tx('Kapat','Close')+'</button></div>';
 }
-function showStore(){if(!G||!ready)return;openModal(shopHTML,true,false,'wide')}
-function shopRefresh(){if(modalOpen&&$('#sheet .shopg'))$('#sheet').innerHTML=shopHTML()}
+function showStore(){if(!G||!ready)return;openModal(shopHTML,true,false,'wide shop')}
+function shopRefresh(){const b=$('#sheet .shb'),st=b?b.scrollTop:0;if(modalOpen&&$('#sheet .shopg')){$('#sheet').innerHTML=shopHTML();const n=$('#sheet .shb');if(n)n.scrollTop=st}}
 
 /* ================= MAĞAZA UYGULAMASI: geri tuşu, uygulama durumu, paylaşım ================= */
 function nativeInit(){
@@ -6878,7 +6898,7 @@ function renderOzel(){
     h+='<div class="aw-h cosh">'+tx('PREMİUM TEMALAR','PREMIUM THEMES')+'</div>';
     Object.keys(THEMES).forEach(k=>{const has=owns('th_'+k),on=has&&G.theme===k;
       h+='<div class="xr cosr"><div class="xl"><b>'+esc(thName(k))+'</b><span>'+esc(thDesc(k))+'</span></div>'+
-        (has?'<button class="btn sm'+(on?' good':'')+'" type="button" data-th="'+k+'">'+(on?tx('Takılı · kaldır','On · remove'):tx('Tak','Put on'))+'</button>':'<button class="btn sm" type="button" data-m="shop">'+(testBuy()?tx('Mağazada test et','Test in store'):tx('Tam sürümde','Full release'))+'</button>')+'</div>'});
+        (has?'<button class="btn sm'+(on?' good':'')+'" type="button" data-th="'+k+'">'+(on?tx('Takılı · kaldır','On · remove'):tx('Tak','Put on'))+'</button>':'<button class="btn sm" type="button" data-m="store">'+(testBuy()?tx('Mağazada test et','Test in store'):tx('Tam sürümde','Full release'))+'</button>')+'</div>'});
   }
   $('#dkList').innerHTML=h;
 }
@@ -7307,10 +7327,13 @@ let tsc=null,tscInert=0,tscBlock=0;
 function bindTouchScroll(){
   const pt=t=>{const r=$('#rot');return r&&r.style.transform.indexOf('rotate')>=0?t.clientX:t.clientY};
   const can=el=>el&&el.scrollHeight>el.clientHeight+1;
+  // parmağın altındaki en yakın kaydırılabilir kutu: listedeki sınıflar ya da taşması kaydırmaya ayarlı her kutu
+  const findSc=t=>{for(let n=t&&t.nodeType===1?t:t&&t.parentElement;n&&n!==document.body;n=n.parentElement){
+    if(!can(n))continue;if(n.matches(SCROLLERS))return n;const oy=getComputedStyle(n).overflowY;if(oy==='auto'||oy==='scroll')return n}return null};
   document.addEventListener('touchstart',e=>{
     if(tscInert){cancelAnimationFrame(tscInert);tscInert=0}
     tsc=null;if(e.touches.length!==1)return;
-    const el=e.target&&e.target.closest?e.target.closest(SCROLLERS):null;if(!can(el))return;
+    const el=findSc(e.target);if(!el)return;
     const p=pt(e.touches[0]),n=performance.now();tsc={el,p0:p,s0:el.scrollTop,lp:p,lt:n,v:0,moved:false};
   },{passive:true});
   document.addEventListener('touchmove',e=>{
@@ -7380,6 +7403,9 @@ const WN_ICON={
 };
 /* sürüm sürüm notlar: oyuncunun görmediği sürümlerin hepsi birlikte gösterilir (en yenisi üstte) */
 const WN=[
+  {v:'5.8.1',items:()=>[
+    ['screen',tx('Kaydırma ve yerleşim düzeltmeleri','Scrolling and layout fixes'),tx('Semt ligi, fikstür, mağaza ve Özelleştir listeleri artık parmakla kayıyor; yazılar üst üste binmiyor.','The league, fixtures, store and Customize lists now scroll with your finger, and text no longer overlaps.')],
+    ['gift',tx('Takım kaptanı sponsorluk teklif eder','The captain asks you to sponsor'),tx('Yeni sezon başlayınca takım kaptanı dükkana gelip sponsorluk teklif eder. Sezon ortasında da sponsor olabilirsin; ücret kalan maçlara göre hesaplanır.','When a season starts the captain comes to offer sponsorship. You can also sponsor mid-season; the price follows the matches left.')]]},
   {v:'5.8.0',items:()=>[
     ['away',tx('Hikâye: Babamdan kalan kazan','Story: the pot my father left me'),tx('Rapor › Hikâye\'de 10 bölümlük bir hikâye var. Hedefleri tamamladıkça yeni sayfalar ve ödüller açılır.','Report › Story holds a 10-chapter story. Reaching goals opens new pages and rewards.')],
     ['screen',tx('Mahalle sekmesi','The Local tab'),tx('Dükkanım › Mahalle: ekipmanlar bozulabilir, bakım anlaşması yapabilirsin. Mahalle takımına sponsor ol, maçlarını takip et, maç günü taraftara çorba ikram et.','My shop › Local: equipment can break and you can sign a service contract. Sponsor the local team, follow its matches and treat fans to soup on match days.')],
@@ -7448,7 +7474,7 @@ function afterLoad(opts){
   setTimeout(nativeCheck,4000);   // uygulama güncellemesi: açık pencere/eğitim bitince sorar
   setTimeout(()=>{nativeNotifSync();if(!natPending())ntfAsk()},9000);
   // hikâye bölümleri ve lig sonuçları dükkan kapalıyken (hazırlıkta) sırayla gösterilir
-  setInterval(()=>{try{if(!ready||!G||modalOpen||(G.tut&&!G.tut.done)||G.phase!=='prep')return;storyCheck();if(!modalOpen){ligTick();ligShowRes()}}catch(e){}},3000);
+  setInterval(()=>{try{if(!ready||!G||modalOpen||(G.tut&&!G.tut.done)||G.phase!=='prep')return;storyCheck();if(!modalOpen){ligTick();ligShowRes()}if(!modalOpen)teamOffer()}catch(e){}},3000);
   // önce güncelleme notları (güncellemeden sonraki ilk girişte bir kez), sonra sen yokken ekranı
   const awayFn=G.named&&since>0&&!tutOn&&!(opts&&opts.quiet&&Date.now()-since<60000)?awayScreen(since,true):null;
   if(G.named&&!tutOn&&G.seenVer!==APP_VERSION){if(wnNew().length)openModal(whatsNewHTML,true,false,'wn');else G.seenVer=APP_VERSION}
