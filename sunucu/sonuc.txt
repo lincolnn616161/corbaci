@@ -1,0 +1,36 @@
+commit: 68acb7b6afb56486a3f49f3e7056bb9af5dc9e35
+date: Fri Dec 18 09:33:53 UTC 2026
+[33m[1m⚠  emulators:[22m[39m You are not currently authenticated so some features may not work correctly. Please run [1mfirebase login[22m to authenticate the CLI.
+[31m[1m⬢  emulators:[22m[39m firebase-tools will drop support for Java version < 25 soon in firebase-tools@16. Please install a JDK at version 25 or above to get a compatible runtime.
+[36m[1mi  emulators:[22m[39m Starting emulators: auth, firestore
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.22.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode tests/e2e.js[22m
+  ok   A bağlandı {"uid":"1UOwt3jt3TdJpJupQlO9IOOFOI26","code":"AAFGZS","st":"ok","admin":false,"adminSt":404}
+  ok   B bağlandı {"uid":"HRPDPbuOlk0i5ZJf5hNaSdVbbbiF","code":"GDLJBD","st":"ok","admin":false,"adminSt":404}
+  ok   A: istek bildirimi Arkadaşlık isteği Kazan Başı (kod GDLJBD) seni arkadaş olarak eklemek istiyor. K
+  ok   arkadaşlık iki tarafta
+  ok   A: hediye bildirimi Hediye geldi! Kazan Başı sana bir simit sepeti gönderdi. Kasana 1.000 ₺ eklenece
+  ok   hediye kasaya girdi
+  ok   admins belgesi yazıldı 200
+  ok   A yönetici oldu {"uid":"1UOwt3jt3TdJpJupQlO9IOOFOI26","code":"AAFGZS","st":"ok","admin":true,"adminSt":200}
+  ok   B yönetici değil (404) {"uid":"HRPDPbuOlk0i5ZJf5hNaSdVbbbiF","code":"GDLJBD","st":"ok","admin":false,"adminSt":404}
+  ok   onay ekranı Gönderilsin mi? Kazan Başı (kod GDLJBD) adlı oyuncuya 250.000 ₺ gönderilecek. “Hoş geldin” Geri Gönder
+  ok   gönderim sonucu: Kazan Başı adlı oyuncuya 250.000 ₺ gönderildi.
+  ok   sunucuda yönetici hediyesi: ["m_1UOwt3jt3TdJpJupQlO9IOOFOI26_1797586421488"]
+  ok   B: yönetici hediyesi bildirimi ₺ Oyun yönetiminden hediye! Kasana 250.000 ₺ hediye eklendi. “Hoş geldin” Teşekkürler, al
+  ok   B kasası +250.000
+  ok   veriler silindi (oyuncu 404, kod 404)
+  ok   Herkes sıralaması 2 oyuncu
+  ok   sayfa hatası yok []
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  auth:[22m[39m Stopping Authentication Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
+[33m[1m⚠  emulators:[22m[39m firebase-tools will drop support for Java version < 25 soon in firebase-tools@16. Please install a JDK at version 25 or above to get a compatible runtime.

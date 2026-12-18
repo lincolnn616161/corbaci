@@ -1,0 +1,157 @@
+commit: 6008d7953d2068b58690e8b0dd07266da047818d
+date: Thu Dec 17 19:45:22 UTC 2026
+signed: 1
+outputs:
+total 3896
+drwxr-xr-x  2 runner runner    4096 Dec 17 19:45 .
+drwxr-xr-x 11 runner runner    4096 Dec 17 19:45 ..
+-rw-r--r--  1 runner runner 1972494 Dec 17 19:45 corbaci.aab
+-rw-r--r--  1 runner runner 1999556 Dec 17 19:45 corbaci.apk
+-rw-r--r--  1 runner runner      39 Dec 17 19:45 corbaci.json
+---- doğrulama ----
+== apksigner
+V2 Signer: certificate DN: CN=Corbaci Simulatoru, O=lincolnn616161, C=TR
+V2 Signer: certificate SHA-256 digest: 939fe4f3fc778fccca1be5e4e77a85c7ba5331663a1f07518d59cbb9e6dac115
+V2 Signer: certificate SHA-1 digest: 147d74f14b43ca5f6c844e038517fa3b07b2bc44
+V2 Signer: certificate MD5 digest: 0cc9dcf8ceb9dba4edf3a5cf98a8ccde
+== aab imzası
+
+Re-run with the -verbose and -certs options for more details.
+== badging
+package: name='com.lincolnn.corbaci' versionCode='5' versionName='1.4' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.lincolnn.corbaci.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Çorbacı Simülatörü'
+{"code":5,"name":"1.4","size":1999556}
+---- build.log (son 200 satır) ----
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:prePlayReleaseBuild UP-TO-DATE
+> Task :app:processPlayReleaseNavigationResources
+> Task :app:generatePlayReleaseResValues
+> Task :app:compilePlayReleaseNavigationResources
+> Task :app:mapPlayReleaseSourceSetPaths
+> Task :app:generatePlayReleaseResources
+> Task :app:createPlayReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksPlayRelease
+> Task :app:processPlayReleaseMainManifest
+> Task :app:mergePlayReleaseResources
+> Task :app:processPlayReleaseManifest
+> Task :app:processApplicationManifestPlayReleaseForBundle
+> Task :app:checkPlayReleaseAarMetadata
+> Task :app:packagePlayReleaseResources
+> Task :app:extractPlayReleaseVersionControlInfo
+> Task :app:generatePlayReleaseBuildConfig
+> Task :app:parsePlayReleaseLocalResources
+> Task :app:javaPreCompilePlayRelease
+> Task :app:desugarPlayReleaseFileDependencies
+> Task :app:mergePlayReleaseStartupProfile
+> Task :app:checkPlayReleaseDuplicateClasses
+> Task :app:mergePlayReleaseShaders
+> Task :app:compilePlayReleaseShaders NO-SOURCE
+> Task :app:generatePlayReleaseAssets UP-TO-DATE
+> Task :app:mergePlayReleaseAssets
+> Task :app:processPlayReleaseJavaRes NO-SOURCE
+> Task :app:processPlayReleaseManifestForPackage
+> Task :app:mergePlayReleaseJniLibFolders
+> Task :app:mergePlayReleaseNativeLibs NO-SOURCE
+> Task :app:stripPlayReleaseDebugSymbols NO-SOURCE
+> Task :app:writePlayReleaseAppMetadata
+> Task :app:processPlayReleaseResources
+> Task :app:mergePlayReleaseJavaResource
+> Task :app:mergePlayReleaseArtProfile
+> Task :app:bundlePlayReleaseResources
+> Task :app:mergeExtDexPlayRelease
+
+> Task :app:compilePlayReleaseJavaWithJavac
+Note: /home/runner/work/corbaci/corbaci/android/app/src/main/java/com/lincolnn/corbaci/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderPlayRelease
+> Task :app:mergePlayReleaseGlobalSynthetics
+> Task :app:collectPlayReleaseDependencies
+> Task :app:configurePlayReleaseDependencies
+> Task :app:extractPlayReleaseNativeSymbolTables NO-SOURCE
+> Task :app:parsePlayReleaseIntegrityConfig
+> Task :app:validateSigningPlayRelease
+> Task :app:preWebReleaseBuild UP-TO-DATE
+> Task :app:mergeWebReleaseJniLibFolders
+> Task :app:mergeWebReleaseNativeLibs NO-SOURCE
+> Task :app:stripWebReleaseDebugSymbols NO-SOURCE
+> Task :app:extractWebReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeWebReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkWebReleaseDuplicateClasses
+> Task :app:generateWebReleaseBuildConfig
+> Task :app:javaPreCompileWebRelease
+> Task :app:checkWebReleaseAarMetadata
+> Task :app:processWebReleaseNavigationResources
+> Task :app:generateWebReleaseResValues
+> Task :app:compileWebReleaseNavigationResources
+> Task :app:mapWebReleaseSourceSetPaths
+> Task :app:generateWebReleaseResources
+> Task :app:packageWebReleaseResources
+> Task :app:createWebReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksWebRelease
+> Task :app:processWebReleaseMainManifest
+> Task :app:processWebReleaseManifest
+> Task :app:processWebReleaseManifestForPackage
+> Task :app:parseWebReleaseLocalResources
+> Task :app:desugarWebReleaseFileDependencies
+> Task :app:mergeWebReleaseStartupProfile
+> Task :app:mergeWebReleaseResources
+> Task :app:mergeWebReleaseArtProfile
+> Task :app:mergeWebReleaseShaders
+> Task :app:mergeDexPlayRelease
+> Task :app:compileWebReleaseShaders NO-SOURCE
+> Task :app:buildPlayReleasePreBundle
+> Task :app:generateWebReleaseAssets UP-TO-DATE
+> Task :app:mergeWebReleaseAssets
+> Task :app:processWebReleaseResources
+> Task :app:compressWebReleaseAssets
+> Task :app:compilePlayReleaseArtProfile
+> Task :app:mergeExtDexWebRelease
+
+> Task :app:compileWebReleaseJavaWithJavac
+Note: /home/runner/work/corbaci/corbaci/android/app/src/main/java/com/lincolnn/corbaci/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderWebRelease
+> Task :app:packagePlayReleaseBundle
+> Task :app:mergeWebReleaseGlobalSynthetics
+> Task :app:extractWebReleaseVersionControlInfo
+> Task :app:processWebReleaseJavaRes NO-SOURCE
+> Task :app:mergeWebReleaseJavaResource
+> Task :app:collectWebReleaseDependencies
+> Task :app:optimizeWebReleaseResources
+> Task :app:sdkWebReleaseDependencyData
+> Task :app:validateSigningWebRelease
+> Task :app:writeWebReleaseAppMetadata
+> Task :app:writeWebReleaseSigningConfigVersions
+> Task :app:signPlayReleaseBundle
+> Task :app:producePlayReleaseBundleIdeListingFile
+> Task :app:createPlayReleaseBundleListingFileRedirect
+> Task :app:bundlePlayRelease
+> Task :app:mergeDexWebRelease
+> Task :app:compileWebReleaseArtProfile
+> Task :app:packageWebRelease
+> Task :app:createWebReleaseApkListingFileRedirect
+> Task :app:assembleWebRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797536688970.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/corbaci/corbaci/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 35s
+85 actionable tasks: 85 executed
+---- hatalar ----
